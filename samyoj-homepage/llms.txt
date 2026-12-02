@@ -35,8 +35,8 @@
 Copied from the pricing page. Do not quote older Starter / Growth / Pro figures.
 
 - **Launch (14-day trial)**: ₹0 — 1 number, 1 teammate, 100 contacts; then pick a paid plan
-- **WhatsApp**: ₹899/month — 1 number, 5 team members, inbox, CRM, broadcasts, and automation. Meta send charges at actuals. Paid plans include 200 AI credits/month (per pricing page).
-- **Multi-channel**: ₹1,499/month — WhatsApp plus Instagram and Facebook, 1 number, 5 team members
+- **WhatsApp**: ₹799/month — 1 WhatsApp number, 5 team members, up to 10,000 contacts, 5 workflows, inbox, CRM, broadcasts, and automation. Paid plans include 200 AI credits/month. Meta send charges are billed at actuals.
+- **Multi-channel**: ₹1,499/month — WhatsApp, Instagram and Facebook, 3 WhatsApp numbers, 5 team members, up to 10,000 contacts, 10 workflows, and 200 AI credits/month.
 - Quarterly billing is 5% off and annual billing is 20% off those monthly prices
 - Details: [samyoj.com/pricing](https://samyoj.com/pricing)
 
