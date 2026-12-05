@@ -120,17 +120,9 @@
   <script defer src="/analytics.js"></script>
 
 <style id="blog-channel-video-feature">
-.blog-channel-video{margin:0 0 30px}
-.blog-channel-video-link{display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:18px;background:linear-gradient(120deg,#111827,#24203c);color:#fff;text-decoration:none;box-shadow:0 12px 28px rgba(15,23,42,.12);transition:transform .2s ease,box-shadow .2s ease}
-.blog-channel-video-link:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(15,23,42,.17)}
-.blog-channel-play{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border-radius:18px;background:#ef4444;color:#fff}
-.blog-channel-play svg{width:30px;height:30px;fill:currentColor;margin-left:3px}
-.blog-channel-video-copy{display:flex;flex-direction:column;gap:6px}
-.blog-channel-kicker{font-size:10px;font-weight:800;letter-spacing:.15em;color:#b9afff}
-.blog-channel-video-copy strong{font-size:20px;line-height:1.25;font-weight:800;color:#fff}
-.blog-channel-video-copy>span:not(.blog-channel-kicker){font-size:13px;line-height:1.55;color:#cbd5e1}
-.blog-channel-video-copy .blog-channel-cta{font-size:12px;font-weight:800;color:#fff}
-@media(max-width:640px){.blog-channel-video-link{align-items:flex-start;gap:14px;padding:17px}.blog-channel-play{width:48px;height:48px;flex-basis:48px;border-radius:14px}.blog-channel-video-copy strong{font-size:17px}.blog-channel-video-copy>span:not(.blog-channel-kicker){font-size:12px}}
+</style>
+<style id="blog-card-description-style">
+.blog-card-description{font-size:13px;line-height:1.55;color:#64748b;margin:8px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body class="noScript">
@@ -351,17 +343,7 @@
       <!-- Left: Content Area -->
       <div class="blog-content-area">
 
-        <section class="blog-channel-video blog-animate" aria-label="Samyoj YouTube channel">
-          <a class="blog-channel-video-link" href="https://www.youtube.com/@samyoj_official/videos" target="_blank" rel="noopener noreferrer">
-            <span class="blog-channel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5-9-5.5Z"/></svg></span>
-            <span class="blog-channel-video-copy">
-              <span class="blog-channel-kicker">SAMYOJ ON YOUTUBE</span>
-              <strong>Watch the latest videos from our channel</strong>
-              <span>Product walkthroughs, WhatsApp onboarding and practical guides. Open the channel to see uploads in newest-first order.</span>
-              <span class="blog-channel-cta">Watch on YouTube ↗</span>
-            </span>
-          </a>
-        </section>
+        
 
         <!-- LATEST ARTICLES -->
         <section class="blog-latest-section blog-animate" id="latest-articles" aria-label="Latest articles">
@@ -383,11 +365,12 @@
                           </div>
             </a>
             <a href="blog/whatsapp-api-no-code-setup-india-guide.html" class="blog-card" data-topic="crm">
-                          <div class="blog-card-thumb"><img src="images/blog_automation_robot_3d.webp" alt="" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
+                          <div class="blog-card-thumb"><img src="images/blog_automation_robot_3d.webp" alt="A simple visual guide to setting up WhatsApp Business API without writing code" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
-                            <span class="blog-tag purple">Guides</span>
-                            <h3 class="blog-card-title">WhatsApp API No-Code Setup (India)</h3>
-                            <p class="blog-card-meta">December 5, 2026 &middot; 5 min read</p>
+                            <span class="blog-tag purple">Getting Started</span>
+                            <h3 class="blog-card-title">Set Up WhatsApp Business API in India, Without Writing Code</h3>
+                            <p class="blog-card-description">A practical guide to preparing your Meta account, connecting your number and getting your team ready to manage customer conversations.</p>
+                            <p class="blog-card-meta">November 12, 2026 &middot; 30 min read</p>
                           </div>
             </a>
             <a href="blog/connect-whatsapp-number-broadcasting-platform-guide.html" class="blog-card" data-topic="integrations">
