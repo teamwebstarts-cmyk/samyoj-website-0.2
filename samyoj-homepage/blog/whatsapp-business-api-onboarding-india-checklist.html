@@ -281,6 +281,35 @@
 @media print{header,.umso-header,.blog-share-group,.blog-sidebar,.sy-footer,.wa-actions,.wa-flow,.blog-toc-box,.wa-finish-actions{display:none!important}.blog-post-page{padding-top:0!important}.blog-grid{display:block!important}.wa-branch[hidden]{display:block!important}.wa-check-input{position:static;opacity:1;width:16px;height:16px}.wa-check-box{display:none}.wa-check-card,.wa-billing-box,.wa-choice{break-inside:avoid;box-shadow:none!important}}
 </style>
 <style id="samyoj-wa-payment-polish">
+
+/* Explicitly separate Meta usage billing from Samyoj's platform subscription */
+.wa-billing-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 12px}
+.wa-billing-party{min-width:0;padding:20px;border-radius:15px;border:1px solid #e5e7eb;background:#fff;box-shadow:0 5px 18px rgba(20,24,40,.035)}
+.wa-billing-meta{border-top:3px solid #1877f2;background:linear-gradient(145deg,#fff,#f7faff)}
+.wa-billing-samyoj{border-top:3px solid #4b2eeb;background:linear-gradient(145deg,#fff,#faf8ff)}
+.wa-billing-eyebrow{font-size:9px;font-weight:850;letter-spacing:.1em;color:#6b7280}
+.wa-billing-party h3{margin:8px 0 7px;color:#1e293b;font:800 16px Manrope,Inter,sans-serif}
+.wa-billing-party p{margin:0 0 12px;color:#536174;font-size:12px;line-height:1.65}
+.wa-billing-party small{display:block;padding-top:11px;border-top:1px solid #e8ebf1;color:#64748b;font-size:11px;line-height:1.55}
+.wa-billing-separation-note{margin:10px 0 22px;padding:13px 15px;border:1px solid #dcd5ff;border-radius:11px;background:#f7f5ff;color:#514b70;font-size:12px;line-height:1.65}
+.wa-payment-methods-title{margin:21px 0 5px;color:#1e293b;font:800 16px Manrope,Inter,sans-serif}
+.wa-payment-methods-intro{margin:0;color:#718096;font-size:11px;line-height:1.55}
+.wa-samyoj-icon{background:#eeeaff;color:#4b2eeb;font-size:17px}
+.wa-samyoj-status{color:#4b2eeb}
+.wa-payment-foot a{color:#4b2eeb;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.wa-payment-sep-link{display:block;margin-top:10px;color:#667085;font-size:11px}
+.wa-payment-sep-link a{color:#4b2eeb;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.blog-share-group{gap:8px;flex-wrap:wrap}
+.blog-share-btn{width:auto;min-width:36px;height:36px;padding:0 12px;border-radius:999px;gap:7px;font:700 12px Inter,Arial,sans-serif}
+.blog-share-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.blog-share-whatsapp{background:#eaf8ef;color:#16834a}
+.blog-share-whatsapp svg{fill:currentColor;stroke:none}
+.blog-share-instagram{background:#fff0f6;color:#c13584}
+.blog-share-instagram .instagram-dot{fill:currentColor;stroke:none}
+.blog-share-copy{background:#f1f5f9;color:#475569}
+.blog-share-status{flex-basis:100%;min-height:14px;color:#64748b;font-size:10px}
+@media(max-width:700px){.wa-billing-split{grid-template-columns:1fr}.blog-share-group{align-items:center}.blog-share-btn{height:35px;padding:0 10px;font-size:11px}}
+
 .wa-payment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
 .wa-payment-card{min-width:0;padding:19px;border:1px solid #e7eaf1;border-radius:15px;background:linear-gradient(145deg,#fff,#fbfbff);box-shadow:0 6px 20px rgba(20,24,40,.035)}
 .wa-payment-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -434,11 +463,21 @@
   <p class="blog-article-subtitle">Get everything ready before you connect your business number to Samyoj. Choose your connection method and tick off each item as you go.</p>
   <div class="blog-meta-bar">
     <div class="blog-author-info"><div class="blog-author-avatar">S</div><div class="blog-author-details"><div class="blog-author-name">Samyoj Editorial Team</div><div class="blog-author-date">December 5, 2026 · 5 min read</div></div></div>
-    <div class="blog-share-group">
+    <div class="blog-share-group" aria-label="Share this article">
       <span class="blog-share-label">Share:</span>
-      <a class="blog-share-btn" href="https://api.whatsapp.com/send?text=WhatsApp%20Business%20API%20Setup%20Checklist%20for%20India%20https%3A%2F%2Fsamyoj.com%2Fblog%2Fwhatsapp-business-api-onboarding-india-checklist" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WA</a>
-      <a class="blog-share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsamyoj.com%2Fblog%2Fwhatsapp-business-api-onboarding-india-checklist" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">in</a>
-      <button class="blog-share-btn" type="button" id="wa-copy-link">Copy</button>
+      <a class="blog-share-btn blog-share-whatsapp" href="https://api.whatsapp.com/send?text=WhatsApp%20Business%20API%20Setup%20Checklist%20for%20India%20https%3A%2F%2Fsamyoj.com%2Fblog%2Fwhatsapp-business-api-onboarding-india-checklist" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.7 11.7 0 0 0 2.1 17.7L.7 23.3l5.8-1.5a11.7 11.7 0 0 0 14-18.3ZM12 21.2a9.1 9.1 0 0 1-4.6-1.2l-.3-.2-3.4.9.9-3.3-.2-.4A9.2 9.2 0 1 1 12 21.2Zm5-6.9c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 .9-.4 0-.7-.2a7.5 7.5 0 0 1-2.2-1.4 8.4 8.4 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4c.2.2 2.3 3.5 5.6 4.8.8.3 1.4.5 1.9.6.8.2 1.5.2 2.1.1.7-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.3-.3-.6-.4Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <button class="blog-share-btn blog-share-instagram" type="button" id="wa-share-instagram" aria-label="Share to Instagram" title="Share to Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="instagram-dot"/></svg>
+        <span>Instagram</span>
+      </button>
+      <button class="blog-share-btn blog-share-copy" type="button" id="wa-copy-link" aria-label="Copy article link" title="Copy article link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+        <span>Copy</span>
+      </button>
+      <span class="blog-share-status" id="wa-share-status" role="status" aria-live="polite"></span>
     </div>
   </div>
 
@@ -518,13 +557,31 @@
     </section>
 
     <section class="wa-section" id="wa-billing">
-      <div class="wa-heading"><span>05</span><div><em>PAYMENT METHODS FOR WHATSAPP API USAGE</em><h2>How can you pay Meta?</h2><p>Meta's available billing options depend on your country, account eligibility and whether you connect directly or through a Solution Provider.</p></div></div>
+      <div class="wa-heading"><span>05</span><div><em>KEEP THE TWO BILLS SEPARATE</em><h2>How do Meta and Samyoj billing work?</h2><p>Your WhatsApp API usage and your Samyoj platform subscription are two separate charges, handled by two different billing systems.</p></div></div>
+
+      <div class="wa-billing-split" aria-label="Separate Meta and Samyoj charges">
+        <article class="wa-billing-party wa-billing-meta">
+          <span class="wa-billing-eyebrow">01 · META</span>
+          <h3>WhatsApp Business Platform usage</h3>
+          <p>These are usage-based WhatsApp charges, such as eligible delivered template messages. Under Samyoj's published direct-billing setup, Meta bills the connected WhatsApp Business Account at Meta's actual rates. Samyoj does not add a markup.</p>
+          <small>When Meta asks for a payment method, add it in Meta's own billing settings for your WhatsApp Business Account.</small>
+        </article>
+        <article class="wa-billing-party wa-billing-samyoj">
+          <span class="wa-billing-eyebrow">02 · SAMYOJ</span>
+          <h3>Samyoj platform subscription</h3>
+          <p>This is the separate fee for using Samyoj's software, including the shared inbox, CRM, broadcasts, workflows and team features. It is billed by Samyoj through your Samyoj account.</p>
+          <small>Paying for Samyoj does not prepay or settle Meta's WhatsApp usage charges.</small>
+        </article>
+      </div>
+      <div class="wa-billing-separation-note"><strong>They are not one combined payment.</strong> A card or UPI method saved with Meta is for Meta charges only. Your Samyoj subscription is handled separately by Samyoj. Likewise, paying Samyoj does not add a payment method to your Meta billing account.</div>
 
       <div class="wa-check-card">
         <label class="wa-check-row" for="billing-instructions"><input class="wa-check-input" type="checkbox" id="billing-instructions" data-check><span class="wa-check-box" aria-hidden="true"></span><span class="wa-check-copy"><span class="wa-check-label">Check which billing route your WhatsApp Business Account uses.</span></span></label><label class="wa-check-row" for="billing-method"><input class="wa-check-input" type="checkbox" id="billing-method" data-check><span class="wa-check-box" aria-hidden="true"></span><span class="wa-check-copy"><span class="wa-check-label">Add a payment method only when Meta or your Solution Provider asks you to.</span></span></label>
       </div>
 
-      <div class="wa-payment-grid" aria-label="WhatsApp Business Platform billing options">
+      <h3 class="wa-payment-methods-title">Payment methods Meta may show for WhatsApp API usage</h3>
+      <p class="wa-payment-methods-intro">These options relate to the Meta usage bill only. They do not pay your Samyoj subscription.</p>
+      <div class="wa-payment-grid" aria-label="Meta billing methods and the separate Samyoj subscription">
         <div class="wa-payment-card">
           <div class="wa-payment-top"><span class="wa-payment-icon wa-card-icon" aria-hidden="true">▰</span><span class="wa-payment-status">CARD PAYMENT</span></div>
           <h3>Credit card</h3>
@@ -554,29 +611,31 @@
           <p class="wa-payment-foot">This option is subject to Meta approval and eligibility. Meta recommends it for businesses with expected monthly spend above USD 10,000.</p>
         </div>
 
-        <div class="wa-payment-card wa-provider-card">
-          <div class="wa-payment-top"><span class="wa-payment-icon wa-provider-icon" aria-hidden="true">↔</span><span class="wa-payment-status">SOLUTION PROVIDER ROUTE</span></div>
-          <h3>Payment through your provider</h3>
-          <p>If you use a Meta Solution Provider, Meta bills the provider for your WhatsApp usage. Your provider then explains how you settle your usage charges with them.</p>
-          <div class="wa-provider-flow"><span>Your business</span><b>→</b><span>Solution Provider</span><b>→</b><span>Meta</span></div>
-          <p class="wa-payment-foot">In this setup, you may not need to add a separate card or UPI method directly to Meta. Follow the billing arrangement shared by your provider.</p>
+        <div class="wa-payment-card wa-samyoj-plan-card">
+          <div class="wa-payment-top"><span class="wa-payment-icon wa-samyoj-icon" aria-hidden="true">S</span><span class="wa-payment-status wa-samyoj-status">PAID TO SAMYOJ</span></div>
+          <h3>Samyoj platform plan</h3>
+          <p>Your separate subscription for the Samyoj workspace, inbox, CRM, broadcasts, workflows and team features.</p>
+          <div class="wa-invoice-visual"><span>PLATFORM SUBSCRIPTION</span><strong>Paid through your Samyoj account</strong></div>
+          <p class="wa-payment-foot">This is not a Meta payment method and does not settle Meta's WhatsApp API usage bill. See the <a href="../pricing.html">Samyoj pricing page</a> for plan details.</p>
         </div>
       </div>
 
       <div class="wa-payment-note">
-        <strong>Important: UPI for API billing is not the same as customer payments inside WhatsApp.</strong>
-        <p>This section is about paying Meta for WhatsApp Business Platform usage. A customer paying your business for an order through UPI, a card or a payment gateway is a separate checkout/payment flow and does not pay your Meta API bill.</p>
+        <strong>Customer checkout is a third, separate flow.</strong>
+        <p>When your customer pays your business for an order through UPI, a card or a payment gateway, that is your business's checkout/payment flow. It is not a Meta API usage payment and it is not your Samyoj subscription.</p>
       </div>
 
       <div class="wa-payment-steps">
         <h3>What should you keep ready?</h3>
         <ul>
-          <li><strong>If Meta asks for a card:</strong> keep a Visa or Mastercard credit card ready, and check with your bank that online/international payments are enabled. Add a debit card only if Meta explicitly offers it in your billing flow.</li>
-          <li><strong>If UPI is shown:</strong> use the UPI pre-payment option presented in your India-based Meta billing account and follow the on-screen steps.</li>
-          <li><strong>If you have a credit line:</strong> follow the invoice and payment terms assigned to your business.</li>
-          <li><strong>If you use Samyoj or another Solution Provider:</strong> follow the provider's billing instructions. Do not add a separate Meta payment method unless the provider or Meta setup flow specifically asks you to.</li>
+          <li><strong>For Meta API usage:</strong> add a payment method only if Meta asks for it, and only inside the Meta billing settings for your WhatsApp Business Account.</li>
+          <li><strong>If Meta asks for a card:</strong> Visa and Mastercard are common card networks, but the exact card and debit-card acceptance depends on the options Meta shows for your account and your card issuer.</li>
+          <li><strong>If UPI is shown:</strong> Meta says UPI is being introduced as a pre-payment method for businesses in India. Use it only when it appears in your Meta billing account.</li>
+          <li><strong>If a Meta Credit Line is available:</strong> follow the invoice and payment terms assigned to your business.</li>
+          <li><strong>For your Samyoj plan:</strong> manage the separate platform subscription in your Samyoj account. It does not configure or pay your Meta billing account.</li>
         </ul>
         <a href="https://whatsappbusiness.com/resources/faq/" target="_blank" rel="noopener noreferrer">Read Meta's official WhatsApp Business billing FAQ ↗</a>
+        <span class="wa-payment-sep-link">For Samyoj plan inclusions and subscription details, see the <a href="../pricing.html">Samyoj pricing page</a>.</span>
       </div>
     </section>
 
@@ -722,8 +781,46 @@
     root.querySelectorAll("[data-check],input[type=radio]").forEach(function(el){el.checked=false});
     save();branches();progress();
   });
-  document.getElementById("wa-copy-link").addEventListener("click",function(){
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(window.location.href).then(function(){document.getElementById("wa-copy-link").textContent="Copied"}).catch(function(){})}
+  var copyButton=document.getElementById("wa-copy-link");
+  var shareStatus=document.getElementById("wa-share-status");
+  function copyArticleLink(message){
+    var url=window.location.href;
+    function done(){
+      if(shareStatus)shareStatus.textContent=message||"Link copied";
+      if(copyButton){
+        var label=copyButton.querySelector("span");
+        if(label){label.textContent="Copied";setTimeout(function(){label.textContent="Copy"},1800)}
+      }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){fallbackCopy(url,done)});
+    }else{
+      fallbackCopy(url,done);
+    }
+  }
+  function fallbackCopy(value,callback){
+    var field=document.createElement("textarea");
+    field.value=value;field.setAttribute("readonly","");
+    field.style.position="fixed";field.style.opacity="0";
+    document.body.appendChild(field);field.select();
+    try{document.execCommand("copy");callback()}catch(error){
+      if(shareStatus)shareStatus.textContent="Copy the page link from your browser address bar.";
+    }
+    document.body.removeChild(field);
+  }
+  if(copyButton)copyButton.addEventListener("click",function(){copyArticleLink("Article link copied")});
+  var instagramShare=document.getElementById("wa-share-instagram");
+  if(instagramShare)instagramShare.addEventListener("click",function(){
+    var shareData={title:document.title,text:"WhatsApp Business API Setup Checklist for India",url:window.location.href};
+    if(navigator.share){
+      navigator.share(shareData).then(function(){
+        if(shareStatus)shareStatus.textContent="Choose Instagram in your device's share sheet.";
+      }).catch(function(error){
+        if(error&&error.name!=="AbortError"&&shareStatus)shareStatus.textContent="Sharing was not completed.";
+      });
+    }else{
+      copyArticleLink("Link copied. Paste it into your Instagram Story, bio or message.");
+    }
   });
   branches();progress();
 })();
