@@ -280,6 +280,46 @@
 @media(max-width:700px){.wa-progress,.wa-flow{padding:16px}.wa-flow-grid{grid-template-columns:repeat(2,1fr)}.wa-choice-grid,.wa-optional-grid{grid-template-columns:1fr}.wa-heading h2{font-size:20px}.wa-check-card{padding:5px 12px}.wa-check-row{padding:12px 1px}.wa-check-label{font-size:12px}.wa-finish{padding:17px;gap:11px}.wa-finish-actions{align-items:flex-start;flex-direction:column}}
 @media print{header,.umso-header,.blog-share-group,.blog-sidebar,.sy-footer,.wa-actions,.wa-flow,.blog-toc-box,.wa-finish-actions{display:none!important}.blog-post-page{padding-top:0!important}.blog-grid{display:block!important}.wa-branch[hidden]{display:block!important}.wa-check-input{position:static;opacity:1;width:16px;height:16px}.wa-check-box{display:none}.wa-check-card,.wa-billing-box,.wa-choice{break-inside:avoid;box-shadow:none!important}}
 </style>
+<style id="samyoj-wa-payment-polish">
+.wa-payment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
+.wa-payment-card{min-width:0;padding:19px;border:1px solid #e7eaf1;border-radius:15px;background:linear-gradient(145deg,#fff,#fbfbff);box-shadow:0 6px 20px rgba(20,24,40,.035)}
+.wa-payment-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wa-payment-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#f0edff;color:#4b2eeb;font-size:20px;font-weight:800}
+.wa-card-icon{font-size:23px}
+.wa-upi-icon{background:#e8f8f2;color:#087b55}
+.wa-credit-icon{background:#fff5e8;color:#a85b10}
+.wa-provider-icon{background:#edf5ff;color:#2563a8}
+.wa-payment-status{font-size:9px;font-weight:800;letter-spacing:.08em;color:#727d91;text-align:right}
+.wa-status-new{color:#087b55}
+.wa-payment-card h3{margin:14px 0 6px;color:#1e293b;font:800 17px Manrope,Inter,sans-serif}
+.wa-payment-card>p{margin:0;color:#5f6b7d;font-size:12px;line-height:1.65}
+.wa-card-brands{display:flex;align-items:center;gap:9px;margin:15px 0 12px}
+.wa-brand{height:32px;min-width:62px;display:flex;align-items:center;justify-content:center;padding:0 9px;border:1px solid #e6e9ef;border-radius:7px;background:#fff;font-family:Arial,sans-serif;font-weight:900;font-style:italic}
+.wa-visa{color:#183a80;font-size:16px;letter-spacing:-1px}
+.wa-mastercard{gap:0;color:#202938;font-size:10px;font-style:normal;letter-spacing:-.5px}
+.wa-mastercard i,.wa-mastercard i:after{display:block;width:17px;height:17px;border-radius:50%;background:#eb001b;content:""}
+.wa-mastercard i:after{position:relative;left:10px;background:#f79e1b;opacity:.92}
+.wa-mastercard b{margin-left:8px}
+.wa-upi-brands{display:flex;align-items:center;gap:10px;margin:15px 0 12px;color:#526174;font-size:11px;font-weight:600}
+.wa-upi-word{padding:7px 14px;border:1px solid #e3e8ef;border-radius:7px;background:#fff;color:#1e293b;font-size:16px;font-weight:900;letter-spacing:1px}
+.wa-invoice-visual{display:flex;flex-direction:column;gap:4px;margin:15px 0 12px;padding:10px 12px;border:1px dashed #d8d1ff;border-radius:9px;background:#faf9ff}
+.wa-invoice-visual span{font-size:8px;font-weight:800;letter-spacing:.1em;color:#7b70bf}
+.wa-invoice-visual strong{font-size:12px;color:#3d3586}
+.wa-provider-flow{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:15px 0 12px;padding:10px 9px;border-radius:9px;background:#f3f7fc}
+.wa-provider-flow span{font-size:9px;font-weight:700;color:#38516b}
+.wa-provider-flow b{color:#8aa0b8;font-size:13px}
+.wa-payment-foot{margin-top:10px!important;padding-top:10px;border-top:1px solid #edf0f5;color:#7b8798!important;font-size:10px!important;line-height:1.6!important}
+.wa-payment-note{margin:16px 0;padding:16px 18px;border-left:3px solid #4b2eeb;border-radius:0 11px 11px 0;background:#f6f4ff}
+.wa-payment-note strong{display:block;color:#30256f;font-size:12px;line-height:1.5}
+.wa-payment-note p{margin:5px 0 0;color:#5f6680;font-size:11px;line-height:1.65}
+.wa-payment-steps{margin:16px 0;padding:18px 20px;border:1px solid #e7eaf1;border-radius:14px;background:#fff}
+.wa-payment-steps h3{margin:0 0 10px;color:#253247;font:750 15px Manrope,Inter,sans-serif}
+.wa-payment-steps ul{margin:0 0 12px;padding-left:19px}
+.wa-payment-steps li{margin:7px 0;color:#5b687a;font-size:11px;line-height:1.65}
+.wa-payment-steps a{color:#4b2eeb;font-size:11px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.wa-payment-grid{grid-template-columns:1fr}.wa-payment-card{padding:16px}.wa-provider-flow span{font-size:8px}}
+@media print{.wa-payment-card,.wa-payment-steps,.wa-payment-note{break-inside:avoid;box-shadow:none!important}}
+</style>
 </head>
 
 <body class="noScript">
@@ -478,17 +518,65 @@
     </section>
 
     <section class="wa-section" id="wa-billing">
-      <div class="wa-heading"><span>05</span><div><em>ONLY WHEN BILLING IS REQUESTED</em><h2>Payment and billing</h2><p>You do not need to add a payment method just to prepare for the connection.</p></div></div>
-      <div class="wa-check-card"><label class="wa-check-row" for="billing-instructions"><input class="wa-check-input" type="checkbox" id="billing-instructions" data-check><span class="wa-check-box" aria-hidden="true"></span><span class="wa-check-copy"><span class="wa-check-label">Follow the billing instructions shown in your Samyoj or Meta setup flow.</span></span></label><label class="wa-check-row" for="billing-method"><input class="wa-check-input" type="checkbox" id="billing-method" data-check><span class="wa-check-box" aria-hidden="true"></span><span class="wa-check-copy"><span class="wa-check-label">Add a payment method only if the setup flow asks you to.</span></span></label></div>
-      <div class="wa-billing-box">
-        <h3>What payment options may be available?</h3>
+      <div class="wa-heading"><span>05</span><div><em>PAYMENT METHODS FOR WHATSAPP API USAGE</em><h2>How can you pay Meta?</h2><p>Meta's available billing options depend on your country, account eligibility and whether you connect directly or through a Solution Provider.</p></div></div>
+
+      <div class="wa-check-card">
+        <label class="wa-check-row" for="billing-instructions"><input class="wa-check-input" type="checkbox" id="billing-instructions" data-check><span class="wa-check-box" aria-hidden="true"></span><span class="wa-check-copy"><span class="wa-check-label">Check which billing route your WhatsApp Business Account uses.</span></span></label><label class="wa-check-row" for="billing-method"><input class="wa-check-input" type="checkbox" id="billing-method" data-check><span class="wa-check-box" aria-hidden="true"></span><span class="wa-check-copy"><span class="wa-check-label">Add a payment method only when Meta or your Solution Provider asks you to.</span></span></label>
+      </div>
+
+      <div class="wa-payment-grid" aria-label="WhatsApp Business Platform billing options">
+        <div class="wa-payment-card">
+          <div class="wa-payment-top"><span class="wa-payment-icon wa-card-icon" aria-hidden="true">▰</span><span class="wa-payment-status">CARD PAYMENT</span></div>
+          <h3>Credit card</h3>
+          <p>For businesses paying Meta directly, Meta's WhatsApp Business Platform FAQ lists credit card as a payment option.</p>
+          <div class="wa-card-brands" aria-label="Common card networks">
+            <span class="wa-brand wa-visa">VISA</span>
+            <span class="wa-brand wa-mastercard"><i></i><b>mastercard</b></span>
+          </div>
+          <p class="wa-payment-foot">Visa and Mastercard are commonly used card networks. The exact card and debit-card acceptance is subject to the options Meta displays for your account and your card issuer. International or online transactions may need to be enabled by your bank.</p>
+        </div>
+
+        <div class="wa-payment-card">
+          <div class="wa-payment-top"><span class="wa-payment-icon wa-upi-icon" aria-hidden="true">↗</span><span class="wa-payment-status wa-status-new">INDIA · PREPAID</span></div>
+          <h3>UPI</h3>
+          <p>Meta says it is introducing UPI as a <strong>pre-payment</strong> method for businesses in India.</p>
+          <div class="wa-upi-brands" aria-label="UPI payment method">
+            <span class="wa-upi-word">UPI</span><span>Unified Payments Interface</span>
+          </div>
+          <p class="wa-payment-foot">Availability is being rolled out. You can use UPI for WhatsApp API billing only if it appears as an option in your Meta billing account.</p>
+        </div>
+
+        <div class="wa-payment-card">
+          <div class="wa-payment-top"><span class="wa-payment-icon wa-credit-icon" aria-hidden="true">₹</span><span class="wa-payment-status">ELIGIBILITY REQUIRED</span></div>
+          <h3>Meta Credit Line</h3>
+          <p>Eligible businesses can use a credit line and receive a monthly invoice from Meta instead of paying each charge by card.</p>
+          <div class="wa-invoice-visual"><span>MONTHLY INVOICE</span><strong>Pay on invoice terms</strong></div>
+          <p class="wa-payment-foot">This option is subject to Meta approval and eligibility. Meta recommends it for businesses with expected monthly spend above USD 10,000.</p>
+        </div>
+
+        <div class="wa-payment-card wa-provider-card">
+          <div class="wa-payment-top"><span class="wa-payment-icon wa-provider-icon" aria-hidden="true">↔</span><span class="wa-payment-status">SOLUTION PROVIDER ROUTE</span></div>
+          <h3>Payment through your provider</h3>
+          <p>If you use a Meta Solution Provider, Meta bills the provider for your WhatsApp usage. Your provider then explains how you settle your usage charges with them.</p>
+          <div class="wa-provider-flow"><span>Your business</span><b>→</b><span>Solution Provider</span><b>→</b><span>Meta</span></div>
+          <p class="wa-payment-foot">In this setup, you may not need to add a separate card or UPI method directly to Meta. Follow the billing arrangement shared by your provider.</p>
+        </div>
+      </div>
+
+      <div class="wa-payment-note">
+        <strong>Important: UPI for API billing is not the same as customer payments inside WhatsApp.</strong>
+        <p>This section is about paying Meta for WhatsApp Business Platform usage. A customer paying your business for an order through UPI, a card or a payment gateway is a separate checkout/payment flow and does not pay your Meta API bill.</p>
+      </div>
+
+      <div class="wa-payment-steps">
+        <h3>What should you keep ready?</h3>
         <ul>
-          <li><strong>Direct Meta billing:</strong> Meta lists credit card payments and Meta Credit Line for eligible businesses.</li>
-          <li><strong>UPI in India:</strong> Meta says UPI prepayment is being introduced for businesses in India. It may not be available in every account yet.</li>
-          <li><strong>Solution Provider billing:</strong> Meta bills the Solution Provider for usage. A separate Meta payment method may not be needed for the customer, depending on the provider's billing setup.</li>
+          <li><strong>If Meta asks for a card:</strong> keep a Visa or Mastercard credit card ready, and check with your bank that online/international payments are enabled. Add a debit card only if Meta explicitly offers it in your billing flow.</li>
+          <li><strong>If UPI is shown:</strong> use the UPI pre-payment option presented in your India-based Meta billing account and follow the on-screen steps.</li>
+          <li><strong>If you have a credit line:</strong> follow the invoice and payment terms assigned to your business.</li>
+          <li><strong>If you use Samyoj or another Solution Provider:</strong> follow the provider's billing instructions. Do not add a separate Meta payment method unless the provider or Meta setup flow specifically asks you to.</li>
         </ul>
-        <p>Payment options depend on your account and billing arrangement. Use only the options displayed in your setup flow. You do not need to arrange a particular card network in advance.</p>
-        <a href="https://whatsappbusiness.com/resources/faq/" target="_blank" rel="noopener noreferrer">See Meta's WhatsApp Business billing FAQ ↗</a>
+        <a href="https://whatsappbusiness.com/resources/faq/" target="_blank" rel="noopener noreferrer">Read Meta's official WhatsApp Business billing FAQ ↗</a>
       </div>
     </section>
 
