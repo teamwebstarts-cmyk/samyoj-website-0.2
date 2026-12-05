@@ -553,27 +553,34 @@
   }
 
   .sy-life-node {
-    display: flex;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-rows: auto auto;
     align-items: center;
-    gap: 12px;
+    column-gap: 12px;
+    row-gap: 2px;
     text-align: left;
     padding: 12px;
   }
 
   .sy-life-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
     margin: 0;
-    flex: 0 0 38px;
     width: 38px;
     height: 38px;
   }
 
-  .sy-life-node strong,
-  .sy-life-node small {
+  .sy-life-node strong {
+    grid-column: 2;
+    grid-row: 1;
     text-align: left;
   }
 
-  .sy-life-node > div {
-    min-width: 0;
+  .sy-life-node small {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
   }
 
   .sy-life-failed {
