@@ -124,6 +124,11 @@
 </style>
 <style id="blog-card-description-style">
 .blog-card-description{font-size:13px;line-height:1.55;color:#64748b;margin:8px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Reveal is progressive enhancement only: cards remain visible if JS/IO is delayed. */
+.blog-animate{opacity:1;transform:none}
+html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translateY(16px)}
+.blog-animate.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.blog-animate,html.blog-reveal-ready .blog-animate:not(.visible){opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body class="noScript">
@@ -1020,19 +1025,40 @@
     filterCategory(initialCat.toLowerCase());
   }
 
+  // Scroll reveal: progressively enhance the page, never hide content by default.
+  // A large article grid can be taller than the viewport; a 10% threshold may never
+  // be reached consistently on mobile. Use any intersection and reveal visible
+  // sections immediately so the cards are never dependent on a filter click.
   var animEls = document.querySelectorAll(".blog-animate");
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting || entry.intersectionRatio > 0) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px 40px 0px" });
 
-  animEls.forEach(function (el) {
-    observer.observe(el);
-  });
+    animEls.forEach(function (el) {
+      observer.observe(el);
+    });
+
+    // Reveal anything already on screen before the first observer callback.
+    window.requestAnimationFrame(function () {
+      animEls.forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          el.classList.add("visible");
+          observer.unobserve(el);
+        }
+      });
+      document.documentElement.classList.add("blog-reveal-ready");
+    });
+  } else {
+    // Older browsers / embedded webviews: keep every section visible.
+    animEls.forEach(function (el) { el.classList.add("visible"); });
+  }
 
   var newsletterBtn = document.getElementById("newsletter-subscribe-btn");
   if (newsletterBtn) {
