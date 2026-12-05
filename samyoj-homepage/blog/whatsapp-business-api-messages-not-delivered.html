@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="utf-8">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon_io/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon_io/favicon-16x16.png" />
+  <link rel="shortcut icon" href="../favicon_io/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon_io/apple-touch-icon.png" />
+  <link rel="manifest" href="../favicon_io/site.webmanifest" />
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  <!-- ===================================================================
+       BLOG ARTICLE METADATA PLACEHOLDERS (Edit for new blog post)
+       =================================================================== -->
+  <title>WhatsApp Business API Messages Not Delivered? How to Find the Cause and Fix It | Samyoj Blog</title>
+  <meta name="description" content="Messages stuck on sent, failed broadcasts, template errors or missing delivery updates? Learn how to diagnose WhatsApp Business API delivery problems, understand common error codes and fix the right issue without risky retries.">
+  <meta name="keywords" content="WhatsApp Business API message not delivered, WhatsApp API troubleshooting, WhatsApp Cloud API error codes, WhatsApp message delivery failed, WhatsApp API messages failing, WhatsApp template message failed, WhatsApp API webhook status, WhatsApp broadcast delivery issues, WhatsApp API rate limit">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered" />
+  <meta property="og:title" content="WhatsApp Business API Messages Not Delivered? How to Find the Cause and Fix It" />
+  <meta property="og:description" content="Messages stuck on sent, failed broadcasts, template errors or missing delivery updates? Learn how to diagnose WhatsApp Business API delivery problems, understand common error codes and fix the right issue without risky retries." />
+  <meta property="og:image" content="https://samyoj.com/images/blog_faq_robot_3d.webp" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WhatsApp Business API Messages Not Delivered? How to Find the Cause and Fix It" />
+  <meta name="twitter:description" content="Messages stuck on sent, failed broadcasts, template errors or missing delivery updates? Learn how to diagnose WhatsApp Business API delivery problems, understand common error codes and fix the right issue without risky retries." />
+  <meta name="twitter:image" content="https://samyoj.com/images/blog_faq_robot_3d.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../mobile-buttons.css">
+  <link rel="stylesheet" href="../samyoj-footer.css?v=9">
+  <link rel="stylesheet" href="../samyoj-mobile-drawer.css?v=1">
+
+  <style id="shared-site-chrome">
+    body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: anywhere; word-break: break-word; line-height: 1.5; --font-system: -apple-system, BlinkMacSystemFont, Segoe UI, Inter, Helvetica, Arial, sans-serif; overflow-wrap: anywhere; text-rendering: optimizeLegibility; background-color: #fff; --color-3cg413bfwq: rgb(3, 207, 101); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    a, .link { color: inherit; text-decoration: none; }
+    strong { font-weight: 700; }
+    .wr { width: 100%; margin: 0 auto; padding: 0 30px; position: relative; max-width: var(--wr-max); box-sizing: border-box; }
+    @media (max-width: 700px) { .wr { padding: 0 15px; } }
+    .um-nav-wrapper { color: #0f172a; display: flex; flex-grow: 1; align-items: center; }
+    .um-nav-wrapper.um-links-centered .um-nav-links { flex: 1; margin: 0 auto; justify-content: center; }
+    .um-nav-wrapper.um-links-centered .um-nav-children { flex: 1; margin-right: 20px; }
+    .um-nav-wrapper.um-links-centered .um-nav-buttons { flex: 1; display: flex; justify-content: flex-end; }
+    .um-nav-links { margin: 0; display: flex; padding: 0; font-size: 15px; list-style: none; align-items: center; white-space: nowrap; gap: 24px; }
+    .um-nav-links>li>a { color: #334155; font-weight: 600; padding: 8px 4px; transition: color 0.18s; }
+    .um-nav-links>li>a:hover { color: #4B2EEB; }
+    .um-nav-buttons { gap: 12px; display: flex; align-items: center; white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; padding: 13px 26px; border-radius: 10px; min-height: 48px; box-sizing: border-box; transition: all 0.2s ease; cursor: pointer; text-decoration: none; }
+    .btn.primary { background: linear-gradient(135deg, #4B2EEB 0%, #7A3BFF 100%); color: #fff !important; border: none; box-shadow: 0 4px 14px rgba(75, 46, 235, 0.25); }
+    .btn.primary:hover { background: linear-gradient(135deg, #3B22C7 0%, #6830d9 100%); transform: translateY(-1px); }
+    .um-nav-drawerTrigger { display: none; width: 40px; height: 40px; border: none; background: transparent; cursor: pointer; position: relative; }
+    .um-nav-drawerTrigger:after { top: 12px; left: 7px; width: 26px; height: 3px; content: ''; position: absolute; background: #0f172a; box-shadow: 0 8px 0 #0f172a, 0 16px 0 #0f172a; border-radius: 2px; }
+    @media (min-width: 961px) { .um-nav-wrapper.um-hidden .um-nav-links, .um-nav-wrapper.um-hidden .um-nav-buttons { display: flex !important; } .um-nav-drawerTrigger { display: none !important; } }
+    @media (max-width: 960px) { .um-nav-wrapper .um-nav-links, .um-nav-wrapper .um-nav-buttons { display: none !important; } .um-nav-drawerTrigger { display: block !important; } }
+    ._58ce83d8 { top: 0; left: 0; right: 0; height: 70px; display: flex; z-index: 99; position: fixed; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    /* Neutralize samyoj-nav.css main offset; clearance on breadcrumbs */
+    ._58ce83d8+main { padding-top: 0 !important; }
+    ._37ad9200 { top: var(--um-banner-height, 0px); left: 0; right: 0; height: 65px; display: flex; z-index: 99; position: absolute; }
+    ._f4c879d8 { height: 100%; display: flex; padding: 0 20px; z-index: 90; width: 100%; align-items: center; }
+    ._592c9c5c { height: 100%; display: flex; flex-grow: 1; align-items: center; }
+    ._730f12a7 { display: flex; align-items: center; }
+  </style>
+
+  <style id="samyoj-blog-post-styles">
+    :root { --sy-green: #4B2EEB; --sy-green-hover: #3B22C7; --sy-green-deep: #3B22C7; --sy-green-light: #EEF2FF; --sy-green-border: #C7D2FE; --sy-dark: #0f172a; --sy-body: #475569; --sy-line: #f1f5f9; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--sy-dark); background-color: #fff; }
+    .blog-post-page { padding: 0 0 80px; }
+    .blog-post-container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .blog-breadcrumbs {
+      padding-top: calc(var(--um-header-height) + 64px);
+      display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #64748b; font-weight: 500; margin-bottom: 28px; flex-wrap: wrap; }
+    .blog-breadcrumbs a { color: #64748b; transition: color 0.18s ease; }
+    .blog-breadcrumbs a:hover { color: var(--sy-green-hover); }
+    .blog-breadcrumbs span.sep { color: #cbd5e1; }
+    .blog-breadcrumbs span.current { color: #0f172a; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 320px; }
+    .blog-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
+    @media (max-width: 992px) { .blog-grid { grid-template-columns: 1fr; gap: 40px; } }
+    .blog-category-badge { display: inline-flex; align-items: center; padding: 6px 14px; background-color: var(--sy-green-light); border: 1px solid var(--sy-green-border); border-radius: 9999px; color: #4B2EEB; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 16px; }
+    .blog-article-title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: clamp(28px, 2.4vw + 10px, 42px); font-weight: 800; line-height: 1.18; color: var(--sy-dark); letter-spacing: -0.025em; margin: 0 0 16px; }
+    .blog-article-subtitle { font-size: clamp(16px, 1.4vw, 18px); font-weight: 500; line-height: 1.6; color: var(--sy-body); margin: 0 0 24px; }
+    .blog-meta-bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid var(--sy-line); margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+    .blog-author-info { display: flex; align-items: center; gap: 12px; }
+    .blog-author-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #0f172a; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 14px; }
+    .blog-author-details { display: flex; flex-direction: column; gap: 2px; }
+    .blog-author-name { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 700; color: var(--sy-dark); }
+    .blog-author-name svg { width: 15px; height: 15px; color: var(--sy-green); }
+    .blog-author-date { font-size: 13px; color: #64748b; font-weight: 500; }
+    .blog-share-group { display: flex; align-items: center; gap: 10px; }
+    .blog-share-label { font-size: 13px; font-weight: 600; color: #64748b; }
+    .blog-share-btn { width: 34px; height: 34px; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #475569; transition: all 0.18s ease; text-decoration: none; border: none; cursor: pointer; }
+    .blog-share-btn:hover { background: var(--sy-green-light); color: #4B2EEB; transform: translateY(-2px); }
+    .blog-share-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .blog-hero-media { width: 100%; border-radius: 16px; overflow: hidden; background: #f8fafc; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); margin-bottom: 36px; }
+    .blog-hero-media img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .blog-toc-box { background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%); border: 1px solid #c7d2fe; box-shadow: 0 4px 14px rgba(75, 46, 235, 0.06); border-radius: 16px; padding: 24px; margin-bottom: 40px; display: flex; gap: 20px; align-items: flex-start; }
+    .blog-toc-icon { width: 44px; height: 44px; border-radius: 12px; background: #C7D2FE; color: #4B2EEB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .blog-toc-icon svg { width: 22px; height: 22px; stroke: currentColor; }
+    .blog-toc-content { flex: 1; }
+    .blog-toc-title { font-size: 15px; font-weight: 800; color: var(--sy-dark); margin-bottom: 12px; }
+    .blog-toc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; list-style: none; padding: 0; margin: 0; }
+    @media (max-width: 640px) { .blog-toc-list { grid-template-columns: 1fr; } .blog-toc-box { flex-direction: column; } }
+    .blog-toc-list li { font-size: 14px; font-weight: 600; position: relative; padding-left: 14px; }
+    .blog-toc-list li::before { content: "•"; color: var(--sy-green); font-weight: bold; position: absolute; left: 0; top: 0; }
+    .blog-toc-list a { color: #334155; transition: color 0.18s; }
+    .blog-toc-list a:hover { color: var(--sy-green-hover); }
+    .blog-prose h2 { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 26px; font-weight: 800; color: var(--sy-dark); margin: 40px 0 16px; line-height: 1.3; letter-spacing: -0.02em; }
+    .blog-prose p { font-size: 16.5px; line-height: 1.7; color: var(--sy-body); margin-bottom: 24px; }
+    .blog-feature-grid { display: flex; flex-direction: column; gap: 16px; margin: 28px 0 36px; }
+    .blog-feature-card { background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 12px; padding: 20px; display: flex; gap: 16px; align-items: flex-start; transition: border-color 0.18s ease; }
+    .blog-feature-card:hover { border-color: var(--sy-green-border); }
+    .blog-feature-ico { width: 40px; height: 40px; border-radius: 10px; background: var(--sy-green-light); color: #4B2EEB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .blog-feature-ico svg { width: 20px; height: 20px; stroke: currentColor; }
+    .blog-feature-text h3 { font-size: 16px; font-weight: 800; color: var(--sy-dark); margin: 0 0 4px; }
+    .blog-feature-text p { font-size: 14.5px; line-height: 1.55; color: #64748b; margin: 0; }
+    .blog-cta-banner { background: linear-gradient(135deg, #EEF2FF 0%, #f4fbf7 100%); border: 1px solid var(--sy-green-border); border-radius: 20px; padding: 32px; margin: 40px 0; display: grid; grid-template-columns: 1fr 180px; gap: 24px; align-items: center; }
+    @media (max-width: 640px) { .blog-cta-banner { grid-template-columns: 1fr; text-align: center; } .blog-cta-banner img { margin: 0 auto; } }
+    .blog-cta-banner h3 { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; color: var(--sy-dark); margin: 0 0 8px; }
+    .blog-cta-banner p { font-size: 14.5px; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+    .blog-cta-banner img { width: 100%; height: auto; max-width: 180px; object-fit: contain; }
+    .blog-post-nav { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--sy-line); gap: 20px; }
+    .blog-nav-link { display: flex; flex-direction: column; gap: 4px; text-decoration: none; max-width: 48%; }
+    .blog-nav-link.next { text-align: right; align-items: flex-end; }
+    .blog-nav-dir { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; display: flex; align-items: center; gap: 6px; }
+    .blog-nav-title { font-size: 14.5px; font-weight: 700; color: var(--sy-dark); line-height: 1.4; transition: color 0.18s; }
+    .blog-nav-link:hover .blog-nav-title { color: var(--sy-green-hover); }
+    .blog-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      position: sticky;
+      top: 95px;
+      max-height: calc(100vh - 115px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      align-self: start;
+    }
+    .sidebar-widget { background: #ffffff; border: 1px solid #f1f5f9; border-radius: 16px; padding: 24px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02); }
+    .sidebar-widget-title { font-size: 17px; font-weight: 800; color: var(--sy-dark); margin: 0 0 20px; }
+    .widget-author { display: flex; flex-direction: column; gap: 14px; }
+    .widget-author-head { display: flex; align-items: center; gap: 12px; }
+    .widget-author-avatar { width: 48px; height: 48px; border-radius: 50%; background: #0f172a; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 16px; }
+    .widget-author-name { font-size: 16px; font-weight: 800; color: var(--sy-dark); display: flex; align-items: center; gap: 6px; }
+    .widget-author-bio { font-size: 13.5px; line-height: 1.55; color: #64748b; margin: 0; }
+    .btn-outline-sm { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #334155; text-decoration: none; transition: all 0.18s ease; }
+    .btn-outline-sm:hover { border-color: var(--sy-green); color: var(--sy-green-hover); }
+    .related-list { display: flex; flex-direction: column; gap: 16px; }
+    .related-item { display: flex; gap: 12px; align-items: center; text-decoration: none; padding-bottom: 16px; border-bottom: 1px solid #f8fafc; }
+    .related-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .related-thumb { width: 68px; height: 68px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: #f1f5f9; }
+    .related-info { display: flex; flex-direction: column; gap: 4px; }
+    .related-cat { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #4B2EEB; }
+    .related-title { font-size: 13.5px; font-weight: 700; color: var(--sy-dark); line-height: 1.35; transition: color 0.18s; }
+    .related-item:hover .related-title { color: var(--sy-green-hover); }
+    .related-meta { font-size: 11.5px; color: #94a3b8; }
+    .cat-list { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-direction: column; gap: 10px; }
+    .cat-item a { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; color: #475569; text-decoration: none; padding: 6px 0; transition: color 0.18s; }
+    .cat-item a:hover { color: var(--sy-green-hover); }
+    .cat-left { display: flex; align-items: center; gap: 10px; }
+    .cat-left svg { width: 16px; height: 16px; color: #64748b; }
+    .cat-count { font-size: 12px; font-weight: 700; color: #94a3b8; }
+    .widget-newsletter { background: #f8fafc; border: 1px solid #f1f5f9; }
+    .newsletter-input { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; margin-bottom: 12px; box-sizing: border-box; }
+    .newsletter-input:focus { border-color: var(--sy-green); }
+    .btn-full-green { width: 100%; padding: 12px; background: #4B2EEB; color: #fff; border: none; border-radius: 8px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: background 0.18s; }
+    .btn-full-green:hover { background: #4B2EEB; }
+    .newsletter-note { font-size: 11.5px; color: #94a3b8; margin-top: 10px; text-align: center; }
+  
+  .sy-article-section{scroll-margin-top:100px}
+  .sy-article-section h3{font-size:19px;line-height:1.35;color:#0f172a;margin:28px 0 10px;font-weight:800}
+  .sy-article-section p{margin-bottom:18px}
+  .sy-article-section ul,.sy-article-section ol{color:#475569;line-height:1.75;margin:0 0 22px;padding-left:24px}
+  .sy-article-section li{padding-left:4px;margin:0 0 8px}
+  .sy-article-section code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:2px 5px;color:#334155;overflow-wrap:anywhere}
+  .sy-answer-card{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:24px;background:linear-gradient(135deg,#f4f2ff,#f8fafc);border:1px solid #ddd6fe;border-radius:18px;margin:0 0 26px}
+  .sy-answer-card h2{font-size:21px;margin:4px 0 8px}
+  .sy-answer-card p{margin:0;font-size:15.5px}
+  .sy-answer-icon{width:48px;height:48px;border-radius:14px;background:#4b2eeb;color:#fff;display:grid;place-items:center}
+  .sy-answer-icon svg{width:25px;height:25px}
+  .sy-eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6d5ce7;font-weight:800}
+  .sy-diagnostic,.sy-code-tool,.sy-checklist{border:1px solid #e2e8f0;border-radius:18px;background:#fff;padding:24px;margin:26px 0 34px;box-shadow:0 10px 30px rgba(15,23,42,.045)}
+  .sy-tool-heading,.sy-checklist-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:20px}
+  .sy-tool-heading h3,.sy-checklist-head h3{font-size:21px;margin:4px 0 5px}
+  .sy-tool-heading p,.sy-checklist-head p{font-size:14px;margin:0;color:#64748b}
+  .sy-tool-mark{width:44px;height:44px;display:grid;place-items:center;background:#f0edff;color:#4b2eeb;border-radius:13px;flex-shrink:0}
+  .sy-tool-mark svg{width:23px;height:23px}
+  .sy-field-label{display:block;font-size:13px;font-weight:800;color:#334155;margin-bottom:8px}
+  .sy-select{width:100%;min-height:48px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;padding:10px 14px;color:#0f172a;font:inherit}
+  .sy-select:focus,.sy-code-search input:focus{outline:3px solid rgba(75,46,235,.13);border-color:#6d5ce7}
+  .sy-diagnostic-result{margin-top:16px}
+  .sy-result-placeholder{display:flex;align-items:center;gap:10px;background:#f8fafc;border-radius:10px;padding:14px;color:#64748b;font-size:14px}
+  .sy-result-dot{width:8px;height:8px;border-radius:50%;background:#8b5cf6}
+  .sy-result-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px}
+  .sy-result-card h4{font-size:16px;margin:0 0 8px;color:#0f172a}
+  .sy-result-card p{font-size:14px;margin:0 0 10px}
+  .sy-result-card ol{font-size:14px;margin:0;padding-left:20px}
+  .sy-result-card a,.sy-inline-link{color:#4b2eeb;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .sy-lifecycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;margin:28px 0 20px}
+  .sy-life-node{border:1px solid #e2e8f0;border-radius:14px;padding:17px 12px;text-align:center;background:#fff;position:relative}
+  .sy-life-icon{width:42px;height:42px;border-radius:12px;background:#f0edff;color:#4b2eeb;display:grid;place-items:center;margin:0 auto 10px}
+  .sy-life-icon svg{width:22px;height:22px}
+  .sy-life-node strong{display:block;font-size:13px;color:#0f172a}
+  .sy-life-node small{display:block;font-size:11px;line-height:1.4;color:#64748b;margin-top:5px}
+  .sy-life-arrow{display:none}
+  .sy-life-failed{grid-column:1/-1;display:flex;align-items:center;gap:12px;border:1px dashed #fca5a5;background:#fff7f7;border-radius:12px;padding:12px 16px;color:#991b1b}
+  .sy-life-failed strong,.sy-life-failed small{display:block}.sy-life-failed small{font-size:12px;color:#7f1d1d;margin-top:2px}
+  .sy-life-fail-icon{width:28px;height:28px;border-radius:50%;background:#fee2e2;display:grid;place-items:center;font-weight:900;flex-shrink:0}
+  .sy-note{padding:17px 19px;border-radius:12px;margin:22px 0 28px;border:1px solid}
+  .sy-note p{font-size:14.5px;margin:5px 0 0}
+  .sy-note-blue{background:#f5f7ff;border-color:#dbe3ff;color:#334155}
+  .sy-note-amber{background:#fffbeb;border-color:#fde68a;color:#78350f}
+  .sy-note strong{font-size:14px;color:#0f172a}
+  .sy-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 28px}
+  .sy-status-item{padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+  .sy-status-item p{font-size:13.5px;margin:10px 0 0}
+  .sy-status-pill{display:inline-flex;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800}
+  .sy-status-pill.sent{background:#eff6ff;color:#1d4ed8}.sy-status-pill.delivered{background:#ecfdf5;color:#047857}.sy-status-pill.read{background:#f0edff;color:#5b21b6}.sy-status-pill.failed{background:#fef2f2;color:#b91c1c}
+  .sy-numbered-list{counter-reset:sy-step;list-style:none;padding:0!important}
+  .sy-numbered-list li{counter-increment:sy-step;position:relative;padding-left:44px;margin:0 0 14px;min-height:32px}
+  .sy-numbered-list li:before{content:counter(sy-step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px;background:#f0edff;color:#4b2eeb;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .sy-check-bullets{list-style:none;padding:0!important}
+  .sy-check-bullets li{position:relative;padding-left:27px}
+  .sy-check-bullets li:before{content:"✓";position:absolute;left:0;top:0;color:#4b2eeb;font-weight:900}
+  .sy-window-visual{padding:20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;margin:24px 0}
+  .sy-window-step{display:flex;align-items:center;gap:14px;position:relative}
+  .sy-window-step>span{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#e2e8f0;color:#475569;font-size:11px;font-weight:900;flex-shrink:0}
+  .sy-window-step strong,.sy-window-step small{display:block}.sy-window-step strong{font-size:14px;color:#0f172a}.sy-window-step small{font-size:12.5px;color:#64748b;margin-top:3px}
+  .sy-window-step em{margin-left:auto;font-size:10px;font-style:normal;font-weight:800;color:#047857;background:#d1fae5;padding:5px 8px;border-radius:99px}
+  .sy-window-step em.expired{color:#92400e;background:#fef3c7}
+  .sy-window-step.active>span{background:#4b2eeb;color:#fff}
+  .sy-window-line{height:18px;border-left:2px dashed #cbd5e1;margin:3px 0 3px 16px}
+  .sy-code-search{display:flex;align-items:center;gap:10px;border:1px solid #cbd5e1;border-radius:11px;padding:0 13px;margin:14px 0 18px}
+  .sy-code-search svg{width:20px;height:20px;color:#64748b;flex-shrink:0}
+  .sy-code-search input{width:100%;border:0;outline:none;min-height:48px;font:inherit;color:#0f172a}
+  .sy-code-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .sy-code-row{border:1px solid #e2e8f0;border-radius:12px;padding:15px;background:#fff}
+  .sy-code-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .sy-code-top code{font-size:13px;font-weight:900;color:#4b2eeb;background:#f0edff;border:0}
+  .sy-code-tag{font-size:9px;text-transform:uppercase;letter-spacing:.05em;font-weight:900;padding:4px 7px;border-radius:99px}
+  .sy-code-tag.stop{background:#fee2e2;color:#991b1b}.sy-code-tag.fix{background:#dbeafe;color:#1e40af}.sy-code-tag.wait{background:#fef3c7;color:#92400e}
+  .sy-code-row h3{font-size:14px;margin:0 0 6px}.sy-code-row p{font-size:12.5px;line-height:1.5;margin:0 0 9px}
+  .sy-code-action{font-size:12px;line-height:1.5;color:#334155;padding-top:9px;border-top:1px solid #f1f5f9}
+  .sy-no-results{padding:14px;background:#fff7ed;border-radius:10px;font-size:13px}
+  .sy-retry-grid,.sy-prevention-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px 0 30px}
+  .sy-retry-card,.sy-prevention-card{border:1px solid #e2e8f0;border-radius:13px;padding:18px;background:#fff}
+  .sy-retry-label{font-size:9px;font-weight:900;letter-spacing:.09em}
+  .sy-retry-card h3{font-size:16px;margin:7px 0 7px}.sy-retry-card p,.sy-prevention-card p{font-size:13.5px;line-height:1.55;margin:0}
+  .retry-green{background:#f0fdf4;border-color:#bbf7d0}.retry-green .sy-retry-label{color:#15803d}
+  .retry-blue{background:#eff6ff;border-color:#bfdbfe}.retry-blue .sy-retry-label{color:#1d4ed8}
+  .retry-amber{background:#fffbeb;border-color:#fde68a}.retry-amber .sy-retry-label{color:#a16207}
+  .retry-red{background:#fff1f2;border-color:#fecdd3}.retry-red .sy-retry-label{color:#be123c}
+  .sy-code-sample{white-space:pre;overflow:auto;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:18px;font-size:12px;line-height:1.65;margin:20px 0 24px}
+  .sy-code-sample code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+  .sy-prevention-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#f0edff;color:#4b2eeb;margin-bottom:12px}
+  .sy-prevention-icon svg{width:21px;height:21px}
+  .sy-prevention-card h3{font-size:15px;margin:0 0 6px}
+  .sy-progress-ring{background:#f0edff;color:#4b2eeb;border-radius:12px;padding:9px 12px;text-align:center;min-width:64px}
+  .sy-progress-ring strong,.sy-progress-ring small{display:block}.sy-progress-ring strong{font-size:14px}.sy-progress-ring small{font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+  .sy-progress-track{height:7px;background:#eef2f7;border-radius:99px;overflow:hidden;margin:-3px 0 18px}
+  .sy-progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4b2eeb,#8b5cf6);transition:width .2s}
+  .sy-check-row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #f1f5f9;cursor:pointer}
+  .sy-check-row input{width:17px;height:17px;margin-top:3px;accent-color:#4b2eeb;flex-shrink:0}
+  .sy-check-row strong,.sy-check-row small{display:block}.sy-check-row strong{font-size:13.5px;color:#0f172a}.sy-check-row small{font-size:12px;color:#64748b;margin-top:3px}
+  .sy-check-row:has(input:checked) strong{text-decoration:line-through;color:#64748b}
+  .sy-checklist-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:14px;font-size:12px;color:#64748b}
+  .sy-checklist-foot button{border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:7px 11px;font-weight:700;color:#475569;cursor:pointer}
+  .sy-faq-section details{border:1px solid #e2e8f0;border-radius:11px;padding:0 16px;margin:10px 0;background:#fff}
+  .sy-faq-section summary{font-size:14px;font-weight:800;color:#0f172a;padding:16px 28px 16px 0;cursor:pointer;position:relative;list-style:none}
+  .sy-faq-section summary::-webkit-details-marker{display:none}
+  .sy-faq-section summary:after{content:"+";position:absolute;right:0;top:13px;color:#4b2eeb;font-size:21px;font-weight:500}
+  .sy-faq-section details[open] summary:after{content:"−"}
+  .sy-faq-section details p{font-size:14px;margin:0 0 16px}
+  .sy-source-list{padding-left:22px!important}
+  .sy-source-list li{margin-bottom:13px}
+  .sy-source-list a{font-weight:700;color:#4b2eeb;text-decoration:underline;text-underline-offset:3px}
+  .sy-source-list span{display:block;font-size:12.5px;color:#64748b}
+  .sy-editorial-note{font-size:12.5px!important;color:#64748b!important;border-top:1px solid #e2e8f0;padding-top:16px;margin-top:24px}
+  .sy-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(max-width:720px){
+    .sy-answer-card{grid-template-columns:1fr;padding:18px}.sy-lifecycle{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sy-status-grid,.sy-code-results,.sy-retry-grid,.sy-prevention-grid{grid-template-columns:1fr}
+    .sy-diagnostic,.sy-code-tool,.sy-checklist{padding:17px}
+    .sy-checklist-foot{align-items:flex-start;flex-direction:column}
+    .sy-window-step em{font-size:9px}
+  }
+  @media(prefers-reduced-motion:reduce){.sy-progress-track span{transition:none}}
+
+  .sy-hero-illustration{background:#10182b}.sy-hero-illustration svg{display:block;width:100%;height:auto}
+  .sy-sidebar-toc nav{display:flex;flex-direction:column;gap:11px}.sy-sidebar-toc nav a{font-size:13px;font-weight:650;color:#475569}.sy-sidebar-toc nav a:hover{color:#4b2eeb}
+  .blog-sidebar{max-height:calc(100vh - 115px)}
+  @media(max-width:992px){.blog-sidebar{position:static;max-height:none;overflow:visible}}
+</style>
+  <link rel="stylesheet" href="../samyoj-nav.css">
+  <link rel="stylesheet" href="../samyoj-magic-bar.css?v=1">
+  <link rel="stylesheet" href="../samyoj-transitions.css?v=2">
+  <link rel="stylesheet" href="../samyoj-blog-post-responsive.css?v=1">
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":"Organization",
+        "@id":"https://samyoj.com/#organization",
+        "name":"Samyoj",
+        "url":"https://samyoj.com/"
+      },
+      {
+        "@type":"BlogPosting",
+        "@id":"https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered#article",
+        "headline":"WhatsApp Business API Messages Not Delivered? How to Find the Cause and Fix It",
+        "description":"Messages stuck on sent, failed broadcasts, template errors or missing delivery updates? Learn how to diagnose WhatsApp Business API delivery problems, understand common error codes and fix the right issue without risky retries.",
+        "mainEntityOfPage":{"@type":"WebPage","@id":"https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered"},
+        "url":"https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered",
+        "datePublished":"2026-12-05",
+        "dateModified":"2026-12-05",
+        "inLanguage":"en-IN",
+        "author":{"@type":"Organization","name":"Samyoj Editorial Team","url":"https://samyoj.com/"},
+        "publisher":{"@id":"https://samyoj.com/#organization"},
+        "articleSection":"Troubleshooting",
+        "keywords":["WhatsApp Business API message not delivered","WhatsApp API troubleshooting","WhatsApp Cloud API error codes","WhatsApp message delivery failed"],
+        "isAccessibleForFree":true
+      },
+      {
+        "@type":"BreadcrumbList",
+        "@id":"https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered#breadcrumb",
+        "itemListElement":[
+          {"@type":"ListItem","position":1,"name":"Home","item":"https://samyoj.com/"},
+          {"@type":"ListItem","position":2,"name":"Blog","item":"https://samyoj.com/blog"},
+          {"@type":"ListItem","position":3,"name":"WhatsApp Business API Messages Not Delivered","item":"https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="noScript">
+  <script>
+    (function () {
+      function init() {
+        if (document.getElementById('aisensy-magic-bar')) return;
+        var html = '<div id="aisensy-magic-bar" role="region" aria-label="Announcement"><div class="mb-inner"><div class="mb-seg mb-seg-left"><span class="mb-pill"><svg class="mb-spark" viewBox="0 0 128 128" fill="none" aria-hidden="true"><path d="M40 64C52 61 61 52 64 40C67 52 76 61 88 64C76 67 67 76 64 88C61 76 52 67 40 64Z" fill="currentColor"/></svg>NEW</span></div><span class="mb-divider" aria-hidden="true"></span><div class="mb-seg mb-seg-mid"><svg class="mb-icon" viewBox="0 0 24 24" fill="none"><path d="M7.5 18.2 4.2 20.5V7.2A2.7 2.7 0 0 1 6.9 4.5h10.2A2.7 2.7 0 0 1 19.8 7.2v8.3a2.7 2.7 0 0 1-2.7 2.7H7.5z" stroke="currentColor" stroke-width="1.7"/><circle cx="9.2" cy="11.2" r="1.05" fill="currentColor"/><circle cx="12" cy="11.2" r="1.05" fill="currentColor"/><circle cx="14.8" cy="11.2" r="1.05" fill="currentColor"/></svg><span class="mb-title"><span class="mb-title-full">Smarter conversations start with <strong>AI Agents</strong></span></span></div><span class="mb-divider" aria-hidden="true"></span><a class="mb-cta" href="../features.html"><span class="mb-cta-text">Explore</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>';
+        document.body.insertAdjacentHTML('afterbegin', html);
+        var bar = document.getElementById('aisensy-magic-bar');
+        function sync() { var h = bar ? bar.offsetHeight : 0; document.documentElement.style.setProperty('--um-banner-height', h + 'px'); document.body.style.setProperty('--um-banner-height', h + 'px'); }
+        sync();
+        if ('ResizeObserver' in window && bar) { new ResizeObserver(sync).observe(bar); }
+        window.addEventListener('resize', sync); window.addEventListener('load', sync);
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+    })();
+  </script>
+  <script>document.body.classList.remove('noScript');</script>
+
+  <!-- Site Header Component -->
+  <header class="_58ce83d8">
+    <style>body { --um-header-height: calc(65px + var(--um-banner-height, 0px)) }</style>
+    <div class="umso-header _37ad9200 header-hdr_lbofppypi0 buttons-btn_nob6m8rpy4">
+      <div id="um-header-banner" style="display:none"></div>
+      <div class="umso-animated umso-animating" style="width:100%">
+        <div class="_f4c879d8">
+          <div class="_592c9c5c wr">
+            <nav id="985hzqm8a3" class="_cd1263f2 um-nav-wrapper um-links-centered um-hidden" style="position:relative">
+              <div class="um-nav-children">
+                <div class="_730f12a7"><a href="../index.html" style="display: inline-flex; gap: 10px;"><img
+                      src="../images/samyoj-logo-new.png" alt="Samyoj — Business Automation &amp; CRM" width="160" height="53" decoding="async" /></a></div>
+              </div>
+              <ul class="um-nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../features.html">Features</a></li>
+                <li><a href="../pricing.html">Pricing</a></li>
+                <li><a href="../industries.html">Industries</a></li>
+                <li><a href="../blog.html">Blog</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+              </ul>
+              <div class="um-nav-buttons"><button target="_blank" rel="noopener noreferrer" id="btn_7z9u86l3cj"
+                  class="_af9d7b85 btn primary um-dragging"><span>Start for FREE</span><svg width="1em"
+                    viewBox="0 0 15 12" xmlns="http://www.w3.org/2000/svg" class="um-arrow">
+                    <path
+                      d="M9.6 7H1a1 1 0 1 1 0-2h8.6L7 2.4A1 1 0 0 1 8.4 1l4.3 4.2c.2.3.3.5.3.8 0 .3-.1.5-.3.7L8.4 11A1 1 0 1 1 7 9.5L9.6 7z"
+                      fill="currentColor"></path>
+                  </svg></button>
+                <script>(function () {
+              document.getElementById('btn_7z9u86l3cj').addEventListener('click', function (e) {
+                (function redirectWithParams() {
+                  const query = window.location.search;
+                  const targetUrl = "https://app.samyoj.com/";
+                  if (query) {
+                    window.location.href = targetUrl + query;
+                  } else {
+                    window.location.href = targetUrl;
+                  }
+                })();
+              })
+            })()</script><a href="https://app.samyoj.com/" target="_blank" rel="noopener noreferrer"
+                  id="btn_a5nqj6swnc" class="_4b6ab900 btn um-dragging"><span>Login</span><svg width="1em"
+                    viewBox="0 0 15 12" xmlns="http://www.w3.org/2000/svg" class="um-arrow">
+                    <path
+                      d="M9.6 7H1a1 1 0 1 1 0-2h8.6L7 2.4A1 1 0 0 1 8.4 1l4.3 4.2c.2.3.3.5.3.8 0 .3-.1.5-.3.7L8.4 11A1 1 0 1 1 7 9.5L9.6 7z"
+                      fill="currentColor"></path>
+                  </svg></a>
+              </div>
+            </nav><button id="985hzqm8a3-drawerTrigger" class="um-nav-drawerTrigger" title="Open Mobile Menu"></button>
+            <div id="985hzqm8a3-drawer" class="_cd1263f2 um-nav-drawer sy-drawer um-hidden">
+              <header class="sy-drawer-head">
+                <a class="sy-drawer-brand" href="../index.html"><img src="../images/samyoj-logo-new.png" alt="Samyoj" width="160" height="53" decoding="async" /></a>
+                <button type="button" class="um-nav-drawerClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg></button>
+              </header>
+              <ul class="um-drawer-links sy-drawer-links">
+                <li><a class="sy-drawer-link" href="../index.html"><span class="sy-drawer-label">Home</span></a></li>
+                <li><a class="sy-drawer-link" href="../features.html"><span class="sy-drawer-label">Features</span></a></li>
+                <li><a class="sy-drawer-link" href="../pricing.html"><span class="sy-drawer-label">Pricing</span></a></li>
+                <li><a class="sy-drawer-link" href="../industries.html"><span class="sy-drawer-label">Industries</span></a></li>
+                <li><a class="sy-drawer-link" href="../blog.html" aria-current="page"><span class="sy-drawer-label">Blog</span></a></li>
+                <li><a class="sy-drawer-link" href="../contact.html"><span class="sy-drawer-label">Contact</span></a></li>
+              </ul>
+            </div>
+            <script>!function () { const e = document.getElementById('985hzqm8a3'); if (!e) return; const t = document.querySelector('.umso-header'); t && t.appendChild(document.getElementById('985hzqm8a3-drawer')); const n = document.getElementById('985hzqm8a3-drawerTrigger'), d = document.getElementById('985hzqm8a3-drawer'); document.addEventListener('click', function (e) { if (d.contains(e.target) || n.contains(e.target) || e.target === n) return; d.classList.add('um-hidden') }); const i = d.querySelector('.um-nav-drawerClose'); n.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); d.classList.remove('um-hidden') }); i.addEventListener('click', function () { d.classList.add('um-hidden') }); const BP = 960; function f() { if (window.innerWidth <= BP) { e.classList.add('um-hidden'); n.classList.remove('um-hidden'); } else { e.classList.remove('um-hidden'); n.classList.add('um-hidden'); d.classList.add('um-hidden'); } } window.addEventListener('resize', f); f(); }();</script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Blog Content -->
+  <main class="blog-post-page">
+    <div class="blog-post-container">
+
+      <!-- Breadcrumb Navigation -->
+      <nav class="blog-breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep">›</span>
+        <a href="../blog.html">Blog</a>
+        <span class="sep">›</span>
+        <span class="current">WhatsApp Business API Messages Not Delivered? How to Find the Cause and Fix It</span>
+      </nav>
+
+      <!-- Main 2-Column Grid -->
+      <div class="blog-grid">
+
+        <!-- Left Main Content Column (~68%) -->
+        <article class="blog-main-content">
+
+          <div class="blog-category-badge">Troubleshooting</div>
+
+          <h1 class="blog-article-title sy-hero-anim" style="--sy-hero-i:0">WhatsApp Business API Messages Not Delivered? How to Find the Cause and Fix It</h1>
+
+          <p class="blog-article-subtitle sy-hero-anim" style="--sy-hero-i:1">Messages stuck on sent, failed broadcasts, template errors or missing delivery updates? Learn how to diagnose WhatsApp Business API delivery problems, understand common error codes and fix the right issue without risky retries.</p>
+
+          <div class="blog-meta-bar">
+            <div class="blog-author-info">
+              <div class="blog-author-avatar">S</div>
+              <div class="blog-author-details">
+                <div class="blog-author-name">
+                  Samyoj Editorial Team
+                  
+                </div>
+                <div class="blog-author-date">December 5, 2026 · 18 min read</div>
+              </div>
+            </div>
+
+            <div class="blog-share-group">
+              <span class="blog-share-label">Share:</span>
+              <a href="https://api.whatsapp.com/send?text=WhatsApp Business API Messages Not Delivered? How to Find the Cause and Fix It%20https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered" target="_blank" class="blog-share-btn" title="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg></a>
+              <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered" target="_blank" class="blog-share-btn" title="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+              <a href="https://twitter.com/intent/tweet?text=WhatsApp Business API Messages Not Delivered? How to Find the Cause and Fix It&url=https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered" target="_blank" class="blog-share-btn" title="Share on X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+              <button onclick="navigator.clipboard.writeText(window.location.href); alert('Link copied to clipboard!');" class="blog-share-btn" title="Copy Link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></button>
+            </div>
+          </div>
+
+          <!-- Featured Hero Image -->
+          <div class="blog-hero-media sy-hero-illustration">
+            <svg viewBox="0 0 1100 420" role="img" aria-labelledby="sy-hero-title sy-hero-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="sy-hero-title">WhatsApp message delivery troubleshooting</title><desc id="sy-hero-desc">A message travels through an API status panel with sent, delivered and failed states.</desc>
+              <defs><linearGradient id="syHeroBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10182b"/><stop offset="1" stop-color="#25205a"/></linearGradient><linearGradient id="syHeroAccent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a7cff"/><stop offset="1" stop-color="#4b2eeb"/></linearGradient><filter id="syHeroShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#050816" flood-opacity=".3"/></filter></defs>
+              <rect width="1100" height="420" rx="20" fill="url(#syHeroBg)"/>
+              <circle cx="940" cy="40" r="180" fill="#5b4ad8" opacity=".14"/><circle cx="100" cy="390" r="210" fill="#6f55e8" opacity=".12"/>
+              <text x="68" y="88" fill="#b8aaff" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">MESSAGE DELIVERY, MADE CLEAR</text>
+              <text x="68" y="142" fill="#fff" font-family="Manrope,Inter,Arial,sans-serif" font-size="35" font-weight="800">Find the failure point.</text>
+              <text x="68" y="177" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="17">Read the status. Understand the error. Fix the cause.</text>
+              <g filter="url(#syHeroShadow)">
+                <rect x="68" y="220" width="275" height="132" rx="16" fill="#fff"/>
+                <rect x="90" y="244" width="42" height="42" rx="12" fill="#ede9fe"/><path d="M102 255h18v14h-18zM102 256l9 7 9-7" fill="none" stroke="#5b35e8" stroke-width="2" stroke-linejoin="round"/>
+                <text x="146" y="259" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">API RESPONSE</text><text x="90" y="317" fill="#0f172a" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800">Message ID received</text>
+                <rect x="370" y="220" width="275" height="132" rx="16" fill="#fff"/>
+                <rect x="392" y="244" width="42" height="42" rx="12" fill="#dbeafe"/><path d="M402 265h22m-7-7 7 7-7 7" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="448" y="259" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">STATUS WEBHOOK</text><text x="392" y="317" fill="#0f172a" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800">Delivery confirmed?</text>
+                <rect x="672" y="220" width="360" height="132" rx="16" fill="#fff"/>
+                <rect x="694" y="244" width="42" height="42" rx="12" fill="#fee2e2"/><path d="M707 255l16 16m0-16-16 16" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="750" y="259" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">ERROR DETAILS</text><text x="694" y="317" fill="#0f172a" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800">Find the right fix</text>
+              </g>
+              <path d="M345 286h22m278 0h22" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 7"/>
+              <text x="68" y="390" fill="#a5b4fc" font-family="Inter,Arial,sans-serif" font-size="12">A practical guide for business teams and developers</text>
+            </svg>
+          </div>
+
+          <!-- Table of Contents Box -->
+          <div class="blog-toc-box">
+            <div class="blog-toc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="blog-toc-content">
+              <div class="blog-toc-title">In this article</div>
+              <ul class="blog-toc-list">
+<li><a href="#quick-answer">The short answer</a></li>
+<li><a href="#start-here">Find your delivery problem</a></li>
+<li><a href="#message-lifecycle">Understand message statuses</a></li>
+<li><a href="#first-checks">The first 10 checks</a></li>
+<li><a href="#common-causes">Why messages fail</a></li>
+<li><a href="#error-code-finder">Error code finder</a></li>
+<li><a href="#fix-by-category">Step-by-step fixes</a></li>
+<li><a href="#retry-safely">When to retry</a></li>
+<li><a href="#webhook-debugging">Webhook troubleshooting</a></li>
+<li><a href="#broadcast-prevention">Prevent future failures</a></li>
+<li><a href="#india-businesses">India-specific checks</a></li>
+<li><a href="#faqs">FAQs</a></li>
+<li><a href="#sources">Official sources</a></li>
+</ul>
+            </div>
+          </div>
+
+          <!-- Prose Body Content -->
+          <div class="blog-prose">
+            <!-- Article Body Content HTML inserted here -->
+            
+<section id="quick-answer" class="sy-article-section">
+  <div class="sy-answer-card">
+    <div class="sy-answer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v9m0 5v.01M4.93 4.93l14.14 14.14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+    <div><span class="sy-eyebrow">THE SHORT ANSWER</span><h2>First, find out where the message stopped.</h2>
+      <p>A successful WhatsApp API request does not prove that the customer received the message. Match the message ID from your send response with its later status update. Then read the error code and its details. The cause may be the recipient, a closed customer-service window, a template, a sending limit, account setup or your webhook integration.</p>
+    </div>
+  </div>
+  <p>If you are looking at a dashboard that says <strong>Sent</strong>, but the customer says nothing arrived, do not immediately send the same message again. A duplicate may confuse the customer, and repeated retries can make a rate or quality problem worse.</p>
+  <p>This guide walks through the checks in the order that usually makes the most sense: start with the message status, identify the failure category, fix the cause, and only then decide whether another send is appropriate.</p>
+</section>
+
+<section id="start-here" class="sy-article-section">
+  <h2>Start here: what exactly is happening?</h2>
+  <p>Choose the situation that looks closest to yours. The guide will point you to the first checks worth making. It is a troubleshooting aid, not a live connection to your WhatsApp account, so it cannot inspect your actual messages or account status.</p>
+  <div class="sy-diagnostic" id="sy-diagnostic">
+    <div class="sy-tool-heading"><div><span class="sy-eyebrow">INTERACTIVE CHECK</span><h3>Find your delivery problem</h3><p>Pick the symptom you can see in your inbox, campaign report or API logs.</p></div><span class="sy-tool-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6M18 10v8m-4-4h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+    <label class="sy-field-label" for="sy-problem">What is going wrong?</label>
+    <select id="sy-problem" class="sy-select">
+      <option value="">Select a problem</option>
+      <option value="sent">The message says Sent, but not Delivered</option>
+      <option value="failed">The message shows Failed or an error code</option>
+      <option value="broadcast">Only some broadcast recipients receive messages</option>
+      <option value="template">An approved template is not sending</option>
+      <option value="webhook">Delivery status is not updating in my dashboard</option>
+      <option value="incoming">Customer replies are missing from my inbox</option>
+      <option value="auth">The API request is rejected or authentication fails</option>
+    </select>
+    <div class="sy-diagnostic-result" id="sy-diagnostic-result" aria-live="polite">
+      <div class="sy-result-placeholder"><span class="sy-result-dot"></span><span>Your first troubleshooting steps will appear here.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="message-lifecycle" class="sy-article-section">
+  <h2>Understand message statuses before changing anything</h2>
+  <p>Think of a WhatsApp message as a parcel. Your API request is the booking. A message ID is the tracking number. The delivery status is the proof of what happened after the request was accepted.</p>
+  <p>When a send request succeeds, the response normally includes a WhatsApp message ID, often called a <code>wamid</code>. Keep that ID. Later status notifications let your system follow the message beyond the initial API response.</p>
+  <div class="sy-lifecycle" role="img" aria-label="WhatsApp message lifecycle: API request accepted, sent, delivered, read, or failed">
+    <div class="sy-life-node"><span class="sy-life-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><strong>Request accepted</strong><small>API returns a message ID</small></div>
+    <span class="sy-life-arrow" aria-hidden="true">→</span>
+    <div class="sy-life-node"><span class="sy-life-icon"><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Sent</strong><small>WhatsApp reports it sent</small></div>
+    <span class="sy-life-arrow" aria-hidden="true">→</span>
+    <div class="sy-life-node"><span class="sy-life-icon"><svg viewBox="0 0 24 24"><path d="M3 12.5 8.5 18 21 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Delivered</strong><small>Reached the recipient</small></div>
+    <span class="sy-life-arrow" aria-hidden="true">→</span>
+    <div class="sy-life-node"><span class="sy-life-icon"><svg viewBox="0 0 24 24"><path d="m2 12 4-4 4 4 4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12v6h20v-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><strong>Read</strong><small>Recipient opened it</small></div>
+    <div class="sy-life-failed"><span class="sy-life-fail-icon">!</span><div><strong>Failed</strong><small>A status update can include an error code and details explaining why delivery failed.</small></div></div>
+  </div>
+  <div class="sy-note sy-note-blue"><strong>Important distinction</strong><p>A successful HTTP response and a message ID tell you that the request was accepted for processing. They do not, by themselves, confirm delivery. Your application should also process the relevant status webhooks.</p></div>
+  <h3>What each status tells you</h3>
+  <div class="sy-status-grid">
+    <div class="sy-status-item"><span class="sy-status-pill sent">Sent</span><p>The platform has reported the message as sent. Continue checking for the next status.</p></div>
+    <div class="sy-status-item"><span class="sy-status-pill delivered">Delivered</span><p>The message reached the recipient's WhatsApp account/device.</p></div>
+    <div class="sy-status-item"><span class="sy-status-pill read">Read</span><p>The recipient has read the message, where read receipts are available.</p></div>
+    <div class="sy-status-item"><span class="sy-status-pill failed">Failed</span><p>The message could not be sent or delivered. Inspect the error object for the reason.</p></div>
+  </div>
+  <p>Do not treat the absence of a new status in your own dashboard as proof that Meta did not send one. Your webhook endpoint may be unavailable, unsubscribed from the required field, rejecting the request or failing to save the event.</p>
+</section>
+
+<section id="first-checks" class="sy-article-section">
+  <h2>The first 10 checks to make</h2>
+  <p>Before changing your integration, collect a little evidence. These checks help separate a one-recipient issue from a campaign-wide or system-wide problem.</p>
+  <ol class="sy-numbered-list">
+    <li><strong>Find the message ID.</strong> Open the API response or message record and copy the <code>wamid</code>.</li>
+    <li><strong>Open the complete status event.</strong> Look for the matching ID in the WhatsApp <code>statuses</code> webhook array.</li>
+    <li><strong>Read the error code and details.</strong> If the status is failed, inspect <code>errors[].code</code> and <code>errors[].error_data.details</code>.</li>
+    <li><strong>Check the recipient number.</strong> Verify the country code and the number format. For India, confirm the correct +91 number without accidentally duplicating the country code.</li>
+    <li><strong>Check the message type.</strong> Was it a free-form reply, a template, media or an interactive message?</li>
+    <li><strong>Check the last customer message time.</strong> Was the customer-service window still open when you sent a free-form reply?</li>
+    <li><strong>Check template status and language.</strong> Confirm the exact template name, language and current status in WhatsApp Manager.</li>
+    <li><strong>Check account and number health.</strong> Look for quality, messaging-limit, registration or payment warnings in the relevant Meta tools.</li>
+    <li><strong>Check webhook delivery.</strong> Confirm that your endpoint received the event and returned a successful response.</li>
+    <li><strong>Compare patterns.</strong> Is this one recipient, one template, one sender number, one campaign or every message?</li>
+  </ol>
+  <p>The pattern is often more useful than the first error message. If only one number fails, investigate that recipient first. If every template fails, inspect the template, account and integration configuration before changing individual contacts.</p>
+</section>
+
+<section id="common-causes" class="sy-article-section">
+  <h2>Why WhatsApp Business API messages fail</h2>
+  <h3>1. The recipient cannot receive the message</h3>
+  <p>One customer can be unreachable even when the rest of your campaign works normally. The number may be incorrect, may not be registered on WhatsApp, or may not currently be able to receive the message. Meta's error reference describes these situations under recipient-delivery errors.</p>
+  <p><strong>What to do:</strong> verify the number with the customer, including the country code. Ask them to confirm that the number is active on WhatsApp and that their app is up to date. If the platform reports the recipient as undeliverable, do not keep retrying the same message in a loop. Use another permitted contact method if the message is important.</p>
+  <h3>2. The 24-hour customer-service window has closed</h3>
+  <p>When a customer messages your business, a customer-service window opens. During the 24 hours after the customer's last message, you can generally send free-form replies. Once that window closes, a business-initiated message must use an approved template that is appropriate for its purpose.</p>
+  <p>This is why a reply that worked yesterday may fail today. The message text itself may be fine; the conversation window has changed.</p>
+  <div class="sy-window-visual">
+    <div class="sy-window-step"><span>01</span><div><strong>Customer sends a message</strong><small>The customer starts or reopens the conversation.</small></div></div>
+    <div class="sy-window-line"></div>
+    <div class="sy-window-step active"><span>02</span><div><strong>24-hour service window</strong><small>Free-form customer-service replies are generally allowed.</small></div><em>Window open</em></div>
+    <div class="sy-window-line"></div>
+    <div class="sy-window-step"><span>03</span><div><strong>Window expires</strong><small>Use an approved template for a business-initiated message.</small></div><em class="expired">Template required</em></div>
+  </div>
+  <p><strong>What to do:</strong> check the timestamp of the customer's most recent message, not the time your agent opened the chat. If the window has expired, select an approved template that matches the actual message purpose. Do not try to disguise a promotional message as a utility update.</p>
+  <h3>3. The template is missing, mismatched or unavailable</h3>
+  <p>A template can fail even if someone remembers seeing it approved earlier. The template may be in a different language, the name may be misspelled, the status may have changed, or the values supplied for its variables may not match the approved structure.</p>
+  <ul class="sy-check-bullets">
+    <li>Confirm the exact template name and language code.</li>
+    <li>Check the current status in WhatsApp Manager.</li>
+    <li>Count the variables in the approved template and the API payload.</li>
+    <li>Check variable order, type and formatting.</li>
+    <li>Review whether the template is paused or disabled.</li>
+  </ul>
+  <p><strong>What to do:</strong> fix the template or payload first. Sending the same malformed request again will not solve a parameter mismatch.</p>
+  <h3>4. A sending or recipient-level limit has been reached</h3>
+  <p>WhatsApp applies different limits to sending throughput and repeated messages to the same recipient. A campaign can therefore be partially successful: some messages are processed while others encounter a limit.</p>
+  <p><strong>What to do:</strong> inspect the specific code and details. Reduce the sending rate where the error points to throughput. Space out repeated messages to the same person where a pair limit applies. Avoid treating every limit as a generic HTTP 429 response; some WhatsApp-specific limit errors can arrive inside a 4xx Graph API response.</p>
+  <h3>5. Quality or recipient-engagement protections have intervened</h3>
+  <p>Meta may limit delivery when sending patterns create poor recipient experiences. A campaign with stale contacts, unclear consent, irrelevant promotions or repeated messages can create blocks and spam reports.</p>
+  <p><strong>What to do:</strong> pause the affected promotional send, review opt-in evidence and audience relevance, check template quality and inspect the account's current status. Do not try to work around a restriction by switching templates or sending the same content repeatedly.</p>
+  <h3>6. Authentication, registration or billing is blocking the send</h3>
+  <p>Some failures are not about the customer or message content at all. The access token may have expired, a required permission may be missing, the phone number may not be registered on the platform, or the WhatsApp Business Account may have a payment issue.</p>
+  <p><strong>What to do:</strong> inspect the complete Graph API error response, then check the relevant app permissions, token, phone-number registration and billing settings. Keep access tokens out of browser code, public repositories and screenshots.</p>
+  <h3>7. Your webhook or dashboard is losing the status update</h3>
+  <p>Sometimes WhatsApp has produced a status update, but your application never records it. A webhook URL can be misconfigured, the app may not be subscribed to the <code>messages</code> field, or the endpoint may return an error before saving the event.</p>
+  <p><strong>What to do:</strong> check the webhook configuration, endpoint logs and event storage. Match every status event to the original message ID. Make your event handler safe to process the same notification more than once.</p>
+</section>
+
+<section id="error-code-finder" class="sy-article-section">
+  <h2>WhatsApp API error code finder</h2>
+  <p>Search for the code shown in your API response or failed-status webhook. The descriptions below are plain-English summaries to help you decide what to inspect next. They are not a replacement for the current Meta error reference: always read the full error details returned for your request.</p>
+  <div class="sy-code-tool" id="sy-code-tool">
+    <div class="sy-code-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><label class="sy-visually-hidden" for="sy-code-search">Search WhatsApp error codes</label><input id="sy-code-search" type="search" placeholder="Search a code or problem, e.g. 131047" autocomplete="off"></div>
+    <div class="sy-code-results" id="sy-code-results" aria-live="polite">
+      <article class="sy-code-row" data-code="131026" data-search="recipient undeliverable number whatsapp phone"><div class="sy-code-top"><code>131026</code><span class="sy-code-tag stop">Recipient check</span></div><h3>Message undeliverable</h3><p>The recipient cannot currently receive the message. Check the number and recipient eligibility.</p><div class="sy-code-action"><strong>Next step:</strong> Verify the country code and WhatsApp number. Do not retry unchanged in a loop.</div></article>
+      <article class="sy-code-row" data-code="131047" data-search="24 hour window re engagement template customer last reply"><div class="sy-code-top"><code>131047</code><span class="sy-code-tag fix">Messaging window</span></div><h3>Re-engagement message required</h3><p>More than 24 hours have passed since the recipient last messaged the business.</p><div class="sy-code-action"><strong>Next step:</strong> Use an approved template that fits the message purpose.</div></article>
+      <article class="sy-code-row" data-code="131049" data-search="per user marketing cap held back engagement recipient"><div class="sy-code-top"><code>131049</code><span class="sy-code-tag wait">Recipient protection</span></div><h3>Message not delivered to protect engagement</h3><p>Meta may hold back a marketing message to protect the recipient's experience.</p><div class="sy-code-action"><strong>Next step:</strong> Do not immediately resend the same marketing message. Review audience relevance and follow the returned details.</div></article>
+      <article class="sy-code-row" data-code="130429" data-search="throughput rate limit too many messages per second"><div class="sy-code-top"><code>130429</code><span class="sy-code-tag wait">Throughput</span></div><h3>Cloud API message throughput reached</h3><p>The sending rate has exceeded the available throughput for the phone number.</p><div class="sy-code-action"><strong>Next step:</strong> Slow the queue, apply backoff and resume gradually when permitted.</div></article>
+      <article class="sy-code-row" data-code="131048" data-search="spam quality rate limit blocked flagged"><div class="sy-code-top"><code>131048</code><span class="sy-code-tag stop">Quality / spam limit</span></div><h3>Sending restricted by spam signals</h3><p>Sending may be restricted because too many earlier messages were blocked or flagged as spam.</p><div class="sy-code-action"><strong>Next step:</strong> Pause the affected campaign and review consent, targeting, content and quality before sending again.</div></article>
+      <article class="sy-code-row" data-code="131056" data-search="pair rate limit same sender recipient too many messages"><div class="sy-code-top"><code>131056</code><span class="sy-code-tag wait">Recipient pacing</span></div><h3>Too many messages to the same recipient</h3><p>The sender has sent too many messages to this recipient in a short period.</p><div class="sy-code-action"><strong>Next step:</strong> Space out messages to that recipient and avoid rapid repeated sends.</div></article>
+      <article class="sy-code-row" data-code="131050" data-search="recipient opted out stop marketing messages"><div class="sy-code-top"><code>131050</code><span class="sy-code-tag stop">Opt-out</span></div><h3>Recipient stopped marketing messages</h3><p>The recipient has stopped receiving marketing messages from the business.</p><div class="sy-code-action"><strong>Next step:</strong> Respect the preference. Do not keep retrying marketing messages to that person.</div></article>
+      <article class="sy-code-row" data-code="132000" data-search="template variable parameter count mismatch"><div class="sy-code-top"><code>132000</code><span class="sy-code-tag fix">Template payload</span></div><h3>Template parameter count mismatch</h3><p>The number of variable values in the request does not match the template definition.</p><div class="sy-code-action"><strong>Next step:</strong> Compare the approved template with the payload and provide the exact number of variables in the correct order.</div></article>
+      <article class="sy-code-row" data-code="132001" data-search="template does not exist language not approved"><div class="sy-code-top"><code>132001</code><span class="sy-code-tag fix">Template status</span></div><h3>Template not found or not approved</h3><p>The template is not available under the supplied name and language, or it has not been approved.</p><div class="sy-code-action"><strong>Next step:</strong> Verify the exact name, language code and current approval status.</div></article>
+      <article class="sy-code-row" data-code="132012" data-search="template parameter format variable format"><div class="sy-code-top"><code>132012</code><span class="sy-code-tag fix">Template payload</span></div><h3>Template parameter format is incorrect</h3><p>A variable value does not match the expected format for the template component.</p><div class="sy-code-action"><strong>Next step:</strong> Check the component type and format each variable as the template expects.</div></article>
+      <article class="sy-code-row" data-code="190" data-search="access token expired invalid authentication oauth"><div class="sy-code-top"><code>190</code><span class="sy-code-tag fix">Authentication</span></div><h3>Access token expired or invalid</h3><p>The request could not be authenticated with the supplied access token.</p><div class="sy-code-action"><strong>Next step:</strong> Check token validity, app permissions and token ownership. Store replacement tokens securely.</div></article>
+      <article class="sy-code-row" data-code="131042" data-search="payment billing eligibility payment method"><div class="sy-code-top"><code>131042</code><span class="sy-code-tag fix">Billing</span></div><h3>Business eligibility or payment issue</h3><p>A payment-related issue is preventing the message from being sent.</p><div class="sy-code-action"><strong>Next step:</strong> Review the WhatsApp Business Account payment settings and any account alerts.</div></article>
+      <article class="sy-code-row" data-code="133010" data-search="phone number not registered whatsapp business platform"><div class="sy-code-top"><code>133010</code><span class="sy-code-tag fix">Phone number setup</span></div><h3>Phone number is not registered</h3><p>The sending number is not registered for the WhatsApp Business Platform operation being attempted.</p><div class="sy-code-action"><strong>Next step:</strong> Confirm the correct phone-number ID and complete the required registration steps.</div></article>
+    </div>
+    <p class="sy-no-results" id="sy-code-empty" hidden>No matching code found in this quick reference. Search the complete <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/" target="_blank" rel="noopener noreferrer">Meta error-code reference</a> and inspect the details returned with your error.</p>
+  </div>
+  <div class="sy-note sy-note-amber"><strong>Do not build retry logic from the HTTP status alone.</strong><p>WhatsApp-specific errors can be represented inside Graph API responses in ways that do not match a generic HTTP retry rule. Branch on the Meta error code and details, then apply the handling appropriate to that specific failure.</p></div>
+</section>
+
+<section id="fix-by-category" class="sy-article-section">
+  <h2>How to fix the problem, step by step</h2>
+  <h3>If only one customer is affected</h3>
+  <ol><li>Check the recipient number and country code.</li><li>Read the error details for that message ID.</li><li>Check whether the customer has opted out of marketing messages.</li><li>Check whether the customer-service window is open if you sent free-form text.</li><li>If the recipient is undeliverable, stop repeated attempts and use another permitted route if needed.</li></ol>
+  <h3>If a whole broadcast is failing</h3>
+  <ol><li>Pause the queue if failures are rising quickly.</li><li>Group failures by error code instead of treating every failed row as the same problem.</li><li>Separate recipient-specific errors from account, template and throughput errors.</li><li>Check consent source, audience freshness and the template's current status.</li><li>Resume only after the underlying issue is corrected, at a controlled sending pace.</li></ol>
+  <h3>If an approved template will not send</h3>
+  <ol><li>Open the template in WhatsApp Manager.</li><li>Confirm its exact name, language and current status.</li><li>Compare the approved body, header, footer and buttons with the payload.</li><li>Check that every variable has a value in the correct position and format.</li><li>Read the returned error code and details before attempting another send.</li></ol>
+  <h3>If the API response succeeds but your dashboard says Pending</h3>
+  <ol><li>Copy the <code>wamid</code> from the send response.</li><li>Confirm that your app is subscribed to the WhatsApp <code>messages</code> webhook field.</li><li>Inspect the raw webhook request logs at the time the message was sent.</li><li>Check whether your endpoint returned a successful response.</li><li>Confirm that your event processor saves status updates and matches them to the same message ID.</li></ol>
+</section>
+
+<section id="retry-safely" class="sy-article-section">
+  <h2>When should you retry a failed WhatsApp message?</h2>
+  <p>Retrying is not a universal fix. A retry is useful only when the reason for failure is temporary or has been corrected. If the request is still invalid, the customer has opted out, or the recipient cannot receive the message, sending it again unchanged will not help.</p>
+  <div class="sy-retry-grid">
+    <div class="sy-retry-card retry-green"><span class="sy-retry-label">FIX FIRST</span><h3>Correct the request, then try again</h3><p>Examples: template name or language mismatch, wrong variable count, invalid parameter, expired token or phone-number registration issue.</p></div>
+    <div class="sy-retry-card retry-blue"><span class="sy-retry-label">CONTROLLED RETRY</span><h3>Wait, back off and pace</h3><p>Examples: throughput or pair-rate limits. Respect any returned guidance, slow the queue and retry only when appropriate.</p></div>
+    <div class="sy-retry-card retry-amber"><span class="sy-retry-label">PAUSE AND REVIEW</span><h3>Do not resend immediately</h3><p>Examples: spam or quality restrictions and recipient-level marketing protections. Review audience, consent and content first.</p></div>
+    <div class="sy-retry-card retry-red"><span class="sy-retry-label">STOP REPEATED SENDS</span><h3>Do not keep contacting the recipient</h3><p>Examples: marketing opt-out or an undeliverable recipient. Respect the preference and suppress further attempts where required.</p></div>
+  </div>
+  <h3>A safer retry pattern for developers</h3>
+  <p>Use a queue with a retry policy that is aware of the Meta error code. Keep a record of each attempt, the original message ID, the recipient, the template and the final status. Use a capped exponential backoff with jitter for errors that are genuinely temporary. Do not apply that policy to every 4xx response.</p>
+  <pre class="sy-code-sample"><code>// Pseudocode: classify first, retry only when the error is retryable.
+const action = classifyWhatsAppError(error.code, error.error_data?.details);
+
+if (action === "fix_request") {
+  markNeedsCorrection(message);
+} else if (action === "wait_and_retry") {
+  scheduleWithBackoff(message, retryPolicy);
+} else if (action === "pause_campaign") {
+  pauseCampaignAndAlertOwner(message);
+} else if (action === "suppress_recipient") {
+  suppressRecipientForThisMessageType(message);
+} else {
+  sendToManualReview(message);
+}</code></pre>
+  <div class="sy-note sy-note-blue"><strong>Protect against duplicate messages.</strong><p>A network timeout does not always tell you whether Meta accepted the original request. Before sending again, reconcile the attempt using your logs and message ID where available. Design your own queue and event processing so a repeated job or webhook does not create duplicate customer messages or duplicate records.</p></div>
+</section>
+
+<section id="webhook-debugging" class="sy-article-section">
+  <h2>Webhook troubleshooting: when delivery updates go missing</h2>
+  <p>For Cloud API integrations, webhooks are how your application receives incoming messages and message status notifications. A webhook problem can make a working WhatsApp number look broken inside your CRM.</p>
+  <h3>What to verify</h3>
+  <ul class="sy-check-bullets">
+    <li>The callback URL is publicly reachable over HTTPS.</li>
+    <li>The webhook verification challenge was completed successfully.</li>
+    <li>The Meta app is subscribed to the correct WhatsApp Business Account and the <code>messages</code> field.</li>
+    <li>Your endpoint accepts and validates the incoming request as required.</li>
+    <li>The endpoint returns a successful response promptly, then processes heavier work asynchronously.</li>
+    <li>The event is stored before it is acknowledged, or safely queued so it cannot be lost.</li>
+    <li>Your processor handles duplicate notifications without creating duplicate actions.</li>
+    <li>Status updates are matched using the message ID, not just the recipient number or arrival order.</li>
+  </ul>
+  <h3>Example: a simplified failed-status event</h3>
+  <p>The following is an illustrative shape, not a complete payload. Your actual event can contain additional fields.</p>
+  <pre class="sy-code-sample"><code>{
+  "object": "whatsapp_business_account",
+  "entry": [{
+    "changes": [{
+      "field": "messages",
+      "value": {
+        "statuses": [{
+          "id": "wamid.EXAMPLE_MESSAGE_ID",
+          "status": "failed",
+          "timestamp": "1764936000",
+          "recipient_id": "919876543210",
+          "errors": [{
+            "code": 131026,
+            "title": "Message undeliverable",
+            "error_data": {
+              "details": "Example delivery failure details"
+            }
+          }]
+        }]
+      }
+    }]
+  }]
+}</code></pre>
+  <p>When a failed status arrives, save the complete error object. Do not store only the short title: the numeric code and details are more useful for consistent handling. Also keep the raw event, timestamp and message ID so a support or engineering team can trace what happened.</p>
+  <div class="sy-note sy-note-amber"><strong>Security reminder</strong><p>Verify webhook authenticity according to Meta's current guidance. Never expose app secrets or access tokens in client-side JavaScript, public logs or screenshots. Redact personal data before sharing payloads with support teams.</p></div>
+</section>
+
+<section id="broadcast-prevention" class="sy-article-section">
+  <h2>How to reduce delivery problems before your next broadcast</h2>
+  <p>The best troubleshooting workflow is the one you rarely need. A few operational habits make it easier to spot problems early and protect the customer experience.</p>
+  <div class="sy-prevention-grid">
+    <div class="sy-prevention-card"><span class="sy-prevention-icon"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>Keep clear opt-in records</h3><p>Record where and when a customer agreed to receive messages, what they agreed to receive and how they can opt out.</p></div>
+    <div class="sy-prevention-card"><span class="sy-prevention-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 13h5M8 17h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>Review templates before use</h3><p>Test the exact approved template, language, variables and buttons before adding it to a large campaign.</p></div>
+    <div class="sy-prevention-card"><span class="sy-prevention-icon"><svg viewBox="0 0 24 24"><path d="M4 18V6m0 12h16M8 15l3-4 3 2 5-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Watch failure patterns</h3><p>Track delivery and failure counts by template, campaign, sender number and error code. Investigate sudden changes.</p></div>
+    <div class="sy-prevention-card"><span class="sy-prevention-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>Send at a controlled pace</h3><p>Use a queue, respect throughput limits and avoid bursts that overwhelm your integration or repeatedly contact the same person.</p></div>
+  </div>
+  <h3>A practical pre-send checklist</h3>
+  <div class="sy-checklist" id="sy-checklist">
+    <div class="sy-checklist-head"><div><span class="sy-eyebrow">BEFORE YOU SEND</span><h3>Broadcast readiness check</h3><p>Tick each item as your team verifies it. Your progress stays on this page while it is open.</p></div><div class="sy-progress-ring"><strong id="sy-check-count">0/8</strong><small>checked</small></div></div>
+    <div class="sy-progress-track"><span id="sy-progress-fill"></span></div>
+    <label class="sy-check-row"><input type="checkbox"><span><strong>Audience is relevant</strong><small>Contacts are current and match the campaign purpose.</small></span></label>
+    <label class="sy-check-row"><input type="checkbox"><span><strong>Opt-in is documented</strong><small>Consent source and opt-out preferences are recorded.</small></span></label>
+    <label class="sy-check-row"><input type="checkbox"><span><strong>Template is approved and active</strong><small>Correct name, language and current status are confirmed.</small></span></label>
+    <label class="sy-check-row"><input type="checkbox"><span><strong>Variables are tested</strong><small>Every placeholder has the right value and format.</small></span></label>
+    <label class="sy-check-row"><input type="checkbox"><span><strong>Customer-service window is considered</strong><small>Free-form replies are only used when permitted.</small></span></label>
+    <label class="sy-check-row"><input type="checkbox"><span><strong>Sending pace is planned</strong><small>Queue and throughput controls are configured.</small></span></label>
+    <label class="sy-check-row"><input type="checkbox"><span><strong>Webhook monitoring is active</strong><small>Failed and delivered statuses are captured and matched.</small></span></label>
+    <label class="sy-check-row"><input type="checkbox"><span><strong>Pause and escalation owner is known</strong><small>Someone can stop the campaign and investigate unusual failures.</small></span></label>
+    <div class="sy-checklist-foot"><span id="sy-check-message" aria-live="polite">Start by checking the items your team has verified.</span><button type="button" id="sy-check-reset">Reset checklist</button></div>
+  </div>
+</section>
+
+<section id="india-businesses" class="sy-article-section">
+  <h2>What Indian businesses should pay extra attention to</h2>
+  <p>The underlying Cloud API delivery rules are platform rules, not a separate set of rules for India. But a few operational details are especially worth checking when your team sends to Indian customers:</p>
+  <ul>
+    <li><strong>Country-code consistency:</strong> store phone numbers in a consistent international format. For Indian numbers, verify that +91 is present once and the local number is correct.</li>
+    <li><strong>Language and template choice:</strong> if your customers receive English, Hindi or another supported language, make sure the template language selected in the request matches the approved version.</li>
+    <li><strong>Campaign timing:</strong> consider local business hours and customer expectations. A technically valid send can still generate poor feedback if it arrives at an inconvenient time.</li>
+    <li><strong>Consent across sources:</strong> a number collected from a website form, store, event or ad should have a clear record of the permission given for WhatsApp messages.</li>
+    <li><strong>Team hand-offs:</strong> make sure agents can see whether a message is sent, delivered or failed, and who is responsible for the next action.</li>
+  </ul>
+  <p>Do not assume that an Indian mobile number is reachable just because it has the right number of digits. Validate the actual recipient and use the error details returned by the platform.</p>
+</section>
+
+<section id="samyoj-workflow" class="sy-article-section">
+  <h2>How a shared inbox helps teams investigate delivery issues</h2>
+  <p>When sales, marketing and support teams send messages from different tools, it can be difficult to answer a simple question: who sent this message, to whom, using which template, and what happened afterwards?</p>
+  <p>A shared inbox and CRM workflow can make the operational side clearer by keeping customer conversations, team ownership and follow-up in one place. It does not bypass Meta's delivery rules, remove account restrictions or guarantee that every message will be delivered. The underlying platform status still determines what happened to the message.</p>
+  <div class="sy-note sy-note-blue"><strong>Where Samyoj fits</strong><p>Samyoj is built on the official WhatsApp Cloud API as a Meta Tech Provider. Teams can manage customer conversations in a shared workspace. Meta's message delivery, template, consent and account policies continue to apply.</p><a class="sy-inline-link" href="https://samyoj.com/features">Explore Samyoj features <span aria-hidden="true">↗</span></a></div>
+</section>
+
+<section id="faqs" class="sy-article-section sy-faq-section">
+  <h2>Frequently asked questions</h2>
+  <p>Quick answers to common WhatsApp Business API delivery questions.</p>
+  <details><summary>Why are my WhatsApp Business API messages not being delivered?</summary><p>Common causes include an invalid or unreachable recipient, a closed 24-hour customer-service window, a template mismatch, a sending limit, an account or billing issue, or a webhook integration that is not recording status updates. Start with the message ID and the full error details to identify which one applies.</p></details>
+  <details><summary>Why does WhatsApp API show Sent but not Delivered?</summary><p>Sent is not the same as Delivered. A successful send response and message ID do not confirm that the recipient received the message. Check the later status webhook for the same message ID. If no status appears in your dashboard, investigate webhook subscription, endpoint logs and event processing.</p></details>
+  <details><summary>What does WhatsApp error 131026 mean?</summary><p>Error 131026 is a message-undeliverable error. The recipient may not be reachable on WhatsApp or may not be able to receive the message. Verify the number and recipient eligibility, then avoid repeatedly retrying the same message unchanged.</p></details>
+  <details><summary>How do I fix WhatsApp API error 131047?</summary><p>Error 131047 indicates that more than 24 hours have passed since the recipient last messaged the business. Use an approved template that matches the purpose of your message instead of sending a free-form reply.</p></details>
+  <details><summary>Why is my approved WhatsApp template not sending?</summary><p>Check the exact template name, language code and current status. Then compare the request with the approved template structure, including variable count, order and formatting. An earlier approval does not mean the template is still active or that every request payload is valid.</p></details>
+  <details><summary>Can I retry a failed WhatsApp API message?</summary><p>Only when the cause makes a retry appropriate. Correct invalid parameters or account setup first. For throughput limits, slow down and follow the returned guidance. For recipient opt-outs or undeliverable numbers, do not keep sending the same message. Never apply one automatic retry rule to every error code.</p></details>
+  <details><summary>Why are some WhatsApp broadcast messages delivered while others fail?</summary><p>Each recipient can have a different number status, messaging history and eligibility. A campaign can also encounter template, quality or throughput restrictions. Group failed rows by error code and compare the recipients and send times rather than treating the campaign as one single failure.</p></details>
+  <details><summary>What is the difference between a failed message and a missing webhook?</summary><p>A failed message has a failure status and may include an error object. A missing webhook means your application may not have received or stored a status notification. Check Meta's webhook configuration and your endpoint logs before concluding that the message itself failed.</p></details>
+  <details><summary>Does a WhatsApp API delivery problem mean my number is banned?</summary><p>No. A single failed message does not prove that a phone number or business account is banned. Check the exact error code and the current account status in Meta tools. Recipient, template, window, authentication and rate-limit issues can all cause failures without a ban.</p></details>
+  <details><summary>Where can I find the complete WhatsApp Cloud API error list?</summary><p>Use Meta's <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/" target="_blank" rel="noopener noreferrer">WhatsApp Cloud API error-code reference</a>. It is the source to check when you encounter a code that is not included in this quick guide.</p></details>
+</section>
+
+<section id="sources" class="sy-article-section sy-sources-section">
+  <h2>Official documentation and further reading</h2>
+  <p>WhatsApp platform behaviour and error descriptions can change. We recommend checking Meta's current documentation when investigating a live issue. The explanations in this guide are simplified for readability; the official references below take priority if details differ.</p>
+  <ol class="sy-source-list">
+    <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/overview" target="_blank" rel="noopener noreferrer">Meta for Developers: WhatsApp Business Platform overview</a><span>Platform concepts, Cloud API, templates, webhooks and account components.</span></li>
+    <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/" target="_blank" rel="noopener noreferrer">Meta for Developers: WhatsApp Cloud API error codes</a><span>Current error-code descriptions and details. Check this first for a code not listed above.</span></li>
+    <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/webhooks/payload-examples" target="_blank" rel="noopener noreferrer">Meta for Developers: Webhook payload examples</a><span>Examples of incoming message and message-status webhook payloads.</span></li>
+    <li><a href="https://developers.facebook.com/docs/graph-api/guides/error-handling" target="_blank" rel="noopener noreferrer">Meta for Developers: Graph API error handling</a><span>How to inspect and handle Graph API errors.</span></li>
+    <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages/" target="_blank" rel="noopener noreferrer">Meta for Developers: Send messages</a><span>Message types and sending guidance.</span></li>
+    <li><a href="https://whatsappbusiness.com/policy/" target="_blank" rel="noopener noreferrer">WhatsApp Business Messaging Policy</a><span>Rules for opt-in, message content and customer communication.</span></li>
+    <li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener noreferrer">Google Search Central: Creating helpful, reliable, people-first content</a><span>Guidance on useful, original and trustworthy content.</span></li>
+  </ol>
+  <p class="sy-editorial-note"><strong>Editorial note:</strong> This guide is educational and is not a live diagnostic of your Meta account. Error meanings and platform behaviour should always be checked against the current Meta documentation and the exact response returned by your integration. Last reviewed: December 5, 2026.</p>
+</section>
+
+
+            <!-- Inline CTA Card Banner -->
+            <div class="blog-cta-banner">
+              <div>
+                <h3>Ready to grow your business with WhatsApp?</h3>
+                <p>Start automating conversations, broadcasts, and sales campaigns with Samyoj today.</p>
+                <a href="https://app.samyoj.com" class="btn primary">Start for FREE <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+              </div>
+              <img src="../images/blog_hero_dashboard_3d.webp" alt="Samyoj Dashboard Graphic" decoding="async" />
+            </div>
+          </div>
+
+          <!-- Bottom Pagination Links -->
+          <div class="blog-post-nav">
+            <a href="whatsapp-message-templates-approval-guide.html" class="blog-nav-link">
+              <span class="blog-nav-dir">← Previous Article</span>
+              <span class="blog-nav-title">WhatsApp Message Templates: Approval Guide</span>
+            </a>
+            <a href="whatsapp-quality-rating-improvement-guide-india.html" class="blog-nav-link next">
+              <span class="blog-nav-dir">Next Article <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+              <span class="blog-nav-title">WhatsApp Quality Rating: How to Improve and Protect Your Number</span>
+            </a>
+          </div>
+
+        </article>
+
+        <!-- Right Sidebar Column (~32%) -->
+        <aside class="blog-sidebar">
+  <div class="sidebar-widget sy-sidebar-toc"><h3 class="sidebar-widget-title">On this page</h3>
+    <nav aria-label="Article sections"><a href="#start-here">Find your problem</a><a href="#message-lifecycle">Message statuses</a><a href="#error-code-finder">Error code finder</a><a href="#retry-safely">Retry safely</a><a href="#webhook-debugging">Webhook checks</a><a href="#faqs">FAQs</a></nav>
+  </div>
+  <div class="sidebar-widget"><h3 class="sidebar-widget-title">Related guides</h3><div class="related-list">
+    <a href="whatsapp-message-templates-approval-guide.html" class="related-item"><div class="related-info"><span class="related-cat">TEMPLATES</span><span class="related-title">WhatsApp Message Templates: Approval Guide</span><span class="related-meta">Template setup and review</span></div></a>
+    <a href="whatsapp-quality-rating-improvement-guide-india.html" class="related-item"><div class="related-info"><span class="related-cat">QUALITY</span><span class="related-title">WhatsApp Quality Rating: How to Improve and Protect Your Number</span><span class="related-meta">Quality and sending practices</span></div></a>
+    <a href="whatsapp-business-api-onboarding-india-checklist.html" class="related-item"><div class="related-info"><span class="related-cat">SETUP</span><span class="related-title">WhatsApp Business API Setup Checklist for India</span><span class="related-meta">Account and number setup</span></div></a>
+  </div></div>
+  <div class="sidebar-widget"><h3 class="sidebar-widget-title">Need a shared team inbox?</h3><p style="font-size:13.5px;color:#64748b;line-height:1.6;margin:0 0 14px">Keep customer conversations and team follow-ups organised in one workspace. Platform delivery rules still apply.</p><a href="https://app.samyoj.com/" class="btn primary" style="width:100%">Explore Samyoj</a></div>
+</aside>
+      </div>
+    </div>
+  </main>
+
+    <footer class="sy-footer" aria-label="Site footer">
+    <div class="sy-footer-inner">
+      <div class="sy-footer-grid">
+        <div class="sy-footer-brand">
+          <a class="sy-footer-logo" href="../index.html" aria-label="Samyoj home">
+            <img src="../images/samyoj-logo-new.png" alt="Samyoj — Business Automation &amp; CRM" width="160" height="53" decoding="async" />
+          </a>
+          <p class="sy-footer-desc">Samyoj helps businesses automate, engage and grow with WhatsApp. Built for scale, backed by reliability.</p>
+          <div class="sy-footer-partner">
+            <img src="../images/download.webp" alt="Meta Tech Provider" width="160" height="89" decoding="async" />
+          </div>
+          <p class="sy-footer-made">Made with <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> in India</p>
+        </div>
+
+        <div class="sy-footer-links">
+          <div class="sy-footer-col">
+            <h3 class="sy-footer-title">Product</h3>
+            <ul class="sy-footer-list">
+              <li><a href="../features.html">Features</a></li>
+              <li><a href="../pricing.html">Pricing</a></li>
+              <li><a href="../industries.html">Industries</a></li>
+              <li><a href="../blog/automating-whatsapp-broadcasts.html">Broadcasts</a></li>
+              <li><a href="../blog/ai-agents-in-whatsapp.html">AI Agents</a></li>
+              <li><a href="../blog/how-to-collect-payments-on-whatsapp.html">Payments</a></li>
+            </ul>
+          </div>
+
+          <div class="sy-footer-col">
+            <h3 class="sy-footer-title">Resources</h3>
+            <ul class="sy-footer-list">
+              <li><a href="../blog.html">Blog</a></li>
+              <li><a href="../blog/what-is-whatsapp-crm.html">WhatsApp CRM Guide</a></li>
+              <li><a href="../blog/top-7-whatsapp-business-api-providers.html">BSP Comparison</a></li>
+              <li><a href="../blog/meta-whatsapp-api-pricing-2026-guide.html">API Pricing Guide</a></li>
+              <li><a href="../features.html">Feature Tour</a></li>
+            </ul>
+          </div>
+
+          <div class="sy-footer-col">
+            <h3 class="sy-footer-title">Company</h3>
+            <ul class="sy-footer-list">
+              <li><a href="../contact.html">About Us</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+              <li><a href="../legal/privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="../legal/terms-and-conditions.html">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sy-footer-bottom">
+        <p class="sy-footer-copyright">© 2026 Samyoj. All rights reserved.</p>
+        <div class="sy-footer-socials">
+          <a href="https://twitter.com/samyoj" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+          <a href="https://www.linkedin.com/company/samyoj/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/samyoj_/" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../samyoj-transitions.js?v=2"></script>
+
+<script>
+(function(){
+  var diagnostic = document.getElementById('sy-problem');
+  var result = document.getElementById('sy-diagnostic-result');
+  var guidance = {
+    sent: {title:'Start with the message ID and status webhook',text:'A successful send response does not confirm delivery. Find the wamid, then look for the matching status event.',steps:['Open the original send response and copy the message ID.','Search your webhook logs for that exact ID in the statuses array.','If the event exists but your dashboard is stale, inspect webhook processing and storage.','If a failed status exists, use its error code and details to choose the next fix.'],target:'#message-lifecycle'},
+    failed: {title:'Read the error code before retrying',text:'The code and details usually point to the right category: recipient, messaging window, template, limit, authentication or billing.',steps:['Copy the numeric code and complete details object.','Search for the code in the error finder below.','Correct the cause before attempting another send.','Do not apply a generic retry rule to every failure.'],target:'#error-code-finder'},
+    broadcast: {title:'Group failures by error code',text:'A partially delivered broadcast can contain several different problems. Do not assume every failed recipient has the same cause.',steps:['Pause the campaign if failure volume is rising quickly.','Export or inspect failed rows and group them by code.','Separate recipient errors from template, quality and throughput errors.','Fix the relevant category and resume at a controlled pace.'],target:'#fix-by-category'},
+    template: {title:'Compare the live template with your request',text:'An approved template can still fail if the name, language, status or variable payload does not match.',steps:['Confirm exact template name and language.','Check its current status in WhatsApp Manager.','Compare the approved structure with the payload.','Verify variable count, order and formatting.'],target:'#common-causes'},
+    webhook: {title:'Check whether the event reached your endpoint',text:'Your message may have a status update that your application did not save or display.',steps:['Check app subscription to the messages webhook field.','Inspect raw endpoint logs around the send time.','Confirm the endpoint returned a successful response.','Match events by message ID and make processing idempotent.'],target:'#webhook-debugging'},
+    incoming: {title:'Check inbound webhook delivery',text:'Incoming customer messages also arrive through webhooks. A missing inbound message can be an integration issue rather than an outbound delivery failure.',steps:['Confirm the app is subscribed to the correct WhatsApp Business Account.','Verify the messages webhook field and callback URL.','Inspect endpoint logs and response codes.','Check that your parser handles the messages array and stores each event.'],target:'#webhook-debugging'},
+    auth: {title:'Inspect the full Graph API error response',text:'Authentication and account configuration errors are different from delivery errors.',steps:['Check the numeric error code and message details.','Verify token validity and required permissions.','Confirm the correct phone-number ID and registration state.','Review account alerts and billing if the code points there.'],target:'#error-code-finder'}
+  };
+  if(diagnostic && result){
+    diagnostic.addEventListener('change',function(){
+      var item=guidance[diagnostic.value];
+      if(!item){result.innerHTML='<div class="sy-result-placeholder"><span class="sy-result-dot"></span><span>Your first troubleshooting steps will appear here.</span></div>';return;}
+      var html='<div class="sy-result-card"><h4>'+item.title+'</h4><p>'+item.text+'</p><ol>'+item.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><p style="margin:12px 0 0"><a href="'+item.target+'">Jump to the detailed section ↓</a></p></div>';
+      result.innerHTML=html;
+    });
+  }
+  var search=document.getElementById('sy-code-search');
+  var rows=[].slice.call(document.querySelectorAll('.sy-code-row'));
+  var empty=document.getElementById('sy-code-empty');
+  if(search){
+    search.addEventListener('input',function(){
+      var q=search.value.trim().toLowerCase(),visible=0;
+      rows.forEach(function(row){
+        var hay=(row.getAttribute('data-code')+' '+row.getAttribute('data-search')+' '+row.textContent).toLowerCase();
+        var show=!q||hay.indexOf(q)!==-1;
+        row.hidden=!show;if(show)visible++;
+      });
+      if(empty)empty.hidden=visible!==0;
+    });
+  }
+  var checklist=document.getElementById('sy-checklist');
+  if(checklist){
+    var boxes=[].slice.call(checklist.querySelectorAll('input[type="checkbox"]'));
+    var count=document.getElementById('sy-check-count'),fill=document.getElementById('sy-progress-fill'),message=document.getElementById('sy-check-message');
+    function update(){
+      var done=boxes.filter(function(b){return b.checked;}).length;
+      count.textContent=done+'/'+boxes.length;
+      fill.style.width=(done/boxes.length*100)+'%';
+      message.textContent=done===boxes.length?'All checks completed. You are ready for a controlled send.':done+' of '+boxes.length+' checks completed.';
+    }
+    boxes.forEach(function(box){box.addEventListener('change',update);});
+    document.getElementById('sy-check-reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;});update();});
+    update();
+  }
+})();
+</script>
+
+  
+</body>
+
+</html>
+
+
+
+
