@@ -1,0 +1,30 @@
+/* Customer-facing pricing refresh */
+.customer-pricing-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.customer-pricing-grid .pricing-card{min-width:0}
+.customer-pricing-grid .plan-desc{min-height:54px;max-height:none;overflow:visible}
+.customer-pricing-grid .plan-limits-list{gap:5px}
+.customer-pricing-grid .plan-limits-list li{align-items:flex-start;font-size:12px}
+.customer-pricing-grid .plan-limits-list .feat-label{max-width:48%;line-height:1.35}
+.customer-pricing-grid .plan-limits-list .feat-val{max-width:52%;text-align:right;line-height:1.35}
+.customer-pricing-grid .price-billed-note{display:block;min-height:32px;font-size:11px;line-height:1.4;color:#64748b}
+.customer-pricing-notes{max-width:1100px;margin:22px auto 0;padding:16px 18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px}
+.customer-pricing-notes p{margin:0;color:#64748b;font-size:12px;line-height:1.65}
+.customer-pricing-notes p+p{margin-top:8px}
+.customer-pricing-notes strong{color:#0f172a}
+.customer-pricing-notes a{color:#4b2eeb;font-weight:700;text-decoration:none}
+.customer-enterprise-card{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:1100px;margin:22px auto 0;padding:22px 24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px}
+.customer-enterprise-card h3{margin:8px 0 4px;color:#0f172a;font-size:20px;font-weight:800}
+.customer-enterprise-card p{margin:0;color:#64748b;font-size:14px;line-height:1.5}
+.customer-pricing-explainer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.customer-pricing-explainer-card{padding:22px;border:1px solid #e2e8f0;background:#fff;border-radius:16px}
+.customer-pricing-explainer-card h3{margin:12px 0 8px;font-size:17px;font-weight:800;color:#0f172a}
+.customer-pricing-explainer-card p{margin:0;color:#64748b;font-size:13px;line-height:1.65}
+.pricing-explainer-number{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:#eef2ff;color:#4b2eeb;font-size:12px;font-weight:800}
+.customer-pricing-footnote{max-width:850px;margin:18px auto 0;text-align:center;color:#64748b;font-size:12px;line-height:1.6}
+.customer-pricing-guide-section{padding:28px 0 42px;background:#fff}
+.customer-pricing-guide-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:28px 30px;border-radius:20px;background:linear-gradient(135deg,#f8fafc,#eef2ff);border:1px solid #e0e7ff}
+.customer-pricing-guide-inner h2{margin:10px 0 8px;color:#0f172a;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.customer-pricing-guide-inner p{margin:0;max-width:650px;color:#64748b;font-size:14px;line-height:1.6}
+.customer-pricing-guide-inner .btn-primary-sy{white-space:nowrap;flex-shrink:0}
+@media(max-width:1200px){.customer-pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.customer-pricing-grid{grid-template-columns:1fr}.customer-pricing-grid .plan-desc{min-height:0}.customer-enterprise-card,.customer-pricing-guide-inner{align-items:flex-start;flex-direction:column;padding:20px}.customer-pricing-guide-inner .btn-primary-sy{width:100%;justify-content:center}.customer-pricing-explainer-grid{grid-template-columns:1fr}.customer-pricing-notes{padding:14px}.customer-pricing-notes p{font-size:11px}}
