@@ -226,3 +226,393 @@
     font-size: 10.5px;
   }
 }
+
+
+/* ============================================================
+   v2 — WhatsApp API delivery troubleshooting article widgets
+   Keep every interactive block inside the viewport on phones.
+   ============================================================ */
+.blog-post-page,
+.blog-post-container,
+.blog-grid,
+.blog-main-content,
+.blog-sidebar,
+.blog-prose,
+.sy-article-section {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.blog-main-content,
+.blog-prose,
+.sy-article-section,
+.sy-answer-card,
+.sy-diagnostic,
+.sy-code-tool,
+.sy-checklist,
+.sy-result-card,
+.sy-code-row,
+.sy-retry-card,
+.sy-prevention-card,
+.sy-status-item,
+.sy-note {
+  overflow-wrap: anywhere;
+}
+
+.blog-hero-media svg,
+.sy-article-section svg,
+.blog-post-container img {
+  max-width: 100%;
+  height: auto;
+}
+
+.sy-code-sample {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: pre;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sy-code-sample code {
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.sy-code-search,
+.sy-code-search input,
+.sy-select {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sy-code-search input {
+  flex: 1 1 auto;
+}
+
+.sy-code-top {
+  flex-wrap: wrap;
+}
+
+.sy-code-tag {
+  white-space: normal;
+  text-align: right;
+}
+
+.sy-window-step {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.sy-window-step > div {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.sy-window-step em {
+  flex-shrink: 0;
+}
+
+.sy-checklist-head,
+.sy-tool-heading {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.sy-checklist-head > div:first-child,
+.sy-tool-heading > div:first-child {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.sy-checklist-foot {
+  flex-wrap: wrap;
+}
+
+.sy-source-list a,
+.sy-article-section a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .blog-post-container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .blog-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .blog-main-content,
+  .blog-sidebar {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .blog-article-title {
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+  }
+
+  .blog-article-subtitle {
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  .blog-hero-media {
+    border-radius: 12px;
+  }
+
+  .blog-meta-bar {
+    align-items: flex-start;
+  }
+
+  .blog-share-group {
+    flex-wrap: wrap;
+  }
+
+  .blog-toc-box {
+    gap: 14px;
+  }
+
+  .sy-article-section h2,
+  .blog-prose h2 {
+    font-size: clamp(21px, 5.6vw, 26px);
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+  }
+
+  .sy-article-section h3 {
+    font-size: clamp(17px, 4.7vw, 19px);
+  }
+
+  .sy-article-section p,
+  .sy-article-section li {
+    font-size: 15px;
+    line-height: 1.68;
+  }
+
+  .sy-answer-card {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 13px;
+    padding: 18px;
+  }
+
+  .sy-answer-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .sy-diagnostic,
+  .sy-code-tool,
+  .sy-checklist {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .sy-lifecycle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .sy-life-node {
+    min-width: 0;
+    padding: 14px 9px;
+  }
+
+  .sy-life-node strong {
+    font-size: 12px;
+  }
+
+  .sy-life-node small {
+    font-size: 10.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .sy-status-grid,
+  .sy-code-results,
+  .sy-retry-grid,
+  .sy-prevention-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sy-window-visual {
+    padding: 15px;
+  }
+
+  .sy-window-step {
+    gap: 10px;
+  }
+
+  .sy-window-step em {
+    margin-left: 44px;
+  }
+
+  .sy-code-row {
+    min-width: 0;
+  }
+
+  .sy-check-row {
+    gap: 10px;
+  }
+
+  .sy-check-row span {
+    min-width: 0;
+  }
+
+  .sy-faq-section summary {
+    font-size: 13.5px;
+    line-height: 1.5;
+    padding-right: 30px;
+  }
+
+  .blog-sidebar {
+    position: static;
+    top: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .blog-post-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .blog-nav-link,
+  .blog-nav-link.next {
+    max-width: 100%;
+    width: 100%;
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-post-container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .blog-breadcrumbs {
+    gap: 6px;
+    font-size: 11.5px;
+  }
+
+  .blog-breadcrumbs span.current {
+    max-width: min(58vw, 190px);
+  }
+
+  .blog-meta-bar {
+    gap: 14px;
+  }
+
+  .blog-author-name {
+    font-size: 13px;
+  }
+
+  .blog-author-date {
+    font-size: 12px;
+  }
+
+  .blog-share-label {
+    font-size: 12px;
+  }
+
+  .sy-answer-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .sy-answer-card h2 {
+    font-size: 19px;
+  }
+
+  .sy-tool-heading h3,
+  .sy-checklist-head h3 {
+    font-size: 19px;
+  }
+
+  .sy-diagnostic,
+  .sy-code-tool,
+  .sy-checklist {
+    padding: 15px;
+  }
+
+  .sy-lifecycle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sy-life-node {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    padding: 12px;
+  }
+
+  .sy-life-icon {
+    margin: 0;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .sy-life-node strong,
+  .sy-life-node small {
+    text-align: left;
+  }
+
+  .sy-life-node > div {
+    min-width: 0;
+  }
+
+  .sy-life-failed {
+    padding: 12px;
+  }
+
+  .sy-window-step em {
+    margin-left: 44px;
+  }
+
+  .sy-code-top {
+    align-items: flex-start;
+  }
+
+  .sy-code-tag {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .sy-numbered-list li {
+    padding-left: 38px;
+  }
+
+  .sy-note {
+    padding: 15px;
+  }
+
+  .sy-checklist-foot {
+    align-items: stretch;
+  }
+
+  .sy-checklist-foot button {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sy-progress-track span,
+  .blog-animate {
+    transition: none !important;
+  }
+}
