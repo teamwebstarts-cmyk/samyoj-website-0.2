@@ -209,27 +209,38 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Does one AI credit always equal one reply?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. AI text usage depends on request length, conversation history and processed context. A fixed reply count is not guaranteed."
-          }
+          "name": "Are plan prices inclusive of GST?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Plan prices are shown before GST. Applicable 18% GST is added at checkout." }
         },
         {
           "@type": "Question",
-          "name": "Are AI images counted as AI credits?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. AI images use a separate allowance."
-          }
+          "name": "Do AI allowances reset monthly on quarterly or annual plans?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Included chat, image and calling allowances reset each monthly allowance period within the prepaid subscription term. Purchased add-on balances remain separate and roll over until used." }
         },
         {
           "@type": "Question",
-          "name": "Does the Samyoj subscription include Meta WhatsApp charges?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Applicable WhatsApp platform charges are separate and follow Meta's current pricing rules."
-          }
+          "name": "Does one AI chat credit always equal one reply?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. One credit equals 3,000 provider tokens. Actual usage depends on the prompt, completion and conversation context; a fixed reply count is not guaranteed." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are AI images and calling minutes included in chat credits?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Chat credits, image units and calling minutes are three separate usage balances." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are AI top-up packs recurring purchases?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The fixed AI top-up packs are one-time purchases and do not renew automatically." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when an AI allowance is exhausted?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AI replies stop while human teammates can continue in the shared inbox. Image generation and new AI calling requests are blocked when their respective balances or entitlements are unavailable." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Meta WhatsApp platform charges included in the Samyoj plan?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Applicable WhatsApp Business Platform fees are separate and follow Meta's current pricing rules." }
         }
       ]
     }
@@ -603,12 +614,15 @@
 
 <section id="pricing-faq" class="pricing-guide-faq">
   <h2>7. Pricing FAQs</h2>
-  <details><summary>Are plan prices inclusive of GST?</summary><p>No. Prices are shown before GST. The checkout shows applicable tax and the full amount payable before payment.</p></details>
-  <details><summary>Are quarterly and annual prices charged monthly?</summary><p>No. The displayed monthly equivalent is a comparison figure. A quarterly or annual selection is billed for the selected period in advance, with applicable GST.</p></details>
-  <details><summary>Does one AI chat credit always equal one reply?</summary><p>No. The amount of AI text used varies with request length, conversation history and context. Samyoj does not promise a fixed reply count for each credit.</p></details>
-  <details><summary>Are AI images and calling minutes included in chat credits?</summary><p>No. Chat credits, image units and calling minutes are separate usage allowances.</p></details>
-  <details><summary>Are Meta WhatsApp messaging charges included in the Samyoj subscription?</summary><p>No. Applicable WhatsApp Business Platform fees are separate and follow Meta's current pricing rules.</p></details>
-  <details><summary>Can I see the final price before buying a top-up?</summary><p>Review the quantity, usage type, applicable tax and total payable amount displayed in the workspace before confirming a purchase.</p></details>
+  <details><summary>Are plan prices inclusive of GST?</summary><p>No. Prices are shown before GST. Applicable 18% GST is added at checkout, where the full payable amount is displayed before payment.</p></details>
+  <details><summary>Are quarterly and annual prices charged monthly?</summary><p>No. The monthly equivalent is for comparison. Quarterly and annual selections are prepaid for the selected term, with applicable GST added to the invoice.</p></details>
+  <details><summary>Do AI allowances reset monthly on quarterly or annual plans?</summary><p>Yes. Included chat credits, image units and calling minutes reset for each monthly allowance period within the prepaid subscription term. Purchased add-on balances remain separate and roll over until used.</p></details>
+  <details><summary>Does one AI chat credit always equal one reply?</summary><p>No. One credit equals 3,000 provider tokens. Actual usage depends on the prompt, completion and conversation context, so a fixed reply count is not guaranteed. The meter accumulates actual token usage rather than rounding each request up to a whole credit.</p></details>
+  <details><summary>Are AI images and calling minutes included in chat credits?</summary><p>No. Chat credits, image units and calling minutes are separate balances. Top-ups must be purchased for the corresponding usage type.</p></details>
+  <details><summary>Are top-up purchases recurring?</summary><p>The fixed AI top-up packs listed in this guide are one-time purchases. They do not renew automatically. Any separate recurring add-on must be clearly shown and accepted on its own terms.</p></details>
+  <details><summary>What happens when an AI allowance runs out?</summary><p>AI chat replies stop while human teammates can continue in the shared inbox. Image generation and new AI calling requests are blocked when their respective allowance or entitlement is unavailable. Existing workspace data is retained when a seat, contact, number or workflow cap is reached.</p></details>
+  <details><summary>Are Meta WhatsApp messaging charges included in the Samyoj subscription?</summary><p>No. Applicable WhatsApp Business Platform fees are separate and follow Meta's current country, category and eligibility rules.</p></details>
+  <details><summary>Can I see the final price before buying a top-up?</summary><p>Yes. Review the pack size, usage type, GST and total payable amount displayed in the workspace before confirming the purchase.</p></details>
 </section>
 <p class="blog-sources"><strong>Official reference:</strong> <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" target="_blank" rel="noopener noreferrer">Meta WhatsApp Business Platform pricing</a>. Check Meta's source for the latest country rates and policy details.</p>
 <p class="blog-sources"><strong>Official reference:</strong> <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" target="_blank" rel="noopener noreferrer">Meta WhatsApp Business Platform pricing</a>. Check the source for the latest country rates and policy details.</p>
