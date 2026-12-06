@@ -489,7 +489,22 @@
   <h2>3. Three separate AI allowances</h2>
   <p>Samyoj tracks AI text, image generation and AI calling as separate types of usage. They are not one shared balance and cannot be exchanged for one another.</p>
   <h3>AI chat credits</h3>
-  <p>Chat credits cover eligible AI text activity, including AI replies and text generation in AI Studio. Actual reply counts vary with prompt length, conversation history and the amount of business context processed. A short reply and a long conversation with extensive context do not consume the same amount. For that reason, a fixed number of replies per credit is not guaranteed.</p>
+  <p>Chat credits cover eligible AI text activity, including AI replies and text generation in AI Studio. One credit is locked to 3,000 provider tokens. The planning model in the supplied pricing brief assumes an approximately 96% input / 4% output token mix. A representative reply of about 2,800 input tokens and 120 output tokens uses roughly 2,920 tokens, or just under one credit. Actual use varies with prompt length, conversation history, model behaviour and the business context included in the request.</p>
+
+  <h3>Illustrative chat usage by plan</h3>
+  <p>The table below is a planning estimate, not a guaranteed reply quota. It uses roughly 2,920 tokens per AI reply and about six AI replies per conversation. Real usage can be higher or lower depending on the conversation and context sent to the model.</p>
+  <div class="pricing-guide-table-wrap">
+    <table class="pricing-guide-table">
+      <thead><tr><th>Plan</th><th>Included chat credits</th><th>Token allowance</th><th>Estimated AI replies</th><th>Estimated conversations</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Launch trial</strong></td><td>25</td><td>75,000</td><td>About 25</td><td>About 4</td></tr>
+        <tr><td><strong>Instagram</strong></td><td>300 / month</td><td>900,000</td><td>About 308</td><td>About 51</td></tr>
+        <tr><td><strong>WhatsApp</strong></td><td>500 / month</td><td>1,500,000</td><td>About 513</td><td>About 86</td></tr>
+        <tr><td><strong>Multi-channel</strong></td><td>1,500 / month</td><td>4,500,000</td><td>About 1,541</td><td>About 257</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These estimates describe AI text usage only. They do not include WhatsApp platform fees, AI image generation or AI calling minutes. The actual Billing meter records provider-reported tokens and accumulates usage across requests; it does not round every short request up to one full credit.</p>
   <h3>AI images</h3>
   <p>Image generation uses the image allowance shown on the selected plan. The image allowance is separate from chat credits; creating a visual does not convert or deduct chat credits as an image unit.</p>
   <h3>AI calling minutes</h3>
