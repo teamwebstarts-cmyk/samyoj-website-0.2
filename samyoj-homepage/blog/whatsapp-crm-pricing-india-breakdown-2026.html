@@ -493,18 +493,100 @@
 </section>
 
 <section id="top-ups-and-usage">
-  <h2>5. Top-ups, renewals and account limits</h2>
-  <h3>Additional AI usage</h3>
-  <p>Where an AI top-up is available for your account, the workspace shows the pack or amount, the usage units being added and the payable price before you confirm the purchase. Review the selected usage pool carefully: chat credits and calling minutes are different products. Do not assume an image allowance can be topped up unless that option is explicitly shown in your workspace.</p>
-  <p>Included usage is tracked separately from purchased add-on balances. The included allowance is used first; an available add-on balance can then cover eligible additional usage. A plan renewal resets the included usage period. Purchased balances are kept separately from the included allowance reset. The exact balance and next reset date should be checked in Billing before planning high-volume use.</p>
+  <h2>5. AI top-up packs, renewals and usage limits</h2>
+  <p>Each AI allowance has its own top-up packs. Chat credits cannot be converted into images or calling minutes, and image units cannot be used for AI text. Pack prices below are before 18% GST; the workspace checkout shows the final payable amount before you confirm a purchase.</p>
+
+  <h3>AI chat credit packs</h3>
+  <div class="pricing-guide-table-wrap">
+    <table class="pricing-guide-table">
+      <thead><tr><th>Pack</th><th>Credits added</th><th>Price before GST</th><th>18% GST</th><th>Total including GST</th></tr></thead>
+      <tbody>
+        <tr><td>Chat 10K</td><td>10,000</td><td>₹82.00</td><td>₹14.76</td><td><strong>₹96.76</strong></td></tr>
+        <tr><td>Chat 25K</td><td>25,000</td><td>₹205.00</td><td>₹36.90</td><td><strong>₹241.90</strong></td></tr>
+        <tr><td>Chat 50K</td><td>50,000</td><td>₹410.00</td><td>₹73.80</td><td><strong>₹483.80</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>AI image packs</h3>
+  <div class="pricing-guide-table-wrap">
+    <table class="pricing-guide-table">
+      <thead><tr><th>Pack</th><th>Images added</th><th>Price before GST</th><th>18% GST</th><th>Total including GST</th></tr></thead>
+      <tbody>
+        <tr><td>Image 25</td><td>25</td><td>₹61.00</td><td>₹10.98</td><td><strong>₹71.98</strong></td></tr>
+        <tr><td>Image 50</td><td>50</td><td>₹121.00</td><td>₹21.78</td><td><strong>₹142.78</strong></td></tr>
+        <tr><td>Image 100</td><td>100</td><td>₹241.00</td><td>₹43.38</td><td><strong>₹284.38</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>AI calling minute packs</h3>
+  <div class="pricing-guide-table-wrap">
+    <table class="pricing-guide-table">
+      <thead><tr><th>Pack</th><th>Minutes added</th><th>Price before GST</th><th>18% GST</th><th>Total including GST</th></tr></thead>
+      <tbody>
+        <tr><td>Calling 30</td><td>30</td><td>₹67.00</td><td>₹12.06</td><td><strong>₹79.06</strong></td></tr>
+        <tr><td>Calling 60</td><td>60</td><td>₹134.00</td><td>₹24.12</td><td><strong>₹158.12</strong></td></tr>
+        <tr><td>Calling 120</td><td>120</td><td>₹268.00</td><td>₹48.24</td><td><strong>₹316.24</strong></td></tr>
+        <tr><td>Calling 300</td><td>300</td><td>₹668.00</td><td>₹120.24</td><td><strong>₹788.24</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pricing-guide-tools">
+    <div class="pricing-guide-tool">
+      <h3>Top-up checkout estimator</h3>
+      <p>Choose a fixed pack to see its price before GST, tax and total amount. This is an estimate from the published pack catalogue; checkout is the final confirmation.</p>
+      <label for="guide-addon-pool">Usage type</label>
+      <select id="guide-addon-pool">
+        <option value="chat">AI chat credits</option>
+        <option value="image">AI images</option>
+        <option value="calling">AI calling minutes</option>
+      </select>
+      <label for="guide-addon-pack">Pack size</label>
+      <select id="guide-addon-pack">
+        <option value="chat-10k">10,000 chat credits</option>
+        <option value="chat-25k">25,000 chat credits</option>
+        <option value="chat-50k">50,000 chat credits</option>
+      </select>
+      <div class="pricing-guide-result" aria-live="polite">
+        <strong id="guide-addon-total">₹96.76</strong>
+        <span id="guide-addon-breakdown">₹82.00 before GST · ₹14.76 GST · 10,000 credits</span>
+      </div>
+    </div>
+
+    <div class="pricing-guide-tool">
+      <h3>Chat token-to-credit estimator</h3>
+      <p>Chat usage is calculated from provider-reported prompt and completion tokens. One credit equals 3,000 tokens; requests accumulate exactly and are not each rounded up to one credit.</p>
+      <label for="guide-prompt-tokens">Prompt tokens</label>
+      <input id="guide-prompt-tokens" type="number" min="0" max="10000000" step="1" value="2800" inputmode="numeric" />
+      <label for="guide-completion-tokens">Completion tokens</label>
+      <input id="guide-completion-tokens" type="number" min="0" max="10000000" step="1" value="120" inputmode="numeric" />
+      <div class="pricing-guide-result" aria-live="polite">
+        <strong id="guide-chat-credit-result">0.9733 credits</strong>
+        <span id="guide-chat-token-result">2,920 tokens ÷ 3,000 tokens per credit</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>How monthly renewals and purchased balances work</h3>
+  <ul>
+    <li><strong>Included balances reset monthly.</strong> Quarterly and annual subscriptions still receive a new included AI allowance for each monthly allowance period inside the prepaid subscription term.</li>
+    <li><strong>Included usage is spent first.</strong> Once the included portion of a meter is used, eligible usage draws from that same meter's purchased add-on balance.</li>
+    <li><strong>Purchased balances roll over.</strong> Top-up units are separate from the included monthly allowance and are not erased when the included allowance resets.</li>
+    <li><strong>Top-ups are one-time purchases.</strong> A fixed pack is charged once; it is not a recurring subscription unless a separate recurring add-on is explicitly presented and accepted.</li>
+    <li><strong>Calling rounds up to whole minutes.</strong> A connected call lasting 61 seconds uses two calling minutes in the usage meter.</li>
+  </ul>
+  <div class="pricing-guide-callout"><p><strong>Keep your balances separate:</strong> the Billing screen shows chat credits, image units and calling minutes as three independent balances. Check each balance and its monthly reset date before planning high-volume activity.</p></div>
+
   <h3>What happens when a limit is reached?</h3>
   <ul>
-    <li><strong>AI chat:</strong> automated AI replies may stop when the eligible chat balance is exhausted. The shared inbox remains available for human teammates to continue the conversation.</li>
-    <li><strong>AI images:</strong> image generation is limited by the image allowance shown for the account. Check the workspace for any available image-generation options before starting more jobs.</li>
-    <li><strong>AI calling:</strong> new AI calling usage is subject to the remaining calling-minute balance and plan entitlement.</li>
-    <li><strong>Workspace limits:</strong> seat, contact, WhatsApp-number and workflow caps apply to additions. Contact the team about a larger configuration rather than assuming the plan will expand automatically.</li>
+    <li><strong>AI chat:</strong> automated AI replies stop when the chat balance is exhausted. The shared inbox stays available so a teammate can continue the conversation manually.</li>
+    <li><strong>AI images:</strong> new generation requests are blocked when image units are unavailable, before the image provider is called.</li>
+    <li><strong>AI calling:</strong> new AI calling requests are refused when the calling-minute balance or plan entitlement is exhausted. Existing call records and human inbox handling remain available.</li>
+    <li><strong>Seats, contacts, numbers and workflows:</strong> the workspace blocks additions above the selected plan's cap. Existing data is retained; a limit does not silently delete records.</li>
   </ul>
-  <p>Top-up availability, account entitlements and the exact balance displayed in the workspace take precedence over a general example in this guide.</p>
+  <p>Samyoj does not silently switch a workspace to a cheaper AI model when a balance runs out. Any model or provider change must be an explicit, supported configuration rather than an undisclosed billing fallback.</p>
 </section>
 
 <section id="choosing-a-plan">
@@ -541,14 +623,16 @@
   var cycle=document.getElementById('guide-cycle');
   var total=document.getElementById('guide-invoice-total');
   var note=document.getElementById('guide-invoice-note');
+  function money(n){return '₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function updateInvoice(){
     if(!plan||!cycle||!total||!note)return;
     var amount=pricing[plan.value][cycle.value]*periods[cycle.value];
     var taxed=Math.round(amount*1.18*100)/100;
-    total.textContent='₹'+taxed.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+    total.textContent=money(taxed);
     note.textContent='Estimated total including 18% GST for '+periods[cycle.value]+' month(s). Confirm the final amount at checkout.';
   }
   if(plan&&cycle){plan.addEventListener('change',updateInvoice);cycle.addEventListener('change',updateInvoice);updateInvoice();}
+
   var allowances={
     launch:{chat:25,images:2,calling:0},
     instagram:{chat:300,images:10,calling:0},
@@ -567,6 +651,66 @@
     calling.textContent=row.calling ? row.calling+' AI calling minutes' : 'AI calling not included';
   }
   if(allowancePlan){allowancePlan.addEventListener('change',updateAllowances);updateAllowances();}
+
+  var packs={
+    chat:[
+      {id:'chat-10k',label:'10,000 chat credits',units:10000,price:82},
+      {id:'chat-25k',label:'25,000 chat credits',units:25000,price:205},
+      {id:'chat-50k',label:'50,000 chat credits',units:50000,price:410}
+    ],
+    image:[
+      {id:'image-25',label:'25 AI images',units:25,price:61},
+      {id:'image-50',label:'50 AI images',units:50,price:121},
+      {id:'image-100',label:'100 AI images',units:100,price:241}
+    ],
+    calling:[
+      {id:'calling-30',label:'30 calling minutes',units:30,price:67},
+      {id:'calling-60',label:'60 calling minutes',units:60,price:134},
+      {id:'calling-120',label:'120 calling minutes',units:120,price:268},
+      {id:'calling-300',label:'300 calling minutes',units:300,price:668}
+    ]
+  };
+  var pool=document.getElementById('guide-addon-pool');
+  var pack=document.getElementById('guide-addon-pack');
+  var addonTotal=document.getElementById('guide-addon-total');
+  var addonBreakdown=document.getElementById('guide-addon-breakdown');
+  function updateAddonPackOptions(){
+    if(!pool||!pack)return;
+    var list=packs[pool.value]||packs.chat;
+    pack.innerHTML='';
+    list.forEach(function(item){
+      var option=document.createElement('option');
+      option.value=item.id;
+      option.textContent=item.label;
+      pack.appendChild(option);
+    });
+    updateAddonTotal();
+  }
+  function updateAddonTotal(){
+    if(!pool||!pack||!addonTotal||!addonBreakdown)return;
+    var list=packs[pool.value]||packs.chat;
+    var item=list.find(function(x){return x.id===pack.value;})||list[0];
+    var gst=Math.round(item.price*18)/100;
+    var full=Math.round((item.price+gst)*100)/100;
+    addonTotal.textContent=money(full);
+    addonBreakdown.textContent=money(item.price)+' before GST · '+money(gst)+' GST · '+item.units.toLocaleString('en-IN')+' units';
+  }
+  if(pool&&pack){pool.addEventListener('change',updateAddonPackOptions);pack.addEventListener('change',updateAddonTotal);updateAddonPackOptions();}
+
+  var prompt=document.getElementById('guide-prompt-tokens');
+  var completion=document.getElementById('guide-completion-tokens');
+  var creditResult=document.getElementById('guide-chat-credit-result');
+  var tokenResult=document.getElementById('guide-chat-token-result');
+  function updateTokenEstimate(){
+    if(!prompt||!completion||!creditResult||!tokenResult)return;
+    var p=Math.max(0,Math.min(10000000,Math.floor(Number(prompt.value)||0)));
+    var c=Math.max(0,Math.min(10000000,Math.floor(Number(completion.value)||0)));
+    var tokens=p+c;
+    var credits=tokens/3000;
+    creditResult.textContent=credits.toLocaleString('en-IN',{minimumFractionDigits:4,maximumFractionDigits:4})+' credits';
+    tokenResult.textContent=tokens.toLocaleString('en-IN')+' tokens ÷ 3,000 tokens per credit';
+  }
+  if(prompt&&completion){prompt.addEventListener('input',updateTokenEstimate);completion.addEventListener('input',updateTokenEstimate);updateTokenEstimate();}
 })();</script>
 </div></div>
 
