@@ -15,6 +15,7 @@ import { OfferScene } from "./scenes/OfferScene";
 import { CTAScene } from "./scenes/CTAScene";
 import { HUD } from "./components/HUD";
 import { FilmGrain } from "./components/FilmGrain";
+import { CaptionTimingProvider } from "./components/Caption";
 import { Soundtrack } from "./Soundtrack";
 import { dark } from "./brand/tokens";
 import "./brand/fonts";
@@ -48,6 +49,14 @@ const SCENE_COMPONENTS: Record<SceneId, React.FC<SceneProps>> = {
  *     so its own fade-out only begins once the incoming scene is opaque.
  *
  * The final scene has no tail, so the film ends exactly on time.
+ *
+ * Caption timing
+ * --------------
+ * That overlap means a scene's Sequence is longer than the scene's
+ * narrative slot. Captions must not use the Sequence length, or the
+ * outgoing caption is still opaque while the incoming one fades in and
+ * two bars sit on screen at once. CaptionTimingProvider hands each scene
+ * the nominal length and the lead-in so the caption clears in time.
  */
 export const LaunchFilm: React.FC<LaunchFilmProps> = ({
   cut,
@@ -58,8 +67,12 @@ export const LaunchFilm: React.FC<LaunchFilmProps> = ({
   enableVoiceover,
   showSafeArea,
 }) => {
-  const { fps, width, height, durationInFrames: compositionLength } =
-    useVideoConfig();
+  const {
+    fps,
+    width,
+    height,
+    durationInFrames: compositionLength,
+  } = useVideoConfig();
 
   const layout = useMemo(
     () => getCanvasLayout(aspect, width, height),
@@ -69,44 +82,86 @@ export const LaunchFilm: React.FC<LaunchFilmProps> = ({
   const scenes = getScenesForCut(cut);
 
   // Incoming scene begins this early, then fades in over ~0.3 s.
-  const LEAD_IN = Math.round(0.22 * fps);
+  const BASE_LEAD_IN = Math.round(0.22 * fps);
   // Outgoing scene lingers this long under the incoming one.
-  const TAIL = Math.round(0.45 * fps);
+  const BASE_TAIL = Math.round(0.45 * fps);
 
-  let cutPoint = 0;
-  const sequences = scenes.map((scene, index) => {
-    const nominal = Math.round(scene.durationInSeconds * fps);
-    const isFirst = index === 0;
-    const isLast = index === scenes.length - 1;
-
-    const start = isFirst ? 0 : cutPoint - LEAD_IN;
-    const end = isLast ? cutPoint + nominal : cutPoint + nominal + TAIL;
-    // Never extend past the composition.
-    const clampedEnd = Math.min(end, compositionLength);
-    const length = Math.max(1, clampedEnd - start);
-
-    cutPoint += nominal;
-
-    const Component = SCENE_COMPONENTS[scene.id];
-
-    return (
-      <Sequence
-        key={`${scene.id}-${index}`}
-        from={start}
-        durationInFrames={length}
-        layout="none"
-        name={`${String(index + 1).padStart(2, "0")} · ${scene.id}`}
-      >
-        <Component
-          copy={copy[scene.id]}
-          layout={layout}
-          durationInFrames={length}
-        />
-      </Sequence>
+  const sequences = useMemo(() => {
+    const frameLengths = scenes.map((scene) =>
+      Math.round(scene.durationInSeconds * fps)
     );
-  });
 
-  const totalDurationInFrames = cutPoint;
+    /**
+     * Clamp the overlap to a third of the shorter neighbouring scene.
+     * A 2 s scene at 30 fps is 60 frames, so the defaults are already
+     * safe, but a future short custom cut must not produce a negative
+     * sequence start or a tail longer than the scene itself.
+     */
+    const overlapFor = (index: number) => {
+      const current = frameLengths[index] ?? 0;
+      const previous = frameLengths[index - 1] ?? current;
+      const cap = Math.max(1, Math.floor(Math.min(current, previous) / 3));
+      return {
+        leadIn: Math.min(BASE_LEAD_IN, cap),
+        tail: Math.min(BASE_TAIL, cap),
+      };
+    };
+
+    let cutPoint = 0;
+
+    return scenes.map((scene, index) => {
+      const nominal = frameLengths[index] ?? Math.round(fps);
+      const isFirst = index === 0;
+      const isLast = index === scenes.length - 1;
+
+      const { leadIn } = overlapFor(index);
+      // The tail must fit under the NEXT scene's lead-in window, so the
+      // next scene's overlap figures are the ones that matter here.
+      const nextOverlap = isLast ? null : overlapFor(index + 1);
+      const tail = nextOverlap ? nextOverlap.tail : 0;
+
+      const start = isFirst ? 0 : Math.max(0, cutPoint - leadIn);
+      const end = isLast ? cutPoint + nominal : cutPoint + nominal + tail;
+      const clampedEnd = Math.min(end, compositionLength);
+      const length = Math.max(1, clampedEnd - start);
+
+      cutPoint += nominal;
+
+      const Component = SCENE_COMPONENTS[scene.id];
+
+      /**
+       * How far into this Sequence the narrative slot ends.
+       * For a scene that starts early, its own lead-in is already spent
+       * before the slot begins, so it has to be added back.
+       */
+      const nominalWithinSequence = isFirst ? nominal : nominal + leadIn;
+      // The lead-in of the NEXT scene is what the caption must clear.
+      const nextLeadIn = nextOverlap ? nextOverlap.leadIn : 0;
+
+      return (
+        <Sequence
+          key={`${scene.id}-${index}`}
+          from={start}
+          durationInFrames={length}
+          layout="none"
+          name={`${String(index + 1).padStart(2, "0")} · ${scene.id}`}
+        >
+          <CaptionTimingProvider
+            value={{
+              nominalDurationInFrames: nominalWithinSequence,
+              leadInFrames: nextLeadIn,
+            }}
+          >
+            <Component
+              copy={copy[scene.id]}
+              layout={layout}
+              durationInFrames={length}
+            />
+          </CaptionTimingProvider>
+        </Sequence>
+      );
+    });
+  }, [scenes, fps, compositionLength, copy, layout, BASE_LEAD_IN, BASE_TAIL]);
 
   return (
     <AbsoluteFill style={{ backgroundColor: dark.canvas }}>
@@ -115,14 +170,20 @@ export const LaunchFilm: React.FC<LaunchFilmProps> = ({
       {/* Subtle grain sits above scenes, below HUD and captions. */}
       <FilmGrain />
 
-      {/* HUD rides above every scene. The bumper is too short for it. */}
+      {/*
+        HUD rides above every scene. The bumper is too short for it: at
+        6 s a progress bar reads as clutter rather than orientation.
+        Progress is measured against the real composition length so the
+        bar lands on exactly 100% at the final frame.
+      */}
       {cut !== "bumper" ? (
-        <HUD layout={layout} totalDurationInFrames={totalDurationInFrames} />
+        <HUD layout={layout} totalDurationInFrames={compositionLength} />
       ) : null}
 
-      {/* Review-only safe-area guides. Never enabled in exports. */}
+      {/* Review-only guides. Never enabled in exports. */}
       {showSafeArea ? (
         <AbsoluteFill style={{ zIndex: 95, pointerEvents: "none" }}>
+          {/* Title-safe box. */}
           <div
             style={{
               position: "absolute",
@@ -135,6 +196,7 @@ export const LaunchFilm: React.FC<LaunchFilmProps> = ({
               borderRadius: 18,
             }}
           />
+          {/* Caption baseline. */}
           <div
             style={{
               position: "absolute",
@@ -143,6 +205,22 @@ export const LaunchFilm: React.FC<LaunchFilmProps> = ({
               bottom: layout.captionBottom,
               height: 2,
               background: "rgba(80,215,232,0.6)",
+            }}
+          />
+          {/*
+            Shorts viewability marker. An impression counts once at least
+            half the ad has been on screen for two continuous seconds, so
+            the hook and the brand must both be legible above this line
+            within the first 60 frames at 30 fps.
+          */}
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: "50%",
+              height: 2,
+              background: "rgba(255,138,61,0.45)",
             }}
           />
         </AbsoluteFill>
