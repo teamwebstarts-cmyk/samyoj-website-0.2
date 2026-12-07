@@ -1,4 +1,4 @@
-import type { SceneId } from "../types";
+import type { Cut, Language, SceneId } from "../types";
 
 export type SfxName = "message" | "reveal" | "click" | "whoosh" | "success";
 
@@ -11,7 +11,9 @@ export type SfxCue = {
 
 /**
  * Audio punctuation, never decorative noise.
- * Every hit maps to a visible event in a scene.
+ * Every hit maps to a visible event in a scene. Times are relative to the
+ * scene's own start, so they stay correct in every cut. Cues that fall
+ * past the end of a shortened scene are dropped by the Soundtrack.
  */
 export const SFX_CUES: readonly SfxCue[] = [
   { scene: "hook", timeInSeconds: 0.9, name: "message", volume: 0.5 },
@@ -24,16 +26,46 @@ export const SFX_CUES: readonly SfxCue[] = [
   { scene: "workflow", timeInSeconds: 1.25, name: "whoosh", volume: 0.28 },
   { scene: "workflow", timeInSeconds: 3.25, name: "whoosh", volume: 0.28 },
   { scene: "workflow", timeInSeconds: 5.1, name: "success", volume: 0.4 },
+  { scene: "outcome", timeInSeconds: 0.2, name: "whoosh", volume: 0.22 },
   { scene: "offer", timeInSeconds: 1.25, name: "reveal", volume: 0.28 },
   { scene: "cta", timeInSeconds: 0.1, name: "reveal", volume: 0.65 },
+  { scene: "cta", timeInSeconds: 0.95, name: "click", volume: 0.3 },
 ] as const;
+
+/**
+ * Where each voice-over line starts inside its scene. A short pre-roll
+ * lets the scene's first visual beat land before the narrator speaks.
+ */
+export const VO_OFFSET_SECONDS: Record<SceneId, number> = {
+  hook: 0.35,
+  reveal: 0.3,
+  inbox: 0.35,
+  ai: 0.35,
+  workflow: 0.35,
+  outcome: 0.3,
+  offer: 0.3,
+  cta: 0.3,
+};
+
+/**
+ * Point in the generated music bed where each cut starts playing.
+ *
+ * The bed opens with a soft, drum-light intro for the master's problem
+ * hook and switches to the full groove at ~4.6 s. The bumper has no hook,
+ * so it starts on the groove; the hero cut has a 3 s hook and starts just
+ * early enough to land the groove on its reveal.
+ */
+export const MUSIC_START_SECONDS: Record<Cut, number> = {
+  master: 0,
+  hero: 1.6,
+  bumper: 4.6,
+};
 
 export const AUDIO_FILES = {
   music: "audio/samyoj-launch-bed.wav",
-  voiceover: {
-    hinglish: "audio/voiceover-hinglish.wav",
-    english: "audio/voiceover-english.wav",
-  },
+  /** One file per scene: public/audio/vo/<language>/<scene>.wav */
+  voiceover: (language: Language, scene: SceneId) =>
+    `audio/vo/${language}/${scene}.wav`,
   sfx: {
     message: "audio/sfx-message.wav",
     reveal: "audio/sfx-reveal.wav",
@@ -41,4 +73,10 @@ export const AUDIO_FILES = {
     whoosh: "audio/sfx-whoosh.wav",
     success: "audio/sfx-success.wav",
   },
+} as const;
+
+/** Music level with and without narration on top. */
+export const MUSIC_GAIN = {
+  alone: 0.26,
+  underVoice: 0.15,
 } as const;
