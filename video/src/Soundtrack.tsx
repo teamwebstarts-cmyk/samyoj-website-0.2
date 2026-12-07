@@ -1,8 +1,14 @@
 import React from "react";
 import { Audio, Sequence, staticFile, useVideoConfig } from "remotion";
-import { AUDIO_FILES, SFX_CUES } from "./audio/cues";
+import {
+  AUDIO_FILES,
+  MUSIC_GAIN,
+  MUSIC_START_SECONDS,
+  SFX_CUES,
+  VO_OFFSET_SECONDS,
+} from "./audio/cues";
 import { getScenesForCut } from "./types";
-import type { Cut, Language } from "./types";
+import type { Cut, Language, SceneId } from "./types";
 
 type Props = {
   cut: Cut;
@@ -12,17 +18,21 @@ type Props = {
   enableVoiceover: boolean;
 };
 
+type SceneTiming = {
+  start: number;
+  duration: number;
+};
+
 /**
- * Audio layer.
+ * Frame-accurate audio layer.
  *
- * All three tracks are optional and off by default where the file may not
- * exist yet. Remotion throws if <Audio> points at a missing file, so the
- * film ships silent-safe: run `npm run audio:generate` to create the music
- * bed and SFX, and drop a voice-over WAV into public/audio/ to enable VO.
+ * Narration is one file per scene instead of one file per complete film.
+ * That makes the same narration usable in master, hero and bumper cuts:
+ * every line is placed at the real start of the scene in the selected cut.
  *
- * Mix priority is narration first, music second, effects third. The music
- * gain below is deliberately low so a voice-over sits on top without any
- * additional ducking automation.
+ * Missing-file policy: all tracks are opt-in. Studio defaults them off, CI
+ * generates music/SFX before enabling them, and voice-over remains off
+ * until the real recordings are added under public/audio/vo/.
  */
 export const Soundtrack: React.FC<Props> = ({
   cut,
@@ -31,49 +41,93 @@ export const Soundtrack: React.FC<Props> = ({
   enableSoundEffects,
   enableVoiceover,
 }) => {
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const scenes = getScenesForCut(cut);
 
-  // Map each scene id to its absolute start frame in this cut.
-  const sceneStarts = new Map<string, number>();
+  const timings = new Map<SceneId, SceneTiming>();
   let offset = 0;
   for (const scene of scenes) {
-    sceneStarts.set(scene.id, offset);
-    offset += Math.round(scene.durationInSeconds * fps);
+    const duration = Math.round(scene.durationInSeconds * fps);
+    timings.set(scene.id, { start: offset, duration });
+    offset += duration;
   }
+
+  const gain = enableVoiceover ? MUSIC_GAIN.underVoice : MUSIC_GAIN.alone;
+  const musicStartFrom = Math.round(MUSIC_START_SECONDS[cut] * fps);
 
   return (
     <>
       {enableMusic ? (
         <Audio
           src={staticFile(AUDIO_FILES.music)}
-          volume={(f) => {
-            // Soft 1s fade in, and a fade out across the final second.
-            const fadeIn = Math.min(1, f / fps);
-            const remaining = offset - f;
-            const fadeOut = Math.min(1, Math.max(0, remaining / fps));
-            return 0.26 * fadeIn * fadeOut;
+          startFrom={musicStartFrom}
+          volume={(frame) => {
+            // Relative to the cut, not the source file.
+            const fadeIn = Math.min(1, frame / Math.max(1, fps));
+            const remaining = durationInFrames - frame;
+            const fadeOut = Math.min(
+              1,
+              Math.max(0, remaining / Math.max(1, fps))
+            );
+            return gain * fadeIn * fadeOut;
           }}
         />
       ) : null}
 
-      {enableVoiceover ? (
-        <Audio src={staticFile(AUDIO_FILES.voiceover[language])} volume={1} />
-      ) : null}
+      {enableVoiceover
+        ? scenes.map((scene) => {
+            const timing = timings.get(scene.id);
+            if (!timing) return null;
+
+            const preRoll = Math.round(
+              VO_OFFSET_SECONDS[scene.id] * fps
+            );
+            // Leave room for the narrator without spilling into the next
+            // line. The file itself may be shorter; Remotion then ends it.
+            const maxLength = Math.max(1, timing.duration - preRoll);
+
+            return (
+              <Sequence
+                key={`vo-${language}-${scene.id}`}
+                from={timing.start + preRoll}
+                durationInFrames={maxLength}
+                layout="none"
+              >
+                <Audio
+                  src={staticFile(
+                    AUDIO_FILES.voiceover(language, scene.id)
+                  )}
+                  volume={1}
+                />
+              </Sequence>
+            );
+          })
+        : null}
 
       {enableSoundEffects
         ? SFX_CUES.map((cue, index) => {
-            const sceneStart = sceneStarts.get(cue.scene);
-            if (sceneStart === undefined) return null;
+            const timing = timings.get(cue.scene);
+            if (!timing) return null;
 
-            const from = sceneStart + Math.round(cue.timeInSeconds * fps);
-            if (from < 0 || from >= offset) return null;
+            const relative = Math.round(cue.timeInSeconds * fps);
+            // A cue designed for the 7s master scene must not spill into a
+            // 3s social cut. Drop it when its visible event is absent.
+            if (relative < 0 || relative >= timing.duration) return null;
+
+            const from = timing.start + relative;
+            const available = durationInFrames - from;
+            if (available <= 0) return null;
+
+            const maxSfxLength = Math.min(
+              available,
+              Math.round(1.5 * fps)
+            );
 
             return (
               <Sequence
                 key={`${cue.scene}-${cue.name}-${index}`}
                 from={from}
-                durationInFrames={Math.round(1.5 * fps)}
+                durationInFrames={maxSfxLength}
                 layout="none"
               >
                 <Audio
