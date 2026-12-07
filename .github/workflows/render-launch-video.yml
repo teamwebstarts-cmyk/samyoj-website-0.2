@@ -77,6 +77,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+          cache-dependency-path: video/package-lock.json
 
       # Remotion needs glibc 2.35 or newer on Linux. ubuntu-latest ships
       # 2.35+, but print it so a future runner change fails loudly here
@@ -104,7 +106,7 @@ jobs:
 
       - name: Install dependencies
         if: steps.gate.outputs.skip == 'false'
-        run: npm install --no-audit --no-fund
+        run: npm ci || npm install --no-audit --no-fund
 
       - name: Type-check
         if: steps.gate.outputs.skip == 'false'
@@ -113,6 +115,13 @@ jobs:
       - name: Generate the soundtrack
         if: steps.gate.outputs.skip == 'false'
         run: npm run audio:generate
+
+      # Fails fast if the generated music/SFX are missing or malformed,
+      # before spending render minutes on a silent video. Voice-over is
+      # not required here: CI renders music + SFX only.
+      - name: Preflight audio
+        if: steps.gate.outputs.skip == 'false'
+        run: npm run check
 
       - name: Render
         if: steps.gate.outputs.skip == 'false'
@@ -123,17 +132,20 @@ jobs:
           npx remotion render \
             "samyoj-${{ matrix.cut }}-${{ matrix.aspect }}" \
             "out/samyoj-${{ matrix.cut }}-${{ matrix.aspect }}-${LANGUAGE}.mp4" \
-            --props="{\"language\":\"${LANGUAGE}\",\"enableMusic\":true,\"enableSoundEffects\":true,\"enableVoiceover\":false}" \
+            --props="{\"cut\":\"${{ matrix.cut }}\",\"aspect\":\"${{ matrix.aspect }}\",\"language\":\"${LANGUAGE}\",\"enableMusic\":true,\"enableSoundEffects\":true,\"enableVoiceover\":false,\"showSafeArea\":false}" \
             --concurrency=2 \
             --log=info
 
       - name: Render thumbnail
         if: steps.gate.outputs.skip == 'false' && matrix.cut == 'master'
+        env:
+          LANGUAGE: ${{ github.event.inputs.language || 'hinglish' }}
         run: |
           npx remotion still \
             "samyoj-master-${{ matrix.aspect }}" \
             "out/samyoj-thumbnail-${{ matrix.aspect }}.png" \
-            --frame=150 \
+            --props="{\"cut\":\"master\",\"aspect\":\"${{ matrix.aspect }}\",\"language\":\"${LANGUAGE}\",\"enableMusic\":false,\"enableSoundEffects\":false,\"enableVoiceover\":false,\"showSafeArea\":false}" \
+            --frame=165 \
             --log=error
 
       - name: Upload the render
