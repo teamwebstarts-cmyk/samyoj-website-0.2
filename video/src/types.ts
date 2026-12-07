@@ -12,12 +12,15 @@ export const LaunchFilmSchema = z.object({
   enableMusic: z.boolean(),
   enableSoundEffects: z.boolean(),
   /**
-   * Off until public/audio/voiceover-<language>.wav is added. The film
-   * remains fully understandable without sound because every VO line is
-   * also a burned-in caption.
+   * Off until narration WAVs exist. Layout, one file per scene:
+   *   master  public/audio/vo/<language>/<scene>.wav
+   *   hero    public/audio/vo/<language>/hero/<scene>.wav
+   *   bumper  public/audio/vo/<language>/bumper/<scene>.wav
+   * Every line is in VOICEOVER.md. The film stays fully understandable
+   * without sound because every VO line is also a burned-in caption.
    */
   enableVoiceover: z.boolean(),
-  /** Lower-left safety label for internal reviews. Never enabled in exports. */
+  /** Review-only guides (title-safe box, caption baseline). Never enabled in exports. */
   showSafeArea: z.boolean(),
 });
 
@@ -64,6 +67,8 @@ export type SceneDefinition = {
  * 30–36 Outcome.
  * 36–42 Verified trial and pricing.
  * 42–48 Domain and CTA.
+ *
+ * Mirrored in scripts/check-assets.mjs and scripts/render-all.mjs.
  */
 export const MASTER_SCENES: readonly SceneDefinition[] = [
   { id: "hook", durationInSeconds: 5 },

@@ -35,6 +35,8 @@ export const SFX_CUES: readonly SfxCue[] = [
 /**
  * Where each voice-over line starts inside its scene. A short pre-roll
  * lets the scene's first visual beat land before the narrator speaks.
+ *
+ * Keep in sync with VO_PREROLL in scripts/check-assets.mjs.
  */
 export const VO_OFFSET_SECONDS: Record<SceneId, number> = {
   hook: 0.35,
@@ -46,6 +48,13 @@ export const VO_OFFSET_SECONDS: Record<SceneId, number> = {
   offer: 0.3,
   cta: 0.3,
 };
+
+/**
+ * Length of the volume ramp at the end of every narration clip, in
+ * seconds. If a recording runs a little long, the ramp turns a hard
+ * mid-word cut into a short fade.
+ */
+export const VO_FADE_OUT_SECONDS = 0.25;
 
 /**
  * Point in the generated music bed where each cut starts playing.
@@ -61,11 +70,30 @@ export const MUSIC_START_SECONDS: Record<Cut, number> = {
   bumper: 4.6,
 };
 
+/**
+ * Narration file layout
+ *
+ *   master:  public/audio/vo/<language>/<scene>.wav
+ *   hero:    public/audio/vo/<language>/hero/<scene>.wav
+ *   bumper:  public/audio/vo/<language>/bumper/<scene>.wav
+ *
+ * The master lines are written for 4-7 second scenes. The same scene is
+ * only 2-4 seconds long in the hero cut and 3 seconds in the bumper, so
+ * those cuts need their own shorter recordings. Reusing a master line
+ * there would be cut off mid-sentence. See VOICEOVER.md for every line.
+ */
+export const voiceoverPath = (
+  language: Language,
+  scene: SceneId,
+  cut: Cut
+): string =>
+  cut === "master"
+    ? `audio/vo/${language}/${scene}.wav`
+    : `audio/vo/${language}/${cut}/${scene}.wav`;
+
 export const AUDIO_FILES = {
   music: "audio/samyoj-launch-bed.wav",
-  /** One file per scene: public/audio/vo/<language>/<scene>.wav */
-  voiceover: (language: Language, scene: SceneId) =>
-    `audio/vo/${language}/${scene}.wav`,
+  voiceover: voiceoverPath,
   sfx: {
     message: "audio/sfx-message.wav",
     reveal: "audio/sfx-reveal.wav",

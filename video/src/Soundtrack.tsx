@@ -1,10 +1,11 @@
 import React from "react";
-import { Audio, Sequence, staticFile, useVideoConfig } from "remotion";
+import { Audio, Sequence, interpolate, staticFile, useVideoConfig } from "remotion";
 import {
   AUDIO_FILES,
   MUSIC_GAIN,
   MUSIC_START_SECONDS,
   SFX_CUES,
+  VO_FADE_OUT_SECONDS,
   VO_OFFSET_SECONDS,
 } from "./audio/cues";
 import { getScenesForCut } from "./types";
@@ -26,13 +27,17 @@ type SceneTiming = {
 /**
  * Frame-accurate audio layer.
  *
- * Narration is one file per scene instead of one file per complete film.
- * That makes the same narration usable in master, hero and bumper cuts:
- * every line is placed at the real start of the scene in the selected cut.
+ * Narration is one file per scene, placed at the real start of that scene
+ * in the selected cut. Each cut has its own recordings (see
+ * audio/cues.ts -> voiceoverPath), because a line written for a 7 second
+ * master scene does not fit the 3 second version in the hero cut.
+ *
+ * Every narration clip ends with a short fade, so a recording that runs a
+ * few frames long dips out instead of being chopped mid-word.
  *
  * Missing-file policy: all tracks are opt-in. Studio defaults them off, CI
- * generates music/SFX before enabling them, and voice-over remains off
- * until the real recordings are added under public/audio/vo/.
+ * generates music/SFX before enabling them, and voice-over stays off
+ * until the real recordings exist under public/audio/vo/.
  */
 export const Soundtrack: React.FC<Props> = ({
   cut,
@@ -54,6 +59,7 @@ export const Soundtrack: React.FC<Props> = ({
 
   const gain = enableVoiceover ? MUSIC_GAIN.underVoice : MUSIC_GAIN.alone;
   const musicStartFrom = Math.round(MUSIC_START_SECONDS[cut] * fps);
+  const voFade = Math.max(2, Math.round(VO_FADE_OUT_SECONDS * fps));
 
   return (
     <>
@@ -79,25 +85,32 @@ export const Soundtrack: React.FC<Props> = ({
             const timing = timings.get(scene.id);
             if (!timing) return null;
 
-            const preRoll = Math.round(
-              VO_OFFSET_SECONDS[scene.id] * fps
-            );
+            const preRoll = Math.round(VO_OFFSET_SECONDS[scene.id] * fps);
             // Leave room for the narrator without spilling into the next
             // line. The file itself may be shorter; Remotion then ends it.
             const maxLength = Math.max(1, timing.duration - preRoll);
 
             return (
               <Sequence
-                key={`vo-${language}-${scene.id}`}
+                key={`vo-${cut}-${language}-${scene.id}`}
                 from={timing.start + preRoll}
                 durationInFrames={maxLength}
                 layout="none"
               >
                 <Audio
-                  src={staticFile(
-                    AUDIO_FILES.voiceover(language, scene.id)
-                  )}
-                  volume={1}
+                  src={staticFile(AUDIO_FILES.voiceover(language, scene.id, cut))}
+                  // Frame is relative to this Sequence.
+                  volume={(frame) =>
+                    interpolate(
+                      frame,
+                      [Math.max(0, maxLength - voFade), maxLength],
+                      [1, 0],
+                      {
+                        extrapolateLeft: "clamp",
+                        extrapolateRight: "clamp",
+                      }
+                    )
+                  }
                 />
               </Sequence>
             );
@@ -118,10 +131,7 @@ export const Soundtrack: React.FC<Props> = ({
             const available = durationInFrames - from;
             if (available <= 0) return null;
 
-            const maxSfxLength = Math.min(
-              available,
-              Math.round(1.5 * fps)
-            );
+            const maxSfxLength = Math.min(available, Math.round(1.5 * fps));
 
             return (
               <Sequence
