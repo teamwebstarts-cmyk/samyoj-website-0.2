@@ -125,6 +125,12 @@ node scripts/render-all.mjs --voiceover
 
 ---
 
+## Fonts
+
+`src/brand/fonts.ts` loads Plus Jakarta Sans and Inter using only core Remotion `delayRender` / `continueRender`. If Google Fonts is unreachable, it waits up to 20 seconds and continues with the system fallback rather than failing a batch. For a fully offline or pixel-locked final render, place licensed `.woff2` files in `public/fonts/` and point the loader there.
+
+---
+
 ## Editing copy
 
 On-screen text and captions live in `src/copy/content.ts`. Each scene has `eyebrow`, `title`, `accent` (rendered in the brand gradient), `body`, `caption` and `voiceover`. If you change a `voiceover` line, update `VOICEOVER.md` and re-record.
@@ -164,8 +170,8 @@ Deliberately excluded: conversion percentages, open-rate claims, "zero missed le
 | Symptom | Fix |
 |---|---|
 | Studio error about a missing WAV | Run `npm run audio:generate`, or switch audio toggles off |
-| `@remotion/google-fonts/...` import fails | Run `npm install @remotion/google-fonts@<same version as remotion>`; all `@remotion/*` packages must share one version |
-| Version mismatch warning | `npx remotion upgrade` |
+| Text renders in a system font | The font request timed out; render online, or self-host licensed WOFF2 files |
+| Version mismatch warning | `npx remotion upgrade`; keep `remotion` and `@remotion/cli` on the same version |
 | TypeScript error on `textWrap` | Upgrade `@types/react`, or cast that style object to `React.CSSProperties` |
 | Black or blank frames at the end | Props `cut` and composition ID disagree; pass the full prop set |
 | VO cut off mid-word | `npm run check:voiceover` shows which take is TOO LONG; re-record shorter |
