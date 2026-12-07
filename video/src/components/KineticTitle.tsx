@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig, spring } from "remotion";
 import { gradient, font, weight } from "../brand/tokens";
-import { EASE_OUT, SPRING_ENTER, stagger } from "../brand/motion";
+import { SPRING_ENTER, stagger } from "../brand/motion";
 import type { CanvasLayout } from "../layout";
 
 type Props = {
@@ -17,8 +17,10 @@ type Props = {
 /**
  * Word-by-word spring reveal.
  *
- * Each word enters with a heavy-damped spring shifted by STAGGER per word.
- * The accent words are painted with the headline gradient via background-clip.
+ * Each word enters with a heavily damped spring shifted by STAGGER per
+ * word. The accent sentence always starts on a new line and uses the
+ * Samyoj headline gradient. All dimensions are aspect-aware so the same
+ * copy cannot overflow when the composition is rendered as a Short.
  */
 export const KineticTitle: React.FC<Props> = ({
   text,
@@ -31,7 +33,9 @@ export const KineticTitle: React.FC<Props> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const scaledFontSize = Math.round(fontSize * layout.scale);
+  const scaledFontSize = Math.round(
+    fontSize * layout.scale * layout.titleScale
+  );
   const wordDuration = Math.round(0.55 * fps);
 
   const renderWords = (
@@ -59,16 +63,17 @@ export const KineticTitle: React.FC<Props> = ({
 
       const baseStyle: React.CSSProperties = {
         display: "inline-block",
-        marginRight: `${0.22}em`,
+        marginRight: "0.22em",
         opacity,
         transform: `translateY(${y}px)`,
         willChange: "transform, opacity",
+        overflowWrap: "anywhere",
       };
 
       if (isAccent) {
         return (
           <span
-            key={`accent-${i}`}
+            key={`accent-${indexOffset + i}-${word}`}
             style={{
               ...baseStyle,
               background: gradient.headlineOnDark,
@@ -84,7 +89,7 @@ export const KineticTitle: React.FC<Props> = ({
 
       return (
         <span
-          key={`word-${i}`}
+          key={`word-${indexOffset + i}-${word}`}
           style={{
             ...baseStyle,
             color,
@@ -95,34 +100,41 @@ export const KineticTitle: React.FC<Props> = ({
       );
     });
 
-  const mainWords = text.split(" ");
-  const accentWords = accentText ? accentText.split(" ") : [];
+  const split = (value: string): string[] =>
+    Array.from(value.trim().split(/\s+/)).filter(Boolean);
+
+  const mainWords = split(text);
+  const accentWords = accentText ? split(accentText) : [];
 
   return (
     <div
       style={{
+        width: "100%",
+        maxWidth: Math.round(layout.contentMaxWidth * layout.scale),
         fontFamily: font.display,
         fontWeight: weight.extrabold,
         fontSize: scaledFontSize,
-        lineHeight: 1.03,
-        letterSpacing: `${-0.04 * scaledFontSize}px`,
+        lineHeight: layout.stacked ? 1.04 : 1.02,
+        // Em tracking scales naturally with every composition and avoids
+        // crushing large titles into an unreadable pixel value.
+        letterSpacing: "-0.042em",
+        textWrap: "balance",
       }}
     >
       <div
         style={{
           display: "flex",
-          flexWrap: "wrap" as const,
+          flexWrap: "wrap",
           alignItems: "baseline",
         }}
       >
         {renderWords(mainWords, false, 0)}
-        {accentWords.length > 0 && (
+        {accentWords.length > 0 ? (
           <>
-            {/* Force break before accent line so it reads as a subline. */}
             <div style={{ width: "100%", height: 0 }} />
             {renderWords(accentWords, true, mainWords.length)}
           </>
-        )}
+        ) : null}
       </div>
     </div>
   );
