@@ -2,195 +2,64 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    {
-      "source": "/features",
-      "destination": "/features.html"
-    },
-    {
-      "source": "/pricing",
-      "destination": "/pricing.html"
-    },
-    {
-      "source": "/industries",
-      "destination": "/industries.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html"
-    },
-    {
-      "source": "/blog",
-      "destination": "/blog.html"
-    },
-    {
-      "source": "/blog/",
-      "destination": "/blog.html"
-    },
-    {
-      "source": "/legal/privacy-policy",
-      "destination": "/legal/privacy-policy.html"
-    },
-    {
-      "source": "/legal/terms-and-conditions",
-      "destination": "/legal/terms-and-conditions.html"
-    },
-    {
-      "source": "/legal/cookie-policy",
-      "destination": "/legal/cookie-policy.html"
-    },
-    {
-      "source": "/legal/refund-cancellation-policy",
-      "destination": "/legal/refund-cancellation-policy.html"
-    },
-    {
-      "source": "/legal/acceptable-use-policy",
-      "destination": "/legal/acceptable-use-policy.html"
-    }
+    { "source": "/features", "destination": "/features.html" },
+    { "source": "/pricing", "destination": "/pricing.html" },
+    { "source": "/industries", "destination": "/industries.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/blog", "destination": "/blog.html" },
+    { "source": "/blog/", "destination": "/blog.html" },
+    { "source": "/blog-industry-workflows", "destination": "/blog-industry-workflows.html" },
+    { "source": "/legal/privacy-policy", "destination": "/legal/privacy-policy.html" },
+    { "source": "/legal/terms-and-conditions", "destination": "/legal/terms-and-conditions.html" },
+    { "source": "/legal/cookie-policy", "destination": "/legal/cookie-policy.html" },
+    { "source": "/legal/refund-cancellation-policy", "destination": "/legal/refund-cancellation-policy.html" },
+    { "source": "/legal/acceptable-use-policy", "destination": "/legal/acceptable-use-policy.html" }
   ],
   "redirects": [
     {
       "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.samyoj.com"
-        }
-      ],
+      "has": [{ "type": "host", "value": "www.samyoj.com" }],
       "destination": "https://samyoj.com/:path*",
       "permanent": true
     },
-    {
-      "source": "/index.html",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/index",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/:path(.+)\\.html",
-      "destination": "/:path",
-      "permanent": true
-    },
-    {
-      "source": "/privacy-policy",
-      "destination": "/legal/privacy-policy",
-      "permanent": true
-    },
-    {
-      "source": "/terms-and-conditions",
-      "destination": "/legal/terms-and-conditions",
-      "permanent": true
-    },
-    {
-      "source": "/cookie-policy",
-      "destination": "/legal/cookie-policy",
-      "permanent": true
-    },
-    {
-      "source": "/refund-cancellation-policy",
-      "destination": "/legal/refund-cancellation-policy",
-      "permanent": true
-    },
-    {
-      "source": "/acceptable-use-policy",
-      "destination": "/legal/acceptable-use-policy",
-      "permanent": true
-    }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/features.html", "destination": "/features", "permanent": true },
+    { "source": "/pricing.html", "destination": "/pricing", "permanent": true },
+    { "source": "/industries.html", "destination": "/industries", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact", "permanent": true },
+    { "source": "/blog.html", "destination": "/blog", "permanent": true },
+    { "source": "/blog-industry-workflows.html", "destination": "/blog-industry-workflows", "permanent": true },
+    { "source": "/legal/privacy-policy.html", "destination": "/legal/privacy-policy", "permanent": true },
+    { "source": "/legal/terms-and-conditions.html", "destination": "/legal/terms-and-conditions", "permanent": true },
+    { "source": "/legal/cookie-policy.html", "destination": "/legal/cookie-policy", "permanent": true },
+    { "source": "/legal/refund-cancellation-policy.html", "destination": "/legal/refund-cancellation-policy", "permanent": true },
+    { "source": "/legal/acceptable-use-policy.html", "destination": "/legal/acceptable-use-policy", "permanent": true },
+    { "source": "/blog/:slug.html", "destination": "/blog/:slug", "permanent": true }
   ],
   "headers": [
     {
-      "source": "/blog/:path*",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
-        },
-        {
-          "key": "Pragma",
-          "value": "no-cache"
-        }
-      ]
-    },
-    {
-      "source": "/blog.html",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
-        },
-        {
-          "key": "Pragma",
-          "value": "no-cache"
-        }
-      ]
-    },
-    {
-      "source": "/blog",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
-        },
-        {
-          "key": "Pragma",
-          "value": "no-cache"
-        }
-      ]
-    },
-    {
-      "source": "/analytics.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)\\.(css|js)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)\\.(png|jpg|jpeg|webp|svg|woff2|ico)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://samyoj.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.calendly.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.calendly.com; frame-src https://calendly.com https://*.calendly.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://calendly.com; upgrade-insecure-requests" }
       ]
+    },
+    {
+      "source": "/(.*)\\.(css|js|png|jpg|jpeg|webp|svg|woff2|ico)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/blog/:path*",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/blog-industry-workflows",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
-  ]
+  ],
+  "cleanUrls": true
 }
