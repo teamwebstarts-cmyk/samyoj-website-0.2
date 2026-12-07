@@ -28,7 +28,7 @@ import type { CanvasLayout } from "../layout";
 export type CaptionTiming = {
   /** Scene length before the dissolve tail is added. */
   nominalDurationInFrames: number;
-  /** How early the next scene begins fading in. */
+  /** How early the next scene begins fading in. 0 for the last scene. */
   leadInFrames: number;
 };
 
@@ -38,9 +38,10 @@ export const CaptionTimingProvider: React.FC<{
   value: CaptionTiming;
   children: React.ReactNode;
 }> = ({ value, children }) => {
-  const memo = useMemo(
-    () => value,
-    [value.nominalDurationInFrames, value.leadInFrames]
+  const { nominalDurationInFrames, leadInFrames } = value;
+  const memo = useMemo<CaptionTiming>(
+    () => ({ nominalDurationInFrames, leadInFrames }),
+    [nominalDurationInFrames, leadInFrames]
   );
   return (
     <CaptionTimingContext.Provider value={memo}>
@@ -93,11 +94,14 @@ export const Caption: React.FC<Props> = ({
    * Resolution order:
    *   1. The provider's nominal length minus the next scene's lead-in,
    *      which is the last frame where this caption is the only one.
+   *      The final scene gets leadInFrames = 0 and a huge leave value,
+   *      so the CTA caption holds to the last frame.
    *   2. The explicit exitAt prop.
    *   3. The composition length.
    */
   const resolvedLeave = (() => {
     if (timing) {
+      if (timing.leadInFrames <= 0) return Number.MAX_SAFE_INTEGER;
       return Math.max(
         fadeIn + 2,
         timing.nominalDurationInFrames - timing.leadInFrames
@@ -107,33 +111,36 @@ export const Caption: React.FC<Props> = ({
     return durationInFrames;
   })();
 
+  const holdsToEnd = resolvedLeave === Number.MAX_SAFE_INTEGER;
+
   // Guard against a scene shorter than its own fade pair.
   const fadeOutStart = Math.max(enterAt + fadeIn + 1, resolvedLeave - fadeOut);
 
-  const opacity = interpolate(
-    frame,
-    [enterAt, enterAt + fadeIn, fadeOutStart, fadeOutStart + fadeOut],
-    [0, 1, 1, 0],
-    {
-      easing: EASE_IN_OUT,
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    }
-  );
+  const opacity = holdsToEnd
+    ? interpolate(frame, [enterAt, enterAt + fadeIn], [0, 1], {
+        easing: EASE_IN_OUT,
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      })
+    : interpolate(
+        frame,
+        [enterAt, enterAt + fadeIn, fadeOutStart, fadeOutStart + fadeOut],
+        [0, 1, 1, 0],
+        {
+          easing: EASE_IN_OUT,
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        }
+      );
 
   // Nothing to paint. Returning null keeps the DOM clean for the renderer.
   if (opacity <= 0.001) return null;
 
-  const lift = interpolate(
-    frame,
-    [enterAt, enterAt + fadeIn],
-    [10 * s, 0],
-    {
-      easing: EASE_IN_OUT,
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    }
-  );
+  const lift = interpolate(frame, [enterAt, enterAt + fadeIn], [10 * s, 0], {
+    easing: EASE_IN_OUT,
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   /**
    * Vertical frames are narrow, so the caption needs a larger share of the
@@ -175,7 +182,7 @@ export const Caption: React.FC<Props> = ({
           fontSize,
           lineHeight: 1.38,
           letterSpacing: "-0.005em",
-          color: dark.textPrimary,
+          color: dark.text,
           textAlign: "center",
           textWrap: "balance",
           // Hard stop at two lines. A third line would collide with the
