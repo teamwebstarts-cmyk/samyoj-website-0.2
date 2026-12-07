@@ -2,6 +2,10 @@
 # never in git history.
 out/
 
+# Generated soundtrack. Recreate with `npm run audio:generate`.
+public/audio/*.wav
+public/audio/*.mp3
+
 # Dependencies
 node_modules/
 
