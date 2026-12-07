@@ -1,0 +1,6 @@
+# Batch 02 clean URL mappings. Merge into _redirects if the deployment reads this file.
+/blog/whatsapp-crm-real-estate-lead-follow-up /blog/whatsapp-crm-real-estate-lead-follow-up.html 200
+/blog/whatsapp-automation-education-admissions /blog/whatsapp-automation-education-admissions.html 200
+/blog/whatsapp-appointment-booking-clinics /blog/whatsapp-appointment-booking-clinics.html 200
+/blog/whatsapp-recruitment-automation /blog/whatsapp-recruitment-automation.html 200
+/blog/whatsapp-automation-travel-agencies /blog/whatsapp-automation-travel-agencies.html 200
