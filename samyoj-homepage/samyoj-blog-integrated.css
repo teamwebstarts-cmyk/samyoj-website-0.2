@@ -9,3 +9,11 @@
 @media(max-width:700px){.syi-section{padding:48px 16px}.syi-head{display:block}.syi-all{margin-top:18px}.syi-grid{grid-template-columns:1fr}.syi-media,.syi-media img,.syi-media .syi-number{min-height:190px}.syi-toolbar{padding:12px}.syi-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.syi-filter{flex:0 0 auto}.syi-hub-nav-inner{padding:0 16px}.syi-hub-hero{padding:46px 16px 34px}.syi-hub-hero h1{font-size:clamp(2.45rem,12vw,3.5rem)}.syi-path{padding:18px 16px}.syi-path-inner{grid-template-columns:1fr}.syi-hub-footer-inner{display:block}.syi-hub-footer-links{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.syi-card,.syi-link svg{transition:none}.syi-card:hover{transform:none}}
 @media print{.syi-toolbar,.syi-hub-nav,.syi-hub-actions{display:none}.syi-card{break-inside:avoid;box-shadow:none}.syi-section{background:#fff}}
+
+/* Batch 02 main blog index additions */
+.syi-topic-nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.syi-topic-nav a{display:inline-flex;min-height:40px;align-items:center;padding:8px 12px;border:1px solid var(--syi-line);border-radius:999px;background:#fff;color:#445066;font-size:.88rem;font-weight:800;text-decoration:none}
+.syi-topic-nav a:hover,.syi-topic-nav a:focus-visible,.syi-topic-nav a[aria-current="true"]{border-color:#cfc7ff;background:var(--syi-wash);color:var(--syi-brand-dark)}
+.syi-tools{display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:14px;align-items:center;margin:0 0 18px;padding:16px;border:1px solid var(--syi-line);border-radius:20px;background:#fff;box-shadow:0 12px 32px rgba(25,31,56,.06)}
+.syi-tools .syi-count{grid-column:1/-1;margin:-4px 0 0}.syi-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.syi-card h3 a{color:inherit;text-decoration:none}.syi-card h3 a:hover{color:var(--syi-brand-dark)}.syi-read{display:inline-flex;align-items:center;gap:6px;margin-top:auto;color:var(--syi-brand-dark);font-weight:850;text-decoration:none}.syi-read:hover{text-decoration:underline}.syi-card .syi-body{min-height:250px}.syi-card-featured{border-color:#cbc2ff}
+@media(max-width:700px){.syi-tools{grid-template-columns:1fr}.syi-topic-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.syi-topic-nav a{flex:0 0 auto}.syi-card .syi-body{min-height:0}}
