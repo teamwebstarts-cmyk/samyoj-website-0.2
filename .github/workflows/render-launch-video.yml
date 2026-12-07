@@ -77,7 +77,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       # Remotion needs glibc 2.35 or newer on Linux. ubuntu-latest ships
       # 2.35+, but print it so a future runner change fails loudly here
@@ -132,7 +131,7 @@ jobs:
         if: steps.gate.outputs.skip == 'false' && matrix.cut == 'master'
         run: |
           npx remotion still \
-            "samyoj-thumbnail-${{ matrix.aspect }}" \
+            "samyoj-master-${{ matrix.aspect }}" \
             "out/samyoj-thumbnail-${{ matrix.aspect }}.png" \
             --frame=150 \
             --log=error
