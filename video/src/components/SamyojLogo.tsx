@@ -36,20 +36,16 @@ export const SamyojLogo: React.FC<Props> = ({
       })
     : 1;
 
-  // Slight scale overshoot handled via CSS scale-and-back without spring
-  // (spring from remotion cannot be used in style directly on web — handled
-  // by the parent). The parent pop() motion token drives the outer wrapper.
   const opacity = interpolate(progress, [0, 0.4], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  const markFill =
-    color === "gradient"
-      ? "url(#samyoj-mark-gradient)"
-      : "rgba(255,255,255,0.95)";
-
   const gradientId = `samyoj-mark-gradient-${variant}-${color}`;
+  const markStroke =
+    color === "gradient"
+      ? `url(#${gradientId})`
+      : "rgba(255,255,255,0.95)";
 
   const Mark = (
     <svg
@@ -70,7 +66,7 @@ export const SamyojLogo: React.FC<Props> = ({
       {/* Top conversation bubble — slightly larger, sits upper-left. */}
       <path
         d="M22 14h34c16.5 0 30 13.5 30 30s-13.5 30-30 30H40c-14 0-26-12-26-26V20c0-3.3 2.7-6 6-6Z"
-        stroke={markFill}
+        stroke={markStroke}
         strokeWidth="9"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -78,7 +74,7 @@ export const SamyojLogo: React.FC<Props> = ({
       {/* Bottom conversation bubble — reply, overlaps slightly. */}
       <path
         d="M44 32h14c14 0 26 12 26 26v20c0 3.3-2.7 6-6 6H44c-16.5 0-30-13.5-30-30s13.5-22 30-22Z"
-        stroke={markFill}
+        stroke={markStroke}
         strokeWidth="9"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -105,9 +101,7 @@ export const SamyojLogo: React.FC<Props> = ({
 
   if (variant === "wordmark") {
     return (
-      <span
-        style={{ ...wordmarkStyle, fontSize: scaledSize, opacity }}
-      >
+      <span style={{ ...wordmarkStyle, fontSize: scaledSize, opacity }}>
         Samyoj
       </span>
     );
