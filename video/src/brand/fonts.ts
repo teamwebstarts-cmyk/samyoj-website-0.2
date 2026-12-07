@@ -18,7 +18,7 @@
  * reads as modern Indian SaaS rather than generic Silicon Valley.
  * Inter is the UI face used inside product frames.
  */
-import { cancelRender, continueRender, delayRender } from "remotion";
+import { continueRender, delayRender } from "remotion";
 
 const STYLESHEET =
   "https://fonts.googleapis.com/css2" +
@@ -80,14 +80,21 @@ export const waitForFonts = (): Promise<void> => {
     }
 
     const handle = delayRender("Loading Plus Jakarta Sans and Inter");
+    let settled = false;
+    let timeout = 0;
 
+    // The timeout and document.fonts promise race. Guarding this function
+    // matters because calling continueRender(handle) twice throws in some
+    // Remotion versions after the first call has already released it.
     const finish = (): void => {
+      if (settled) return;
+      settled = true;
       window.clearTimeout(timeout);
       continueRender(handle);
       resolve();
     };
 
-    const timeout = window.setTimeout(() => {
+    timeout = window.setTimeout(() => {
       // eslint-disable-next-line no-console
       console.warn(
         "[samyoj] Web fonts did not load in 20s. Rendering with the system fallback."
@@ -105,11 +112,12 @@ export const waitForFonts = (): Promise<void> => {
 
       Promise.all(FACES.map((face) => document.fonts.load(face)))
         .then(() => document.fonts.ready)
-        .then(finish)
+        .then(() => finish())
         .catch(() => finish());
-    } catch (error) {
-      window.clearTimeout(timeout);
-      cancelRender(error as Error);
+    } catch {
+      // Network and CSS parsing errors are non-fatal: fallback typography
+      // is already part of every font-family stack.
+      finish();
     }
   });
 
