@@ -30,15 +30,19 @@
 - [Refund Policy](https://samyoj.com/legal/refund-cancellation-policy)
 - [Acceptable Use Policy](https://samyoj.com/legal/acceptable-use-policy)
 
-## Pricing (INR billing)
+## Pricing (INR billing, before 18% GST)
 
-Copied from the pricing page. Do not quote older Starter / Growth / Pro figures.
+Copied from the pricing page and pricing guide. Do not quote older Starter / Growth / Pro figures.
 
-- **Launch (14-day trial)**: ₹0 — 1 number, 1 teammate, 100 contacts; then pick a paid plan
-- **WhatsApp**: ₹799/month — 1 WhatsApp number, 5 team members, up to 10,000 contacts, 5 workflows, inbox, CRM, broadcasts, and automation. Paid plans include 200 AI credits/month. Meta send charges are billed at actuals.
-- **Multi-channel**: ₹1,499/month — WhatsApp, Instagram and Facebook, 3 WhatsApp numbers, 5 team members, up to 10,000 contacts, 10 workflows, and 200 AI credits/month.
-- Quarterly billing is 5% off and annual billing is 20% off those monthly prices
-- Details: [samyoj.com/pricing](https://samyoj.com/pricing)
+- **Launch (14-day trial)**: ₹0 — 1 WhatsApp number, 1 seat, 100 contacts, 1 workflow, 25 AI chat credits, 2 AI images, AI Studio.
+- **Instagram**: ₹699/month — Instagram DMs/comments + Facebook Page inbox (no WhatsApp number, zero Meta WhatsApp fees), 3 seats, 5,000 contacts, 5 workflows, 300 AI chat credits/month, 10 AI images/month, AI Studio.
+- **WhatsApp**: ₹799/month — WhatsApp CRM + broadcasts, 3 WhatsApp numbers, 5 seats, up to 10,000 contacts, 5 workflows, 500 AI chat credits/month, 10 AI images/month, 15 AI calling minutes/month, AI Studio. Meta charges billed directly to customer WABA.
+- **Multi-channel**: ₹1,499/month — WhatsApp, Instagram DMs/comments and Facebook Page inbox, 5 WhatsApp numbers, 5 seats, up to 10,000 contacts, 10 workflows, 1,500 AI chat credits/month, 30 AI images/month, 30 AI calling minutes/month, AI Studio. Meta charges billed directly to customer WABA.
+- **Enterprise**: Custom pricing — unlimited seats, contacts, numbers, and workflows with committed-volume AI allowances.
+- Quarterly billing saves 5% and annual billing saves 20% off listed monthly prices; 18% GST applies at checkout (UPI Autopay works seamlessly on invoices under ₹15,000).
+- Three independent AI meters (AI credit consumption varies by message context and underlying AI providers, and may be adjusted as models evolve); optional one-time top-up packs start at ₹82 (chat credits), ₹61 (AI images), and ₹67 (calling minutes) excl. GST and roll over.
+- When AI limits exhaust, automated AI pauses while human agents keep replying in the shared inbox and inbound calls remain allowed.
+- Details: [samyoj.com/pricing](https://samyoj.com/pricing) and [WhatsApp CRM Pricing in India (2026)](https://samyoj.com/blog/whatsapp-crm-pricing-india-breakdown-2026)
 
 ## Key Facts
 

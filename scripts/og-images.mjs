@@ -47,7 +47,7 @@ const CARDS = {
   // core pages
   "index-og": { kicker: "AI-Powered WhatsApp CRM", lines: ["Every Conversation.", "One CRM."], chip: "WhatsApp · Instagram · Facebook" },
   "features-og": { kicker: "Samyoj Platform", lines: ["Every customer conversation.", "One smarter platform."], chip: "12 features built for scale" },
-  "pricing-og": { kicker: "14-day free trial", lines: ["Simple pricing for", "smart communication."], chip: "Plans from ₹999/month" },
+  "pricing-og": { kicker: "14-day free trial", lines: ["Simple pricing for", "smart communication."], chip: "Plans from ₹699/month" },
   "industries-og": { kicker: "Samyoj for your vertical", lines: ["Turn inquiries", "into revenue."], chip: "Real Estate · Education · Healthcare · D2C" },
   "contact-og": { kicker: "Talk to our team", lines: ["Let's design your", "growth stack."], chip: "Sales & support in India" },
   "blog-og": { kicker: "Samyoj Blog", lines: ["Insights to grow with", "conversational CRM."], chip: "Guides · Playbooks · Trends" },
@@ -69,6 +69,7 @@ const CARDS = {
   "whatsapp-click-to-chat-ads-vs-landing-pages-og": { kicker: "Samyoj Blog · Comparison", lines: ["Click-to-chat ads", "vs landing pages"], chip: "Which converts better?" },
   "how-to-avoid-whatsapp-account-bans-quality-score-og": { kicker: "Samyoj Blog · Compliance", lines: ["Avoid WhatsApp", "account bans"], chip: "Quality-rating playbook" },
   "whatsapp-crm-for-shopify-ecommerce-automation-og": { kicker: "Samyoj Blog · E-commerce", lines: ["WhatsApp CRM for", "Shopify automation"], chip: "Cart to COD, automated" },
+  "whatsapp-crm-pricing-india-breakdown-2026-og": { kicker: "Samyoj Blog · Pricing", lines: ["WhatsApp CRM Pricing", "in India (2026)"], chip: "Plans from ₹699 · Zero Meta markup" },
 };
 
 let done = 0, oversize = [];
