@@ -1,0 +1,13 @@
+# Remotion render output. MP4s belong in CI artifacts or a release,
+# never in git history.
+out/
+
+# Dependencies
+node_modules/
+
+# Remotion caches
+.remotion/
+
+# Editor / OS noise
+.DS_Store
+*.log
