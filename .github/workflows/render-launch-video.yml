@@ -72,13 +72,17 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # No lockfile is committed yet, so setup-node's npm cache is left
+      # off deliberately: enabling it without video/package-lock.json
+      # fails the step. Once `npm install` is run locally and the
+      # lockfile is committed, add:
+      #   cache: npm
+      #   cache-dependency-path: video/package-lock.json
       - name: Set up Node
         if: steps.gate.outputs.skip == 'false'
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: video/package-lock.json
 
       # Remotion needs glibc 2.35 or newer on Linux. ubuntu-latest ships
       # 2.35+, but print it so a future runner change fails loudly here
@@ -106,7 +110,7 @@ jobs:
 
       - name: Install dependencies
         if: steps.gate.outputs.skip == 'false'
-        run: npm ci || npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund
 
       - name: Type-check
         if: steps.gate.outputs.skip == 'false'
