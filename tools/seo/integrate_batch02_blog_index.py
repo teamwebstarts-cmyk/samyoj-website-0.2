@@ -7,9 +7,11 @@ main blog.html:
     python3 tools/seo/integrate_batch02_blog_index.py
 
 The script is idempotent: running it twice should not duplicate the section,
-CSS/JS links, or ItemList entries.
+CSS/JS links, or ItemList entries. It also works with the minified JSON-LD
+currently used by the main blog page.
 """
 from pathlib import Path
+import json
 import re
 import sys
 
@@ -136,11 +138,7 @@ def industry_block() -> str:
 '''
 
 
-def main() -> int:
-    if not BLOG.exists():
-        raise SystemExit(f"Missing {BLOG}")
-    html = BLOG.read_text(encoding="utf-8")
-
+def add_assets(html: str) -> str:
     css_link = '  <link rel="stylesheet" href="samyoj-blog-integrated.css?v=3">'
     if css_link not in html:
         marker = '  <link rel="stylesheet" href="samyoj-blog-all.css?v=2">'
@@ -159,29 +157,55 @@ def main() -> int:
         if "</body>" not in html:
             raise SystemExit("Could not find closing body")
         html = html.replace("</body>", js_link + "\n</body>", 1)
+    return html
 
-    # Update ItemList schema only if the five URLs are not already inside the first JSON-LD script.
-    first_script = html.split("</script>", 1)[0]
-    if "whatsapp-crm-real-estate-lead-follow-up" not in first_script:
-        match = re.search(r'("numberOfItems"\s*:\s*)(\d+)', html)
-        if not match:
-            raise SystemExit("Could not find ItemList count")
-        old_count = int(match.group(2))
-        html = html[:match.start(2)] + str(old_count + len(BLOGS)) + html[match.end(2):]
-        end_marker = "\n        ]\n      }\n    ]\n  }\n  </script>"
-        if end_marker not in html:
-            raise SystemExit("Could not find ItemList closing marker")
-        rows = []
-        for offset, item in enumerate(BLOGS, start=1):
-            rows.append(f'          {{ "@type": "ListItem", "position": {old_count + offset}, "name": "{item["title"]}", "url": "https://samyoj.com/blog/{item["slug"]}" }}')
-        html = html.replace(end_marker, ",\n" + ",\n".join(rows) + end_marker, 1)
 
-    BLOG.write_text(html, encoding="utf-8")
+def update_json_ld(html: str) -> str:
+    script_re = re.compile(r'(<script\s+type=["\']application/ld\+json["\']>)(.*?)(</script>)', re.S)
+    match = script_re.search(html)
+    if not match:
+        raise SystemExit("Could not find JSON-LD script")
 
-    if CSS.exists():
-        css = CSS.read_text(encoding="utf-8")
-        if "/* Batch 02 main blog index additions */" not in css:
-            css += '''
+    prefix, raw_json, suffix = match.groups()
+    data = json.loads(raw_json)
+    graph = data.get("@graph", [])
+    item_list = None
+    for node in graph:
+        node_type = node.get("@type")
+        if node_type == "ItemList" or node.get("@id") == "https://samyoj.com/blog#articles":
+            item_list = node
+            break
+    if item_list is None:
+        raise SystemExit("Could not find ItemList node in JSON-LD")
+
+    rows = item_list.setdefault("itemListElement", [])
+    existing_urls = {row.get("url") for row in rows if isinstance(row, dict)}
+    next_position = max([int(row.get("position", 0)) for row in rows if isinstance(row, dict)] or [0]) + 1
+    added = 0
+    for item in BLOGS:
+        url = f"https://samyoj.com/blog/{item['slug']}"
+        if url in existing_urls:
+            continue
+        rows.append({"@type": "ListItem", "position": next_position, "name": item["title"], "url": url})
+        next_position += 1
+        added += 1
+
+    if added:
+        item_list["numberOfItems"] = len(rows)
+    else:
+        item_list["numberOfItems"] = len(rows)
+
+    new_json = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return html[:match.start()] + prefix + new_json + suffix + html[match.end():]
+
+
+def update_css() -> None:
+    if not CSS.exists():
+        return
+    css = CSS.read_text(encoding="utf-8")
+    if "/* Batch 02 main blog index additions */" in css:
+        return
+    css += '''
 
 /* Batch 02 main blog index additions */
 .syi-topic-nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
@@ -191,11 +215,7 @@ def main() -> int:
 .syi-tools .syi-count{grid-column:1/-1;margin:-4px 0 0}.syi-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.syi-card h3 a{color:inherit;text-decoration:none}.syi-card h3 a:hover{color:var(--syi-brand-dark)}.syi-read{display:inline-flex;align-items:center;gap:6px;margin-top:auto;color:var(--syi-brand-dark);font-weight:850;text-decoration:none}.syi-read:hover{text-decoration:underline}.syi-card .syi-body{min-height:250px}.syi-card-featured{border-color:#cbc2ff}
 @media(max-width:700px){.syi-tools{grid-template-columns:1fr}.syi-topic-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.syi-topic-nav a{flex:0 0 auto}.syi-card .syi-body{min-height:0}}
 '''
-            CSS.write_text(css, encoding="utf-8")
-
-    validate()
-    print("Batch 02 industry workflow block integrated into samyoj-homepage/blog.html")
-    return 0
+    CSS.write_text(css, encoding="utf-8")
 
 
 def validate() -> None:
@@ -210,13 +230,33 @@ def validate() -> None:
         "batch02 retained": "whatsapp-automation-travel-agencies" in html,
         "stale pricing absent": "₹899" not in html and "200 AI credits" not in html,
     }
-    m = re.search(r'"numberOfItems"\s*:\s*(\d+)', html)
-    checks["itemlist count >= 50"] = bool(m and int(m.group(1)) >= 50)
+    match = re.search(r'<script\s+type=["\']application/ld\+json["\']>(.*?)</script>', html, re.S)
+    if match:
+        data = json.loads(match.group(1))
+        item_list = next((node for node in data.get("@graph", []) if node.get("@type") == "ItemList" or node.get("@id") == "https://samyoj.com/blog#articles"), None)
+        checks["itemlist count is 50"] = bool(item_list and item_list.get("numberOfItems") == 50 and len(item_list.get("itemListElement", [])) == 50)
+        for item in BLOGS:
+            checks[f"schema has {item['slug']}"] = bool(item_list and any(row.get("url") == f"https://samyoj.com/blog/{item['slug']}" for row in item_list.get("itemListElement", [])))
+    else:
+        checks["jsonld found"] = False
     for name, ok in checks.items():
         if not ok:
             failures.append(name)
     if failures:
         raise SystemExit("Validation failed: " + ", ".join(failures))
+
+
+def main() -> int:
+    if not BLOG.exists():
+        raise SystemExit(f"Missing {BLOG}")
+    html = BLOG.read_text(encoding="utf-8")
+    html = add_assets(html)
+    html = update_json_ld(html)
+    BLOG.write_text(html, encoding="utf-8")
+    update_css()
+    validate()
+    print("Batch 02 industry workflow block integrated into samyoj-homepage/blog.html")
+    return 0
 
 
 if __name__ == "__main__":
