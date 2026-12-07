@@ -1,0 +1,3 @@
+# public/ contains generated audio (git-ignored) and any static product
+# screenshots you want to include. Keep this file so the directory itself
+# is tracked by git.

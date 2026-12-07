@@ -1,0 +1,162 @@
+# Renders the Samyoj launch film on GitHub's runners.
+#
+# Why this exists: nobody has to install Node, Chrome Headless Shell or
+# ffmpeg locally to review a cut. Push to the branch, open the run, and
+# download the MP4 from the Artifacts section.
+#
+# Only runs when files under video/ change, so the marketing site's own
+# pipeline is never affected.
+name: Render launch video
+
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: "Voice-over and caption language"
+        required: false
+        default: hinglish
+        type: choice
+        options:
+          - hinglish
+          - english
+      cut:
+        description: "Which cut to render"
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - master
+          - hero
+          - bumper
+  push:
+    branches:
+      - feat/launch-video-remotion
+    paths:
+      - "video/**"
+      - ".github/workflows/render-launch-video.yml"
+
+# A new push supersedes an in-flight render of the same branch.
+concurrency:
+  group: render-launch-video-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: ${{ matrix.cut }} / ${{ matrix.aspect }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    strategy:
+      # One broken aspect ratio should not cancel the other eight renders.
+      fail-fast: false
+      matrix:
+        cut: [master, hero, bumper]
+        aspect: [landscape, vertical, square]
+
+    defaults:
+      run:
+        working-directory: video
+
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+
+      - name: Skip cuts not requested
+        id: gate
+        run: |
+          REQUESTED="${{ github.event.inputs.cut || 'all' }}"
+          if [ "$REQUESTED" != "all" ] && [ "$REQUESTED" != "${{ matrix.cut }}" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # No lockfile is committed yet, so setup-node's npm cache is left
+      # off deliberately: enabling it without video/package-lock.json
+      # fails the step. Once `npm install` is run locally and the
+      # lockfile is committed, add:
+      #   cache: npm
+      #   cache-dependency-path: video/package-lock.json
+      - name: Set up Node
+        if: steps.gate.outputs.skip == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Remotion needs glibc 2.35 or newer on Linux. ubuntu-latest ships
+      # 2.35+, but print it so a future runner change fails loudly here
+      # instead of producing corrupt frames.
+      - name: Verify glibc version
+        if: steps.gate.outputs.skip == 'false'
+        run: |
+          ldd --version | head -n 1
+          GLIBC=$(ldd --version | head -n 1 | grep -oE '[0-9]+\.[0-9]+$')
+          REQUIRED=2.35
+          if [ "$(printf '%s\n' "$REQUIRED" "$GLIBC" | sort -V | head -n1)" != "$REQUIRED" ]; then
+            echo "::error::glibc $GLIBC is older than the required $REQUIRED"
+            exit 1
+          fi
+
+      - name: Install Chromium system libraries
+        if: steps.gate.outputs.skip == 'false'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 \
+            libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 \
+            libxdamage1 libgbm-dev libatk-bridge2.0-0 libpango-1.0-0 \
+            libcairo2 libcups2 fonts-liberation
+
+      - name: Install dependencies
+        if: steps.gate.outputs.skip == 'false'
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check
+        if: steps.gate.outputs.skip == 'false'
+        run: npm run typecheck
+
+      - name: Generate the soundtrack
+        if: steps.gate.outputs.skip == 'false'
+        run: npm run audio:generate
+
+      # Fails fast if the generated music/SFX are missing or malformed,
+      # before spending render minutes on a silent video. Voice-over is
+      # not required here: CI renders music + SFX only.
+      - name: Preflight audio
+        if: steps.gate.outputs.skip == 'false'
+        run: npm run check
+
+      - name: Render
+        if: steps.gate.outputs.skip == 'false'
+        env:
+          LANGUAGE: ${{ github.event.inputs.language || 'hinglish' }}
+        run: |
+          mkdir -p out
+          npx remotion render \
+            "samyoj-${{ matrix.cut }}-${{ matrix.aspect }}" \
+            "out/samyoj-${{ matrix.cut }}-${{ matrix.aspect }}-${LANGUAGE}.mp4" \
+            --props="{\"cut\":\"${{ matrix.cut }}\",\"aspect\":\"${{ matrix.aspect }}\",\"language\":\"${LANGUAGE}\",\"enableMusic\":true,\"enableSoundEffects\":true,\"enableVoiceover\":false,\"showSafeArea\":false}" \
+            --concurrency=2 \
+            --log=info
+
+      - name: Render thumbnail
+        if: steps.gate.outputs.skip == 'false' && matrix.cut == 'master'
+        env:
+          LANGUAGE: ${{ github.event.inputs.language || 'hinglish' }}
+        run: |
+          npx remotion still \
+            "samyoj-master-${{ matrix.aspect }}" \
+            "out/samyoj-thumbnail-${{ matrix.aspect }}.png" \
+            --props="{\"cut\":\"master\",\"aspect\":\"${{ matrix.aspect }}\",\"language\":\"${LANGUAGE}\",\"enableMusic\":false,\"enableSoundEffects\":false,\"enableVoiceover\":false,\"showSafeArea\":false}" \
+            --frame=165 \
+            --log=error
+
+      - name: Upload the render
+        if: steps.gate.outputs.skip == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: samyoj-${{ matrix.cut }}-${{ matrix.aspect }}
+          path: video/out/*
+          retention-days: 14
+          if-no-files-found: error
