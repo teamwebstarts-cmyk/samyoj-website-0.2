@@ -495,7 +495,7 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--green), var(--green-deep));
+      background: linear-gradient(135deg, #4B2EEB, #7A3BFF);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -503,6 +503,12 @@
       font-weight: 800;
       color: #fff;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(75, 46, 235, 0.22);
+    }
+    .blog-author-avatar svg {
+      width: 17px;
+      height: 17px;
+      display: block;
     }
     .blog-author-meta {
       font-size: 13px;

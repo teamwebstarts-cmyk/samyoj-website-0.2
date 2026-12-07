@@ -45,13 +45,18 @@
 }
 
 .sy-pricing-grid-4 .price-billed-note {
-  font-size: 13px;
-  font-weight: 600;
-  color: #3b22c7;
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #312e81;
+  background: #EEF2FF;
+  border: 1px solid #dbe4ff;
+  border-radius: 8px;
+  padding: 5px 10px;
   letter-spacing: 0.01em;
-  line-height: 1.45;
-  margin-top: 6px;
-  min-height: 38px;
+  line-height: 1.4;
+  margin-top: 8px;
+  min-height: 0;
 }
 
 .sy-pricing-grid-4 .plan-limits-list {

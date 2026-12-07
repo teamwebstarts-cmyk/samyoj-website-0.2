@@ -453,7 +453,7 @@
 
 /* Clean Light Visual Figure Cards */
 .pg-figure-card {
-  max-width: 680px;
+  max-width: 560px;
   margin: 22px auto 28px;
   border: 1px solid #e2e8f0;
   border-radius: 18px;
@@ -466,9 +466,9 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 310px;
+  max-height: 260px;
   object-fit: contain;
-  padding: 12px;
+  padding: 10px;
   box-sizing: border-box;
   background: #fafbff;
 }
