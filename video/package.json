@@ -1,6 +1,6 @@
 {
   "name": "samyoj-launch-video",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Samyoj launch film. Programmatic motion graphics built with Remotion, isolated from the marketing site build.",
   "license": "UNLICENSED",
@@ -11,23 +11,23 @@
     "check": "node scripts/check-assets.mjs",
     "check:voiceover": "node scripts/check-assets.mjs --voiceover",
     "verify": "tsc --noEmit && node scripts/check-assets.mjs",
-    "render:master": "remotion render samyoj-master-landscape out/samyoj-master-landscape.mp4 --props='{\"cut\":\"master\",\"aspect\":\"landscape\",\"language\":\"hinglish\",\"enableMusic\":true,\"enableSoundEffects\":true,\"enableVoiceover\":false,\"showSafeArea\":false}'",
-    "render:master-vertical": "remotion render samyoj-master-vertical out/samyoj-master-vertical.mp4 --props='{\"cut\":\"master\",\"aspect\":\"vertical\",\"language\":\"hinglish\",\"enableMusic\":true,\"enableSoundEffects\":true,\"enableVoiceover\":false,\"showSafeArea\":false}'",
-    "render:master-square": "remotion render samyoj-master-square out/samyoj-master-square.mp4 --props='{\"cut\":\"master\",\"aspect\":\"square\",\"language\":\"hinglish\",\"enableMusic\":true,\"enableSoundEffects\":true,\"enableVoiceover\":false,\"showSafeArea\":false}'",
-    "render:hero": "remotion render samyoj-hero-landscape out/samyoj-hero-landscape.mp4 --props='{\"cut\":\"hero\",\"aspect\":\"landscape\",\"language\":\"hinglish\",\"enableMusic\":true,\"enableSoundEffects\":true,\"enableVoiceover\":false,\"showSafeArea\":false}'",
-    "render:bumper": "remotion render samyoj-bumper-landscape out/samyoj-bumper-landscape.mp4 --props='{\"cut\":\"bumper\",\"aspect\":\"landscape\",\"language\":\"hinglish\",\"enableMusic\":true,\"enableSoundEffects\":true,\"enableVoiceover\":false,\"showSafeArea\":false}'",
+    "typecheck": "tsc --noEmit",
     "render:all": "node scripts/render-all.mjs",
-    "still:thumbnail": "remotion still samyoj-master-landscape out/samyoj-thumbnail-landscape.png --frame=150 --props='{\"cut\":\"master\",\"aspect\":\"landscape\",\"language\":\"hinglish\",\"enableMusic\":false,\"enableSoundEffects\":false,\"enableVoiceover\":false,\"showSafeArea\":false}'",
-    "upgrade": "remotion upgrade",
-    "typecheck": "tsc --noEmit"
+    "render:all:english": "node scripts/render-all.mjs --language=english",
+    "render:all:voiceover": "node scripts/render-all.mjs --voiceover",
+    "render:master": "node scripts/render-all.mjs --cut=master",
+    "render:hero": "node scripts/render-all.mjs --cut=hero",
+    "render:bumper": "node scripts/render-all.mjs --cut=bumper",
+    "still:thumbnail": "remotion still samyoj-master-landscape out/samyoj-thumbnail-landscape.png --frame=165 --props='{\"cut\":\"master\",\"aspect\":\"landscape\",\"language\":\"hinglish\",\"enableMusic\":false,\"enableSoundEffects\":false,\"enableVoiceover\":false,\"showSafeArea\":false}'",
+    "upgrade": "remotion upgrade"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.419",
-    "@remotion/google-fonts": "^4.0.419",
-    "@remotion/zod-types": "^4.0.419",
+    "@remotion/cli": "4.0.419",
+    "@remotion/google-fonts": "4.0.419",
+    "@remotion/zod-types": "4.0.419",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.419",
+    "remotion": "4.0.419",
     "zod": "3.22.3"
   },
   "devDependencies": {
