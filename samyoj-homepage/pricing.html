@@ -69,50 +69,7 @@
             <p><strong>NEW</strong> · Automate leads across <strong>WhatsApp, Instagram &amp; Facebook</strong> ·
               <strong>Explore</strong></p>
 
-            <script>
-              (function () {
-                function init() {
-                  if (document.getElementById('samyoj-magic-bar')) return;
-                  var html =
-                    '<div id="samyoj-magic-bar" role="region" aria-label="Announcement">' +
-                    '<div class="mb-inner">' +
-                    '<div class="mb-seg mb-seg-left"><span class="mb-pill"><svg class="mb-spark" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M40 64C52 61 61 52 64 40C67 52 76 61 88 64C76 67 67 76 64 88C61 76 52 67 40 64Z" fill="currentColor"/><path d="M76 24C82 22 86 18 88 12C90 18 94 22 100 24C94 26 90 30 88 36C86 30 82 26 76 24Z" fill="currentColor"/><path d="M84 92C90 90 94 86 96 80C98 86 102 90 108 92C102 94 98 98 96 104C94 98 90 94 84 92Z" fill="currentColor"/></svg>NEW</span></div>' +
-                    '<span class="mb-divider" aria-hidden="true"></span>' +
-                    '<div class="mb-seg mb-seg-mid"><svg class="mb-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 18.2 4.2 20.5V7.2A2.7 2.7 0 0 1 6.9 4.5h10.2A2.7 2.7 0 0 1 19.8 7.2v8.3a2.7 2.7 0 0 1-2.7 2.7H7.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.2" cy="11.2" r="1.05" fill="currentColor"/><circle cx="12" cy="11.2" r="1.05" fill="currentColor"/><circle cx="14.8" cy="11.2" r="1.05" fill="currentColor"/></svg><span class="mb-title"><span class="mb-title-full">Automate leads across <strong>WhatsApp, Instagram &amp; Facebook</strong></span><span class="mb-title-short">Omnichannel <strong>AI Communication</strong></span></span></div>' +
-                    '<span class="mb-divider" aria-hidden="true"></span>' +
-                    '<a class="mb-cta" href="features"><span class="mb-cta-text">Explore</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
-                    '</div>' +
-                    '</div>';
-                  document.body.insertAdjacentHTML('afterbegin', html);
-                  var bar = document.getElementById('samyoj-magic-bar');
-
-                  function sync() {
-                    if (!bar) return;
-                    var h = bar.offsetHeight || 50;
-                    document.documentElement.style.setProperty('--um-banner-height', h + 'px');
-                    document.body.style.setProperty('--um-banner-height', h + 'px');
-                  }
-                  sync();
-                  if (bar && 'ResizeObserver' in window) { new ResizeObserver(sync).observe(bar); }
-                  window.addEventListener('resize', sync);
-                  window.addEventListener('load', sync);
-                  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(sync); }
-
-                  function watchDrawer() {
-                    var drawer = document.querySelector('.um-nav-drawer');
-                    if (!drawer) { return; }
-                    function update() {
-                      var open = !drawer.classList.contains('um-hidden');
-                      bar.classList.toggle('mb-menu-open', open);
-                    }
-                    update();
-                    new MutationObserver(update).observe(drawer, { attributes: true, attributeFilter: ['class'] });
-                  }
-                  watchDrawer();
-                }
-                if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
-              })();
-            </script>
+            <script src="samyoj-magic-bar.js" data-variant="omnichannel"></script>
           </span>
         </div>
         <script>
