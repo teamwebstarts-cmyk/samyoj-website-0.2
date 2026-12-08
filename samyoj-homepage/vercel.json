@@ -27,6 +27,10 @@
       "destination": "/blog.html"
     },
     {
+      "source": "/blog-industry-workflows",
+      "destination": "/blog-industry-workflows.html"
+    },
+    {
       "source": "/legal/privacy-policy",
       "destination": "/legal/privacy-policy.html"
     },
@@ -129,6 +133,19 @@
     },
     {
       "source": "/blog",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
+        },
+        {
+          "key": "Pragma",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/blog-industry-workflows",
       "headers": [
         {
           "key": "Cache-Control",

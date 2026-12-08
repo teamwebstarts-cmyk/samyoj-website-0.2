@@ -1,0 +1,64 @@
+name: Integrate Batch 02 blog index
+
+on:
+  push:
+    branches:
+      - seo/openseo-blog-batch-01
+    paths:
+      - tools/seo/integrate_batch02_blog_index.py
+      - .github/workflows/integrate-batch02-blog-index.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  integrate:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SEO branch
+        uses: actions/checkout@v4
+        with:
+          ref: seo/openseo-blog-batch-01
+          fetch-depth: 0
+
+      - name: Start from latest main blog index only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout origin/main -- samyoj-homepage/blog.html
+
+      - name: Run guarded Batch 02 integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/seo/integrate_batch02_blog_index.py
+
+      - name: Validate generated blog index
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'id="industry-workflow-guides"' samyoj-homepage/blog.html
+          grep -q 'samyoj-blog-integrated.css?v=3' samyoj-homepage/blog.html
+          grep -q 'samyoj-blog-integrated.js?v=3' samyoj-homepage/blog.html
+          grep -q '"numberOfItems":50' samyoj-homepage/blog.html
+          grep -q 'whatsapp-crm-real-estate-lead-follow-up' samyoj-homepage/blog.html
+          grep -q 'whatsapp-automation-travel-agencies' samyoj-homepage/blog.html
+          ! grep -q '₹899' samyoj-homepage/blog.html
+          ! grep -q '200 AI credits' samyoj-homepage/blog.html
+
+      - name: Commit generated blog index
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- samyoj-homepage/blog.html samyoj-homepage/samyoj-blog-integrated.css; then
+            echo "No integration diff to commit."
+            exit 0
+          fi
+          git add samyoj-homepage/blog.html samyoj-homepage/samyoj-blog-integrated.css
+          git commit -m "feat(blog): integrate Batch 02 industry guides into main index"
+          git push origin seo/openseo-blog-batch-01
