@@ -12,7 +12,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../mobile-buttons.css">
+<link rel="stylesheet" href="../samyoj-footer.css?v=9">
+<link rel="stylesheet" href="../samyoj-mobile-drawer.css?v=1">
+<style id="shared-site-chrome">
+body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: anywhere; word-break: break-word; line-height: 1.5; --font-system: -apple-system, BlinkMacSystemFont, Segoe UI, Inter, Helvetica, Arial, sans-serif; overflow-wrap: anywhere; text-rendering: optimizeLegibility; background-color: #fff; --color-3cg413bfwq: rgb(3, 207, 101); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    a, .link { color: inherit; text-decoration: none; }
+    strong { font-weight: 700; }
+    .wr { width: 100%; margin: 0 auto; padding: 0 30px; position: relative; max-width: var(--wr-max); box-sizing: border-box; }
+    @media (max-width: 700px) { .wr { padding: 0 15px; } }
+    .um-nav-wrapper { color: #0f172a; display: flex; flex-grow: 1; align-items: center; }
+    .um-nav-wrapper.um-links-centered .um-nav-links { flex: 1; margin: 0 auto; justify-content: center; }
+    .um-nav-wrapper.um-links-centered .um-nav-children { flex: 1; margin-right: 20px; }
+    .um-nav-wrapper.um-links-centered .um-nav-buttons { flex: 1; display: flex; justify-content: flex-end; }
+    .um-nav-links { margin: 0; display: flex; padding: 0; font-size: 15px; list-style: none; align-items: center; white-space: nowrap; gap: 24px; }
+    .um-nav-links>li>a { color: #334155; font-weight: 600; padding: 8px 4px; transition: color 0.18s; }
+    .um-nav-links>li>a:hover { color: #4B2EEB; }
+    .um-nav-buttons { gap: 12px; display: flex; align-items: center; white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; padding: 13px 26px; border-radius: 10px; min-height: 48px; box-sizing: border-box; transition: all 0.2s ease; cursor: pointer; text-decoration: none; }
+    .btn.primary { background: linear-gradient(135deg, #4B2EEB 0%, #7A3BFF 100%); color: #fff !important; border: none; box-shadow: 0 4px 14px rgba(75, 46, 235, 0.25); }
+    .btn.primary:hover { background: linear-gradient(135deg, #3B22C7 0%, #6830d9 100%); transform: translateY(-1px); }
+    .um-nav-drawerTrigger { display: none; width: 40px; height: 40px; border: none; background: transparent; cursor: pointer; position: relative; }
+    .um-nav-drawerTrigger:after { top: 12px; left: 7px; width: 26px; height: 3px; content: ''; position: absolute; background: #0f172a; box-shadow: 0 8px 0 #0f172a, 0 16px 0 #0f172a; border-radius: 2px; }
+    @media (min-width: 961px) { .um-nav-wrapper.um-hidden .um-nav-links, .um-nav-wrapper.um-hidden .um-nav-buttons { display: flex !important; } .um-nav-drawerTrigger { display: none !important; } }
+    @media (max-width: 960px) { .um-nav-wrapper .um-nav-links, .um-nav-wrapper .um-nav-buttons { display: none !important; } .um-nav-drawerTrigger { display: block !important; } }
+    ._58ce83d8 { top: 0; left: 0; right: 0; height: 70px; display: flex; z-index: 99; position: fixed; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    ._58ce83d8+main { padding-top: 0 !important; }
+    ._37ad9200 { top: var(--um-banner-height, 0px); left: 0; right: 0; height: 65px; display: flex; z-index: 99; position: absolute; }
+    ._f4c879d8 { height: 100%; display: flex; padding: 0 20px; z-index: 90; width: 100%; align-items: center; }
+    ._592c9c5c { height: 100%; display: flex; flex-grow: 1; align-items: center; }
+    ._730f12a7 { display: flex; align-items: center; }
+</style>
+<link rel="stylesheet" href="../samyoj-nav.css">
+<link rel="stylesheet" href="../samyoj-magic-bar.css?v=1">
+<link rel="stylesheet" href="../samyoj-transitions.css?v=2">
 <link rel="stylesheet" href="../samyoj-blog-batch02.css">
+<style>.b2{padding-top:calc(70px + var(--um-banner-height,0px));}</style>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Samyoj">
 <meta property="og:title" content="WhatsApp CRM for Real Estate Lead Follow-Up">
@@ -20,14 +55,93 @@
 <meta property="og:url" content="https://samyoj.com/blog/whatsapp-crm-real-estate-lead-follow-up">
 <meta property="og:image" content="https://samyoj.com/images/blog/real-estate-workflow.svg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"WhatsApp CRM for Real Estate Lead Follow-Up","description":"A practical WhatsApp CRM workflow for real estate teams: qualify property leads, assign agents, book site visits and follow up without losing buyers.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Organization","name":"Samyoj"},"publisher":{"@type":"Organization","name":"Samyoj","url":"https://samyoj.com/"},"mainEntityOfPage":"https://samyoj.com/blog/whatsapp-crm-real-estate-lead-follow-up","image":"https://samyoj.com/images/blog/real-estate-workflow.svg","inLanguage":"en-IN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","wordCount":1038,"headline":"WhatsApp CRM for Real Estate Lead Follow-Up","description":"A practical WhatsApp CRM workflow for real estate teams: qualify property leads, assign agents, book site visits and follow up without losing buyers.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Organization","name":"Samyoj"},"publisher":{"@type":"Organization","name":"Samyoj","url":"https://samyoj.com/"},"mainEntityOfPage":"https://samyoj.com/blog/whatsapp-crm-real-estate-lead-follow-up","image":"https://samyoj.com/images/blog/real-estate-workflow.svg","inLanguage":"en-IN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samyoj.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://samyoj.com/blog"},{"@type":"ListItem","position":3,"name":"WhatsApp CRM for Real Estate","item":"https://samyoj.com/blog/whatsapp-crm-real-estate-lead-follow-up"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do real estate teams need a WhatsApp CRM?","acceptedAnswer":{"@type":"Answer","text":"A WhatsApp CRM helps real estate teams capture property enquiries, record budget and location preferences, assign agents, schedule site visits and follow up from one shared workspace instead of scattered personal phones."}},{"@type":"Question","name":"What should a real estate WhatsApp workflow qualify first?","acceptedAnswer":{"@type":"Answer","text":"Start with location, budget, property type, buying timeline, financing status and preferred site-visit slot. These fields decide whether the lead needs an instant call, nurture follow-up or a polite disqualification."}},{"@type":"Question","name":"Should real estate follow-ups be automated?","acceptedAnswer":{"@type":"Answer","text":"Routine reminders, brochure sharing and site-visit confirmations can be automated. Negotiation, objections, legal questions and serious buyer calls should move to a human agent with the full chat history."}}]}</script>
 </head>
-<body class="b2">
-<a class="skip" href="#main">Skip to article</a>
-<header class="b2-top"><nav class="b2-nav"><a class="b2-logo" href="/" aria-label="Samyoj home"><img src="../images/samyoj-logo-new.png" alt="Samyoj"></a><button class="b2-menu" type="button" aria-label="Open menu" onclick="document.querySelector('.b2-links').classList.toggle('open')">☰</button><div class="b2-links"><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/industries">Industries</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div><a class="b2-btn" href="https://app.samyoj.com/">Start free</a></nav></header>
-<section class="b2-hero"><div class="b2-hero-inner"><div><span class="b2-eyebrow">Real estate workflow</span><h1>WhatsApp CRM for real estate: qualify leads before they go cold</h1><p class="b2-deck">Property buyers message from ads, portals, Instagram and referrals. The problem is not getting leads. The problem is knowing who is serious, which agent owns the lead, and when the next follow-up is due.</p><div class="b2-byline"><span>Samyoj Editorial Team</span><span>Updated 7 Dec 2026</span><span>12 min read</span></div></div><div class="b2-hero-art"><img src="../images/blog/real-estate-workflow.svg" alt="Illustration of a real estate lead moving from WhatsApp enquiry to qualified site visit"><div class="b2-art-label">Enquiry → Agent → Site visit</div></div></div></section>
+<body class="noScript">
+<script>
+    (function () {
+      function init() {
+        if (document.getElementById('aisensy-magic-bar')) return;
+        var html = '<div id="aisensy-magic-bar" role="region" aria-label="Announcement"><div class="mb-inner"><div class="mb-seg mb-seg-left"><span class="mb-pill"><svg class="mb-spark" viewBox="0 0 128 128" fill="none" aria-hidden="true"><path d="M40 64C52 61 61 52 64 40C67 52 76 61 88 64C76 67 67 76 64 88C61 76 52 67 40 64Z" fill="currentColor"/></svg>NEW</span></div><span class="mb-divider" aria-hidden="true"></span><div class="mb-seg mb-seg-mid"><svg class="mb-icon" viewBox="0 0 24 24" fill="none"><path d="M7.5 18.2 4.2 20.5V7.2A2.7 2.7 0 0 1 6.9 4.5h10.2A2.7 2.7 0 0 1 19.8 7.2v8.3a2.7 2.7 0 0 1-2.7 2.7H7.5z" stroke="currentColor" stroke-width="1.7"/><circle cx="9.2" cy="11.2" r="1.05" fill="currentColor"/><circle cx="12" cy="11.2" r="1.05" fill="currentColor"/><circle cx="14.8" cy="11.2" r="1.05" fill="currentColor"/></svg><span class="mb-title"><span class="mb-title-full">Automate leads across <strong>WhatsApp, Instagram &amp; Facebook</strong></span></span></div><span class="mb-divider" aria-hidden="true"></span><a class="mb-cta" href="../features.html"><span class="mb-cta-text">Explore</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>';
+        document.body.insertAdjacentHTML('afterbegin', html);
+        var bar = document.getElementById('aisensy-magic-bar');
+        function sync() { var h = bar ? bar.offsetHeight : 0; document.documentElement.style.setProperty('--um-banner-height', h + 'px'); document.body.style.setProperty('--um-banner-height', h + 'px'); }
+        sync();
+        if ('ResizeObserver' in window && bar) { new ResizeObserver(sync).observe(bar); }
+        window.addEventListener('resize', sync); window.addEventListener('load', sync);
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+    })();
+  </script>
+  <script>document.body.classList.remove('noScript');</script>
+
+  <!-- Site Header -->
+<header class="_58ce83d8">
+    <style>body { --um-header-height: calc(65px + var(--um-banner-height, 0px)) }</style>
+    <div class="umso-header _37ad9200 header-hdr_lbofppypi0 buttons-btn_nob6m8rpy4">
+      <div id="um-header-banner" style="display:none"></div>
+      <div class="umso-animated umso-animating" style="width:100%">
+        <div class="_f4c879d8">
+          <div class="_592c9c5c wr">
+            <nav id="985hzqm8a3" class="_cd1263f2 um-nav-wrapper um-links-centered um-hidden" style="position:relative">
+              <div class="um-nav-children">
+                <div class="_730f12a7"><a href="../index.html" style="display: inline-flex; gap: 10px;"><img
+                      src="../images/samyoj-logo-new.png" alt="Samyoj — Business Automation &amp; CRM" width="160" height="53" decoding="async" /></a></div>
+              </div>
+              <ul class="um-nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../features.html">Features</a></li>
+                <li><a href="../pricing.html">Pricing</a></li>
+                <li><a href="../industries.html">Industries</a></li>
+                <li><a href="../blog.html">Blog</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+              </ul>
+              <div class="um-nav-buttons"><button target="_blank" rel="noopener noreferrer" id="btn_7z9u86l3cj"
+                  class="_af9d7b85 btn primary um-dragging"><span>Start for FREE</span><svg width="1em"
+                    viewBox="0 0 15 12" xmlns="http://www.w3.org/2000/svg" class="um-arrow">
+                    <path
+                      d="M9.6 7H1a1 1 0 1 1 0-2h8.6L7 2.4A1 1 0 0 1 8.4 1l4.3 4.2c.2.3.3.5.3.8 0 .3-.1.5-.3.7L8.4 11A1 1 0 1 1 7 9.5L9.6 7z"
+                      fill="currentColor"></path>
+                  </svg></button>
+                <script>(function () {
+              document.getElementById('btn_7z9u86l3cj').addEventListener('click', function () {
+                const query = window.location.search;
+                window.location.href = "https://app.samyoj.com/" + (query || "");
+              })
+            })()</script><a href="https://app.samyoj.com/" target="_blank" rel="noopener noreferrer"
+                  id="btn_a5nqj6swnc" class="_4b6ab900 btn um-dragging"><span>Login</span><svg width="1em"
+                    viewBox="0 0 15 12" xmlns="http://www.w3.org/2000/svg" class="um-arrow">
+                    <path
+                      d="M9.6 7H1a1 1 0 1 1 0-2h8.6L7 2.4A1 1 0 0 1 8.4 1l4.3 4.2c.2.3.3.5.3.8 0 .3-.1.5-.3.7L8.4 11A1 1 0 1 1 7 9.5L9.6 7z"
+                      fill="currentColor"></path>
+                  </svg></a>
+              </div>
+            </nav><button id="985hzqm8a3-drawerTrigger" class="um-nav-drawerTrigger" title="Open Mobile Menu"></button>
+            <div id="985hzqm8a3-drawer" class="_cd1263f2 um-nav-drawer sy-drawer um-hidden">
+              <header class="sy-drawer-head">
+                <a class="sy-drawer-brand" href="../index.html"><img src="../images/samyoj-logo-new.png" alt="Samyoj" width="160" height="53" decoding="async" /></a>
+                <button type="button" class="um-nav-drawerClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg></button>
+              </header>
+              <ul class="um-drawer-links sy-drawer-links">
+                <li><a class="sy-drawer-link" href="../index.html"><span class="sy-drawer-label">Home</span></a></li>
+                <li><a class="sy-drawer-link" href="../features.html"><span class="sy-drawer-label">Features</span></a></li>
+                <li><a class="sy-drawer-link" href="../pricing.html"><span class="sy-drawer-label">Pricing</span></a></li>
+                <li><a class="sy-drawer-link" href="../industries.html"><span class="sy-drawer-label">Industries</span></a></li>
+                <li><a class="sy-drawer-link" href="../blog.html" aria-current="page"><span class="sy-drawer-label">Blog</span></a></li>
+                <li><a class="sy-drawer-link" href="../contact.html"><span class="sy-drawer-label">Contact</span></a></li>
+              </ul>
+            </div>
+            <script>!function () { const e = document.getElementById('985hzqm8a3'); if (!e) return; const t = document.querySelector('.umso-header'); t && t.appendChild(document.getElementById('985hzqm8a3-drawer')); const n = document.getElementById('985hzqm8a3-drawerTrigger'), d = document.getElementById('985hzqm8a3-drawer'); document.addEventListener('click', function (e) { if (d.contains(e.target) || n.contains(e.target) || e.target === n) return; d.classList.add('um-hidden') }); const i = d.querySelector('.um-nav-drawerClose'); n.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); d.classList.remove('um-hidden') }); i.addEventListener('click', function () { d.classList.add('um-hidden') }); const BP = 960; function f() { if (window.innerWidth <= BP) { e.classList.add('um-hidden'); n.classList.remove('um-hidden'); } else { e.classList.remove('um-hidden'); n.classList.add('um-hidden'); d.classList.add('um-hidden'); } } window.addEventListener('resize', f); f(); }();</script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+<a class="skip" href="#main">Skip to content</a>
+<div class="b2">
+<section class="b2-hero"><div class="b2-hero-inner"><div><span class="b2-eyebrow">Real estate workflow</span><h1>WhatsApp CRM for real estate: qualify leads before they go cold</h1><p class="b2-deck">Property buyers message from ads, portals, Instagram and referrals. The problem is not getting leads. The problem is knowing who is serious, which agent owns the lead, and when the next follow-up is due.</p><div class="b2-byline"><span>Samyoj Editorial Team</span><span>Updated 7 Dec 2026</span><span>5 min read</span></div></div><div class="b2-hero-art"><img src="../images/blog/real-estate-workflow.svg" alt="Illustration of a real estate lead moving from WhatsApp enquiry to qualified site visit"><div class="b2-art-label">Enquiry → Agent → Site visit</div></div></div></section>
 <div class="b2-proof"><div class="b2-proof-grid"><div class="b2-proof-item"><div class="b2-proof-icon">1</div><div><strong>Capture the reason</strong><span>Budget, location, type and timeline</span></div></div><div class="b2-proof-item"><div class="b2-proof-icon">2</div><div><strong>Assign without delay</strong><span>Route hot leads to the right agent</span></div></div><div class="b2-proof-item"><div class="b2-proof-icon">3</div><div><strong>Protect the visit</strong><span>Confirm, remind and rebook if needed</span></div></div></div></div>
 <main id="main" class="b2-wrap"><article class="b2-article">
 <div class="b2-answer"><b>Quick answer</b><p>A good WhatsApp CRM for real estate should do five jobs: capture every enquiry, ask qualifying questions, assign the right agent, book the site visit, and trigger follow-ups until the buyer either visits, pauses or drops. If your team still forwards screenshots in a WhatsApp group, you do not have a lead system; you have a memory test.</p></div>
@@ -50,11 +164,72 @@
 <div class="b2-note ok"><p><strong>Good fit:</strong> small and mid-sized property teams that already get enquiries through WhatsApp, Instagram, Facebook or Meta ads and need a cleaner handoff system.</p></div>
 <h2 id="checklist">Implementation checklist</h2><ul class="b2-check"><li>Create one shared source of truth for all WhatsApp property leads.</li><li>Define mandatory fields: locality, budget, property type, timeline and visit preference.</li><li>Route by project or geography, not by whoever is online first.</li><li>Use a site-visit confirmation template with map link and agent name.</li><li>Set follow-up rules for no-reply, brochure-sent, visit-booked and visited leads.</li><li>Review lost leads weekly and update qualification rules.</li></ul>
 <h2 id="faq">FAQs</h2><details class="b2-faq"><summary>Can a real estate agent use the normal WhatsApp Business app?</summary><p>Yes, a solo agent can start there. The problem appears when multiple agents handle the same number, leads come from several channels, and management needs visibility into response time, stage and ownership.</p></details><details class="b2-faq"><summary>Should every property lead get an automatic reply?</summary><p>Every lead should receive a fast acknowledgement, but not every conversation should be fully automated. High-value, negotiation-heavy or confused leads should move quickly to a human agent.</p></details><details class="b2-faq"><summary>What is the most important field to capture?</summary><p>Budget and buying timeline together are the strongest first filter. Location matters too, but a person with no timeline is usually a nurture lead, not an urgent sales call.</p></details>
-<section class="b2-cta"><div><h2>Turn property enquiries into trackable site visits</h2><p>Use Samyoj to capture WhatsApp, Instagram and Facebook leads in one CRM workspace, then assign and follow up without screenshots.</p></div><a class="b2-btn" href="/industries">Explore industry workflows</a></section>
-<div class="b2-related"><a href="/blog/measure-lead-response-time-crm"><span>Related</span>Measure lead response time</a><a href="/blog/whatsapp-crm-small-teams-india-guide"><span>Guide</span>WhatsApp CRM for small teams</a><a href="/pricing"><span>Next</span>Compare Samyoj plans</a></div>
-<div class="b2-author"><div class="b2-avatar">S</div><div><strong>Written by Samyoj Editorial Team</strong><p>Reviewed for product accuracy and Indian SMB workflow relevance. Replace with a named team member before final publication if a personal author page is available.</p></div></div>
+<section class="b2-cta"><div><h2>Turn property enquiries into trackable site visits</h2><p>Use Samyoj to capture WhatsApp, Instagram and Facebook leads in one CRM workspace, then assign and follow up without screenshots.</p></div><a class="b2-btn" href="../industries.html">Explore industry workflows</a></section>
+<div class="b2-related"><a href="measure-lead-response-time-crm.html"><span>Related</span>Measure lead response time</a><a href="whatsapp-crm-small-teams-india-guide.html"><span>Guide</span>WhatsApp CRM for small teams</a><a href="../pricing.html"><span>Next</span>Compare Samyoj plans</a></div>
+<div class="b2-author"><div class="b2-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><strong>Written by Samyoj Editorial Team</strong><p>Reviewed for product accuracy and Indian SMB workflow relevance.</p></div></div>
 <p class="b2-disclaimer">This article gives workflow guidance. It does not replace legal, financial or property advisory checks.</p>
-</article><aside class="b2-toc"><strong>In this guide</strong><a href="#why">Why leads leak</a><a href="#workflow">Five-stage workflow</a><a href="#planner">Routing planner</a><a href="#samyoj">Where Samyoj fits</a><a href="#checklist">Checklist</a><a href="#faq">FAQs</a><div class="b2-side-cta"><p>Need a shared inbox for property leads?</p><a class="b2-btn small" href="/features">See features</a></div></aside></main>
-<footer class="b2-foot"><div class="b2-foot-inner"><span>© Samyoj</span><span><a href="/blog">Blog</a> · <a href="/contact">Contact</a></span></div></footer>
+</article><aside class="b2-toc"><strong>In this guide</strong><a href="#why">Why leads leak</a><a href="#workflow">Five-stage workflow</a><a href="#planner">Routing planner</a><a href="#samyoj">Where Samyoj fits</a><a href="#checklist">Checklist</a><a href="#faq">FAQs</a><div class="b2-side-cta"><p>Need a shared inbox for property leads?</p><a class="b2-btn small" href="../features.html">See features</a></div></aside></main>
+</div>
+<footer class="sy-footer" aria-label="Site footer">
+    <div class="sy-footer-inner">
+      <div class="sy-footer-grid">
+        <div class="sy-footer-brand">
+          <a class="sy-footer-logo" href="../index.html" aria-label="Samyoj home">
+            <img src="../images/samyoj-logo-new.png" alt="Samyoj — Business Automation &amp; CRM" width="160" height="53" decoding="async" />
+          </a>
+          <p class="sy-footer-desc">Samyoj helps businesses automate, engage and grow with WhatsApp. Built for scale, backed by reliability.</p>
+          <div class="sy-footer-partner">
+            <img src="../images/download.webp" alt="Meta Tech Provider" width="160" height="89" decoding="async" />
+          </div>
+          <p class="sy-footer-made">Made with <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> in India</p>
+        </div>
+
+        <div class="sy-footer-links">
+          <div class="sy-footer-col">
+            <h3 class="sy-footer-title">Product</h3>
+            <ul class="sy-footer-list">
+              <li><a href="../features.html">Features</a></li>
+              <li><a href="../pricing.html">Pricing</a></li>
+              <li><a href="../industries.html">Industries</a></li>
+              <li><a href="automating-whatsapp-broadcasts.html">Broadcasts</a></li>
+              <li><a href="ai-agents-in-whatsapp.html">AI Agents</a></li>
+              <li><a href="how-to-collect-payments-on-whatsapp.html">Payments</a></li>
+            </ul>
+          </div>
+
+          <div class="sy-footer-col">
+            <h3 class="sy-footer-title">Resources</h3>
+            <ul class="sy-footer-list">
+              <li><a href="../blog.html">Blog</a></li>
+              <li><a href="what-is-whatsapp-crm.html">WhatsApp CRM Guide</a></li>
+              <li><a href="top-7-whatsapp-business-api-providers.html">BSP Comparison</a></li>
+              <li><a href="meta-whatsapp-api-pricing-2026-guide.html">API Pricing Guide</a></li>
+              <li><a href="../features.html">Feature Tour</a></li>
+            </ul>
+          </div>
+
+          <div class="sy-footer-col">
+            <h3 class="sy-footer-title">Company</h3>
+            <ul class="sy-footer-list">
+              <li><a href="../contact.html">About Us</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+              <li><a href="../legal/privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="../legal/terms-and-conditions.html">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sy-footer-bottom">
+        <p class="sy-footer-copyright">© 2026 Samyoj. All rights reserved.</p>
+        <div class="sy-footer-socials">
+          <a href="https://www.linkedin.com/company/samyoj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/samyoj_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script defer src="/analytics.js"></script>
+  <script src="../samyoj-transitions.js?v=2"></script>
 <script>(function(){var action='visit';document.querySelectorAll('#visitChoice button').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('#visitChoice button').forEach(function(b){b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');action=btn.dataset.value;update();});});document.getElementById('budget').addEventListener('change',update);document.getElementById('timeline').addEventListener('change',update);function update(){var budget=document.getElementById('budget').value;var timeline=document.getElementById('timeline').value;var title='Create a nurture task';var steps=['Send brochure and ask one qualifying question.','Assign to inside sales, not a field agent yet.','Follow up in 48 hours with one useful property option.'];var rule='Use automation for acknowledgement, then human review if the buyer replies.';if(budget==='premium'||(budget==='match'&&timeline==='now'&&action==='visit')){title='Route to senior agent today';steps=['Confirm locality, budget and visit slot.','Assign to the matching project or area owner.','Send map link and create a reminder 3 hours before the visit.'];rule='High-intent buyers should not wait for end-of-day callbacks.';}else if(timeline==='soon'&&action!=='visit'){title='Build a warm follow-up sequence';steps=['Share two matching options, not a long catalogue.','Ask for the preferred call time.','Set a three-day reminder if there is no reply.'];rule='Do not push a site visit before the person has chosen a shortlist.';}else if(budget==='low'){title='Disqualify politely or re-route';steps=['Acknowledge the budget honestly.','Offer a lower-budget alternative if available.','Move to future nurture if there is no fit.'];rule='Bad-fit leads should not consume field-agent time.';}document.getElementById('plannerResult').innerHTML='<span class="result-label">Recommended next move</span><h4>'+title+'</h4><ol><li>'+steps.join('</li><li>')+'</li></ol><div class="result-rule">'+rule+'</div>';}update();})();</script>
 </body></html>
