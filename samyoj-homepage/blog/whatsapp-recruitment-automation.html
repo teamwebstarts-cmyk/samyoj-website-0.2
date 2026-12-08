@@ -6,7 +6,8 @@
 <meta name="description" content="A practical WhatsApp recruitment automation workflow for screening candidates, assigning recruiters, scheduling interviews and avoiding cold candidate drop-offs.">
 <meta name="keywords" content="WhatsApp recruitment automation, candidate screening WhatsApp, interview scheduling automation, recruitment chatbot workflow">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://samyoj.com/blog/whatsapp-recruitment-automation">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon_io/favicon-32x32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../mobile-buttons.css">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon_io/favicon-32x32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../samyoj-blog-batch01.css?v=4">
+<link rel="stylesheet" href="../mobile-buttons.css">
 <link rel="stylesheet" href="../samyoj-footer.css?v=9">
 <link rel="stylesheet" href="../samyoj-mobile-drawer.css?v=1">
 <style id="shared-site-chrome">
@@ -40,12 +41,65 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
 <link rel="stylesheet" href="../samyoj-nav.css">
 <link rel="stylesheet" href="../samyoj-magic-bar.css?v=1">
 <link rel="stylesheet" href="../samyoj-transitions.css?v=2">
-<link rel="stylesheet" href="../samyoj-blog-batch02.css">
-<style>.b2{padding-top:calc(70px + var(--um-banner-height,0px));}</style>
-<meta property="og:type" content="article"><meta property="og:site_name" content="Samyoj"><meta property="og:title" content="WhatsApp Recruitment Automation for Hiring Teams"><meta property="og:description" content="Screen candidates, route applications and schedule interviews with a practical WhatsApp workflow."><meta property="og:url" content="https://samyoj.com/blog/whatsapp-recruitment-automation"><meta property="og:image" content="https://samyoj.com/images/blog/recruitment-workflow.svg"><meta name="twitter:card" content="summary_large_image">
+
+<style id="b02-editorial-compat">
+.b01 .hero-media{max-width:620px;margin:22px 0 26px;border:1px solid #dbeafe;border-radius:20px;overflow:hidden;background:#f8fafc;box-shadow:0 12px 30px rgba(15,23,42,.06)}
+.b01 .hero-media img{display:block;width:100%;max-height:300px;object-fit:cover;margin:0}
+.b01 .b2-answer{background:linear-gradient(135deg,var(--wash),#fff);border:1px solid #c7d2fe;border-left:4px solid var(--p);border-radius:18px;padding:20px 22px;margin:22px 0}
+.b01 .b2-answer b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--p);margin-bottom:6px}
+.b01 .b2-answer p{margin:0}
+.b01 .b2-note{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:22px 0;background:#fff}
+.b01 .b2-note.warn{background:var(--warnbg);border-color:var(--warnline)}
+.b01 .b2-note.warn p{color:#92400e;margin:0}
+.b01 .b2-note.ok{background:var(--okbg);border-color:var(--okline)}
+.b01 .b2-note.ok p{color:#14532d;margin:0}
+.b01 .b2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.b01 .b2-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#f8fafc}
+.b01 .b2-number{width:32px;height:32px;border-radius:10px;background:var(--wash);color:var(--p);font-weight:800;font-size:14px;display:grid;place-items:center;margin-bottom:10px}
+.b01 .b2-card h3{margin:0 0 6px;font-size:17px}
+.b01 .b2-card p{margin:0;font-size:15px;line-height:1.6}
+.b01 .b2-visual{border:1px solid #dbeafe;border-radius:20px;padding:18px;margin:24px 0;background:#f8fafc}
+.b01 .b2-visual img{display:block;width:100%;max-height:300px;object-fit:contain;margin:0 auto}
+.b01 .b2-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px 0}
+.b01 .b2-step{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;text-align:center}
+.b01 .b2-step span{width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;font-size:13px;display:inline-grid;place-items:center;margin-bottom:8px}
+.b01 .b2-step strong{display:block;font-size:13.5px;color:var(--ink)}
+.b01 .b2-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0;border-radius:14px;border:1px solid var(--line)}
+.b01 .b2-code{white-space:pre-wrap;background:var(--okbg);border:1px solid var(--okline);border-radius:16px;padding:16px 18px;color:#14532d;font-size:15px;line-height:1.7;margin:14px 0}
+.b01 .b2-var{background:#dcfce7;color:#166534;padding:1px 6px;border-radius:6px;font-weight:700}
+.b01 .b2-check{list-style:none;padding:0;margin:18px 0}
+.b01 .b2-check li{position:relative;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;font-size:15.5px}
+.b01 .b2-check li:before{content:"✓";position:absolute;left:13px;top:10px;color:var(--ok);font-weight:900}
+.b01 .b2-planner{border:2px solid #c7d2fe;border-radius:20px;padding:22px;margin:26px 0;background:linear-gradient(135deg,#fafaff,#fff)}
+.b01 .b2-planner-head .tag{display:inline-block;background:var(--wash);color:var(--p);padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.b01 .b2-planner-head h3{margin:0 0 6px}
+.b01 .b2-planner-head p{margin:0 0 16px;font-size:15px}
+.b01 .b2-planner-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.b01 .b2-field{margin-bottom:12px}
+.b01 .b2-field label{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.b01 .b2-field select,.b01 .b2-field input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.b01 .b2-choice{display:flex;flex-wrap:wrap;gap:8px}
+.b01 .b2-choice button{border:1.5px solid #c7d2fe;background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;color:#312e81}
+.b01 .b2-choice button[aria-pressed="true"]{background:var(--p);border-color:var(--p);color:#fff}
+.b01 .b2-result{border:1px solid #c7d2fe;border-radius:14px;padding:16px;background:var(--wash)}
+.b01 .b2-result .result-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--p)}
+.b01 .b2-result h4{margin:4px 0 10px;font-size:17px;color:var(--ink)}
+.b01 .b2-result ol{margin:0 0 10px;padding-left:18px}
+.b01 .b2-result li{font-size:14.5px;line-height:1.55;margin-bottom:5px;color:#312e81}
+.b01 .b2-result .result-rule{font-size:13px;color:#4338ca;font-weight:600;border-top:1px solid #c7d2fe;padding-top:8px}
+.b01 .b2-cta{border-radius:22px;padding:28px;margin:36px 0 24px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.b01 .b2-cta h2{color:#fff;margin:0 0 6px;font-size:24px}
+.b01 .b2-cta p{color:#e0e7ff;margin:0;font-size:15.5px}
+.b01 .b2-cta .b2-btn{background:#fff;color:var(--p);padding:12px 18px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.b01 .b2-related{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.b01 .b2-related a{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:block;font-weight:700;font-size:14.5px;color:var(--ink)}
+.b01 .b2-related a span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--p);margin-bottom:4px}
+.b01 .b2-related a:hover{border-color:#c7d2fe;text-decoration:none}
+.b01 .b2-disclaimer{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:760px){.b01 .b2-planner-body{grid-template-columns:1fr}}
+</style>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","wordCount":702,"headline":"WhatsApp Recruitment Automation for Hiring Teams","description":"A practical WhatsApp recruitment automation workflow for screening candidates, assigning recruiters, scheduling interviews and avoiding cold candidate drop-offs.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Organization","name":"Samyoj"},"publisher":{"@type":"Organization","name":"Samyoj","url":"https://samyoj.com/"},"mainEntityOfPage":"https://samyoj.com/blog/whatsapp-recruitment-automation","image":"https://samyoj.com/images/blog/recruitment-workflow.svg","inLanguage":"en-IN"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samyoj.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://samyoj.com/blog"},{"@type":"ListItem","position":3,"name":"WhatsApp Recruitment Automation","item":"https://samyoj.com/blog/whatsapp-recruitment-automation"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What recruitment tasks can be automated on WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Recruiters can automate acknowledgement, basic screening questions, document or CV collection, interview-slot selection, reminders and status updates. Final hiring decisions should remain human."}},{"@type":"Question","name":"Is WhatsApp useful for candidate screening?","acceptedAnswer":{"@type":"Answer","text":"Yes, WhatsApp is useful for fast screening when questions are simple: location, experience, notice period, expected salary range, availability and role fit. Complex assessment still needs a recruiter or assessment tool."}},{"@type":"Question","name":"How should recruiters avoid spammy messaging?","acceptedAnswer":{"@type":"Answer","text":"Recruiters should message candidates only with appropriate consent or a relevant prior application context, keep messages clear, provide an opt-out path and avoid repeated irrelevant broadcasts."}}]}</script>
 </head>
 <body class="noScript">
 <script>
@@ -128,10 +182,22 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
     </div>
   </header>
 <a class="skip" href="#main">Skip to content</a>
-<div class="b2">
-<section class="b2-hero"><div class="b2-hero-inner"><div><span class="b2-eyebrow">Recruitment workflow</span><h1>WhatsApp recruitment automation: screen candidates without losing the human touch</h1><p class="b2-deck">Hiring teams lose candidates in small delays: unanswered applications, missed interview slots, repeated screening questions and no reminder before the call. A WhatsApp workflow can clean up the process without turning hiring into a bot-only experience.</p><div class="b2-byline"><span>Samyoj Editorial Team</span><span>Updated 7 Dec 2026</span><span>4 min read</span></div></div><div class="b2-hero-art"><img src="../images/blog/recruitment-workflow.svg" alt="Recruitment candidate workflow from screening to interview scheduling"><div class="b2-art-label">Apply → Screen → Interview</div></div></div></section>
-<div class="b2-proof"><div class="b2-proof-grid"><div class="b2-proof-item"><div class="b2-proof-icon">CV</div><div><strong>Screen basics fast</strong><span>Experience, location, notice period</span></div></div><div class="b2-proof-item"><div class="b2-proof-icon">↗</div><div><strong>Escalate fit candidates</strong><span>Recruiter sees context before calling</span></div></div><div class="b2-proof-item"><div class="b2-proof-icon">⏰</div><div><strong>Protect interview slots</strong><span>Confirm and remind candidates</span></div></div></div></div>
-<main id="main" class="b2-wrap"><article class="b2-article"><div class="b2-answer"><b>Quick answer</b><p>WhatsApp recruitment automation should handle acknowledgement, basic screening, recruiter assignment, interview scheduling and reminders. It should not make final selection decisions. The best workflow saves recruiter time while keeping candidates informed and respected.</p></div>
+<main class="b01" id="main">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../blog.html">Blog</a> &rsaquo; Recruitment Automation</nav>
+  <span class="badge">Hiring Workflow</span>
+  <h1>WhatsApp recruitment automation: screen candidates without losing the human touch</h1>
+  <p class="sub">Hiring teams lose candidates in small delays: unanswered applications, missed interview slots, repeated screening questions and no reminder before the call. A WhatsApp workflow can clean up the process without turning hiring into a bot-only experience.</p>
+  <div class="author-bar">
+  <div class="author-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+  <div class="author-details">
+    <p class="author-name">Samyoj Editorial Team <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></p>
+    <p class="author-date">Updated 7 December 2026 &middot; 4 min read</p>
+  </div>
+</div>
+  <div class="hero-media"><img src="../images/blog_shared_inbox_india.jpg" alt="WhatsApp recruitment screening and interview scheduling workflow" width="1200" height="675" decoding="async" /></div>
+  <div class="grid">
+    <article>
+<div class="b2-answer"><b>Quick answer</b><p>WhatsApp recruitment automation should handle acknowledgement, basic screening, recruiter assignment, interview scheduling and reminders. It should not make final selection decisions. The best workflow saves recruiter time while keeping candidates informed and respected.</p></div>
 <p>This is for recruitment agencies, HR teams, staffing firms, training-to-hire programs and high-volume hiring teams that already use WhatsApp to speak with candidates.</p>
 <h2 id="problem">The candidate experience problem</h2><div class="b2-grid"><div class="b2-card"><div class="b2-number">01</div><h3>Too many repeated questions</h3><p>Recruiters ask the same details again and again. Candidates get tired before the serious conversation begins.</p></div><div class="b2-card"><div class="b2-number">02</div><h3>Good candidates wait</h3><p>A strong candidate applies, but nobody replies until the next day. Meanwhile, another employer schedules them faster.</p></div><div class="b2-card"><div class="b2-number">03</div><h3>Interview slots break</h3><p>Candidate says yes, but no calendar reminder or reschedule path exists. The no-show looks like lack of interest.</p></div><div class="b2-card"><div class="b2-number">04</div><h3>No audit trail</h3><p>When multiple recruiters use personal WhatsApp accounts, managers cannot see why a candidate was rejected, paused or moved forward.</p></div></div>
 <h2 id="workflow">A practical recruitment automation workflow</h2><figure class="b2-visual"><div class="b2-steps"><div class="b2-step"><span>1</span><strong>Apply</strong></div><div class="b2-step"><span>2</span><strong>Screen</strong></div><div class="b2-step"><span>3</span><strong>Review</strong></div><div class="b2-step"><span>4</span><strong>Schedule</strong></div><div class="b2-step"><span>5</span><strong>Update</strong></div></div><figcaption>Automation should reduce recruiter admin and improve candidate clarity. It should not become an opaque rejection machine.</figcaption></figure>
@@ -145,8 +211,22 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
 <h2 id="checklist">Recruitment workflow checklist</h2><ul class="b2-check"><li>Define screening fields before building automation.</li><li>Keep candidate status visible in the CRM.</li><li>Create a recruiter owner for every shortlisted candidate.</li><li>Use interview reminders with a reschedule option.</li><li>Keep rejection and sensitive decisions human-reviewed.</li></ul>
 <h2 id="faq">FAQs</h2><details class="b2-faq"><summary>Can WhatsApp automation reject candidates?</summary><p>It can mark a candidate as not matching a basic filter, but final rejection messaging should be reviewed by a human and aligned with HR policy.</p></details><details class="b2-faq"><summary>What is the best first recruitment flow?</summary><p>Start with acknowledgement, three to five screening questions, recruiter assignment and interview scheduling. That is enough to reduce admin without creating a complicated bot.</p></details><details class="b2-faq"><summary>Is this only for bulk hiring?</summary><p>No. Smaller teams can use the workflow to keep candidate communication organised. Bulk hiring simply makes the benefit more obvious.</p></details>
 <section class="b2-cta"><div><h2>Make candidate follow-up visible</h2><p>Use Samyoj to keep candidate conversations, screening answers and recruiter handoff in one place.</p></div><a class="b2-btn" href="../features.html">See automation features</a></section>
-<div class="b2-related"><a href="whatsapp-lead-follow-up-system-india.html"><span>Related</span>Lead follow-up system</a><a href="multichannel-customer-support-routing.html"><span>Guide</span>Routing workflows</a><a href="../industries.html"><span>Next</span>Explore industries</a></div><div class="b2-author"><div class="b2-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><strong>Written by Samyoj Editorial Team</strong><p>Reviewed for workflow clarity and product accuracy. Add a named HR reviewer before final publication if available.</p></div></div><p class="b2-disclaimer">This article is operational guidance, not HR, employment law or compliance advice.</p>
-</article><aside class="b2-toc"><strong>In this guide</strong><a href="#problem">Candidate problem</a><a href="#workflow">Workflow</a><a href="#planner">Screening planner</a><a href="#limits">Limits</a><a href="#samyoj">Where Samyoj fits</a><a href="#faq">FAQs</a><div class="b2-side-cta"><p>Need a candidate inbox?</p><a class="b2-btn small" href="../contact.html">Talk to us</a></div></aside></main></div>
+<div class="b2-related"><a href="whatsapp-lead-follow-up-system-india.html"><span>Related</span>Lead follow-up system</a><a href="multichannel-customer-support-routing.html"><span>Guide</span>Routing workflows</a><a href="../industries.html"><span>Next</span>Explore industries</a></div><p class="b2-disclaimer">This article is operational guidance, not HR, employment law or compliance advice.</p>
+
+    </article>
+    <aside class="side">
+      <div class="box toc"><strong>In this guide</strong>
+<a href="#problem">Candidate problem</a><br>
+<a href="#workflow">Workflow</a><br>
+<a href="#planner">Screening planner</a><br>
+<a href="#limits">Limits</a><br>
+<a href="#samyoj">Where Samyoj fits</a><br>
+<a href="#faq">FAQs</a><br>
+</div>
+      <div class="box"><h4>Try Samyoj</h4><p>Need a candidate inbox?</p><a class="btn" href="../contact.html">Talk to us</a></div>
+    </aside>
+  </div>
+</main>
 <footer class="sy-footer" aria-label="Site footer">
     <div class="sy-footer-inner">
       <div class="sy-footer-grid">
@@ -206,6 +286,8 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
       </div>
     </div>
   </footer>
+<script>(function(){var speed='urgent';document.querySelectorAll('#speedChoice button').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('#speedChoice button').forEach(function(b){b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');speed=btn.dataset.value;update();});});document.getElementById('volume').addEventListener('change',update);document.getElementById('role').addEventListener('change',update);function update(){var volume=document.getElementById('volume').value;var role=document.getElementById('role').value;var title='Use a balanced screening flow';var steps=['Ask 4–5 basic fit questions.','Assign matching candidates to a recruiter.','Offer interview slots with one reminder.'];var rule='Good for steady hiring where recruiter review matters.';if(volume==='high'||role==='bulk'){title='Use a high-volume filter first';steps=['Acknowledge every applicant automatically.','Screen for location, availability and minimum criteria.','Route only matching candidates to recruiter review.'];rule='Bulk hiring needs clear filters and respectful no-fit handling.';}else if(role==='specialist'){title='Keep screening light and human-led';steps=['Ask only availability and core fit questions.','Send the CV/context to recruiter.','Let recruiter decide next technical step.'];rule='Specialist candidates should not feel trapped in a long bot flow.';}if(speed==='pool'){title='Build a talent-pool nurture flow';steps=['Tag candidates by role and city.','Ask consent for future openings.','Send only relevant role updates later.'];rule='Do not keep broadcasting irrelevant jobs.';}document.getElementById('plannerResult').innerHTML='<span class="result-label">Recommended workflow</span><h4>'+title+'</h4><ol><li>'+steps.join('</li><li>')+'</li></ol><div class="result-rule">'+rule+'</div>';}update();})();</script>
   <script defer src="/analytics.js"></script>
   <script src="../samyoj-transitions.js?v=2"></script>
-<script>(function(){var speed='urgent';document.querySelectorAll('#speedChoice button').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('#speedChoice button').forEach(function(b){b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');speed=btn.dataset.value;update();});});document.getElementById('volume').addEventListener('change',update);document.getElementById('role').addEventListener('change',update);function update(){var volume=document.getElementById('volume').value;var role=document.getElementById('role').value;var title='Use a balanced screening flow';var steps=['Ask 4–5 basic fit questions.','Assign matching candidates to a recruiter.','Offer interview slots with one reminder.'];var rule='Good for steady hiring where recruiter review matters.';if(volume==='high'||role==='bulk'){title='Use a high-volume filter first';steps=['Acknowledge every applicant automatically.','Screen for location, availability and minimum criteria.','Route only matching candidates to recruiter review.'];rule='Bulk hiring needs clear filters and respectful no-fit handling.';}else if(role==='specialist'){title='Keep screening light and human-led';steps=['Ask only availability and core fit questions.','Send the CV/context to recruiter.','Let recruiter decide next technical step.'];rule='Specialist candidates should not feel trapped in a long bot flow.';}if(speed==='pool'){title='Build a talent-pool nurture flow';steps=['Tag candidates by role and city.','Ask consent for future openings.','Send only relevant role updates later.'];rule='Do not keep broadcasting irrelevant jobs.';}document.getElementById('plannerResult').innerHTML='<span class="result-label">Recommended workflow</span><h4>'+title+'</h4><ol><li>'+steps.join('</li><li>')+'</li></ol><div class="result-rule">'+rule+'</div>';}update();})();</script></body></html>
+</body>
+</html>

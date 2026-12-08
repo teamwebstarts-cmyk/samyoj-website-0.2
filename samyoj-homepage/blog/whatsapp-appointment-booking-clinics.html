@@ -6,7 +6,8 @@
 <meta name="description" content="A privacy-aware WhatsApp appointment booking workflow for clinics: capture appointment requests, confirm slots, send reminders and route urgent cases to humans.">
 <meta name="keywords" content="WhatsApp appointment booking for clinics, clinic WhatsApp automation, patient appointment reminders, healthcare WhatsApp workflow">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://samyoj.com/blog/whatsapp-appointment-booking-clinics">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon_io/favicon-32x32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../mobile-buttons.css">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon_io/favicon-32x32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../samyoj-blog-batch01.css?v=4">
+<link rel="stylesheet" href="../mobile-buttons.css">
 <link rel="stylesheet" href="../samyoj-footer.css?v=9">
 <link rel="stylesheet" href="../samyoj-mobile-drawer.css?v=1">
 <style id="shared-site-chrome">
@@ -40,12 +41,65 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
 <link rel="stylesheet" href="../samyoj-nav.css">
 <link rel="stylesheet" href="../samyoj-magic-bar.css?v=1">
 <link rel="stylesheet" href="../samyoj-transitions.css?v=2">
-<link rel="stylesheet" href="../samyoj-blog-batch02.css">
-<style>.b2{padding-top:calc(70px + var(--um-banner-height,0px));}</style>
-<meta property="og:type" content="article"><meta property="og:site_name" content="Samyoj"><meta property="og:title" content="WhatsApp Appointment Booking for Clinics"><meta property="og:description" content="Plan a clinic WhatsApp workflow for appointment requests, reminders and human handoff."><meta property="og:url" content="https://samyoj.com/blog/whatsapp-appointment-booking-clinics"><meta property="og:image" content="https://samyoj.com/images/blog/clinic-appointment-workflow.svg"><meta name="twitter:card" content="summary_large_image">
+
+<style id="b02-editorial-compat">
+.b01 .hero-media{max-width:620px;margin:22px 0 26px;border:1px solid #dbeafe;border-radius:20px;overflow:hidden;background:#f8fafc;box-shadow:0 12px 30px rgba(15,23,42,.06)}
+.b01 .hero-media img{display:block;width:100%;max-height:300px;object-fit:cover;margin:0}
+.b01 .b2-answer{background:linear-gradient(135deg,var(--wash),#fff);border:1px solid #c7d2fe;border-left:4px solid var(--p);border-radius:18px;padding:20px 22px;margin:22px 0}
+.b01 .b2-answer b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--p);margin-bottom:6px}
+.b01 .b2-answer p{margin:0}
+.b01 .b2-note{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:22px 0;background:#fff}
+.b01 .b2-note.warn{background:var(--warnbg);border-color:var(--warnline)}
+.b01 .b2-note.warn p{color:#92400e;margin:0}
+.b01 .b2-note.ok{background:var(--okbg);border-color:var(--okline)}
+.b01 .b2-note.ok p{color:#14532d;margin:0}
+.b01 .b2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.b01 .b2-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#f8fafc}
+.b01 .b2-number{width:32px;height:32px;border-radius:10px;background:var(--wash);color:var(--p);font-weight:800;font-size:14px;display:grid;place-items:center;margin-bottom:10px}
+.b01 .b2-card h3{margin:0 0 6px;font-size:17px}
+.b01 .b2-card p{margin:0;font-size:15px;line-height:1.6}
+.b01 .b2-visual{border:1px solid #dbeafe;border-radius:20px;padding:18px;margin:24px 0;background:#f8fafc}
+.b01 .b2-visual img{display:block;width:100%;max-height:300px;object-fit:contain;margin:0 auto}
+.b01 .b2-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px 0}
+.b01 .b2-step{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;text-align:center}
+.b01 .b2-step span{width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;font-size:13px;display:inline-grid;place-items:center;margin-bottom:8px}
+.b01 .b2-step strong{display:block;font-size:13.5px;color:var(--ink)}
+.b01 .b2-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0;border-radius:14px;border:1px solid var(--line)}
+.b01 .b2-code{white-space:pre-wrap;background:var(--okbg);border:1px solid var(--okline);border-radius:16px;padding:16px 18px;color:#14532d;font-size:15px;line-height:1.7;margin:14px 0}
+.b01 .b2-var{background:#dcfce7;color:#166534;padding:1px 6px;border-radius:6px;font-weight:700}
+.b01 .b2-check{list-style:none;padding:0;margin:18px 0}
+.b01 .b2-check li{position:relative;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;font-size:15.5px}
+.b01 .b2-check li:before{content:"✓";position:absolute;left:13px;top:10px;color:var(--ok);font-weight:900}
+.b01 .b2-planner{border:2px solid #c7d2fe;border-radius:20px;padding:22px;margin:26px 0;background:linear-gradient(135deg,#fafaff,#fff)}
+.b01 .b2-planner-head .tag{display:inline-block;background:var(--wash);color:var(--p);padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.b01 .b2-planner-head h3{margin:0 0 6px}
+.b01 .b2-planner-head p{margin:0 0 16px;font-size:15px}
+.b01 .b2-planner-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.b01 .b2-field{margin-bottom:12px}
+.b01 .b2-field label{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.b01 .b2-field select,.b01 .b2-field input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.b01 .b2-choice{display:flex;flex-wrap:wrap;gap:8px}
+.b01 .b2-choice button{border:1.5px solid #c7d2fe;background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;color:#312e81}
+.b01 .b2-choice button[aria-pressed="true"]{background:var(--p);border-color:var(--p);color:#fff}
+.b01 .b2-result{border:1px solid #c7d2fe;border-radius:14px;padding:16px;background:var(--wash)}
+.b01 .b2-result .result-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--p)}
+.b01 .b2-result h4{margin:4px 0 10px;font-size:17px;color:var(--ink)}
+.b01 .b2-result ol{margin:0 0 10px;padding-left:18px}
+.b01 .b2-result li{font-size:14.5px;line-height:1.55;margin-bottom:5px;color:#312e81}
+.b01 .b2-result .result-rule{font-size:13px;color:#4338ca;font-weight:600;border-top:1px solid #c7d2fe;padding-top:8px}
+.b01 .b2-cta{border-radius:22px;padding:28px;margin:36px 0 24px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.b01 .b2-cta h2{color:#fff;margin:0 0 6px;font-size:24px}
+.b01 .b2-cta p{color:#e0e7ff;margin:0;font-size:15.5px}
+.b01 .b2-cta .b2-btn{background:#fff;color:var(--p);padding:12px 18px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.b01 .b2-related{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.b01 .b2-related a{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:block;font-weight:700;font-size:14.5px;color:var(--ink)}
+.b01 .b2-related a span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--p);margin-bottom:4px}
+.b01 .b2-related a:hover{border-color:#c7d2fe;text-decoration:none}
+.b01 .b2-disclaimer{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:760px){.b01 .b2-planner-body{grid-template-columns:1fr}}
+</style>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","wordCount":743,"headline":"WhatsApp Appointment Booking for Clinics","description":"A privacy-aware WhatsApp appointment booking workflow for clinics: capture appointment requests, confirm slots, send reminders and route urgent cases to humans.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Organization","name":"Samyoj"},"publisher":{"@type":"Organization","name":"Samyoj","url":"https://samyoj.com/"},"mainEntityOfPage":"https://samyoj.com/blog/whatsapp-appointment-booking-clinics","image":"https://samyoj.com/images/blog/clinic-appointment-workflow.svg","inLanguage":"en-IN"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samyoj.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://samyoj.com/blog"},{"@type":"ListItem","position":3,"name":"WhatsApp Appointment Booking for Clinics","item":"https://samyoj.com/blog/whatsapp-appointment-booking-clinics"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can clinics book appointments on WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Yes, clinics can use WhatsApp to acknowledge requests, share available slots, confirm appointments and send reminders. Medical advice, emergencies and sensitive diagnosis discussions should be handled by qualified staff through the clinic's approved process."}},{"@type":"Question","name":"What should clinics avoid automating?","acceptedAnswer":{"@type":"Answer","text":"Avoid automating diagnosis, treatment advice, emergency triage or sensitive medical decisions. Use automation for admin workflows and make human handoff clear."}},{"@type":"Question","name":"What reminders work for clinics?","acceptedAnswer":{"@type":"Answer","text":"Common reminders include a confirmation immediately after booking, a reminder 24 hours before, and a shorter reminder 2 to 3 hours before the appointment. Always respect patient consent and local privacy requirements."}}]}</script>
 </head>
 <body class="noScript">
 <script>
@@ -128,10 +182,22 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
     </div>
   </header>
 <a class="skip" href="#main">Skip to content</a>
-<div class="b2">
-<section class="b2-hero"><div class="b2-hero-inner"><div><span class="b2-eyebrow">Clinics & appointments</span><h1>WhatsApp appointment booking for clinics without messy reception follow-ups</h1><p class="b2-deck">Patients message when they are free, not when your reception desk is ready. A clear WhatsApp workflow can confirm slots, reduce no-shows and keep sensitive questions with the right human team.</p><div class="b2-byline"><span>Samyoj Editorial Team</span><span>Updated 7 Dec 2026</span><span>4 min read</span></div></div><div class="b2-hero-art"><img src="../images/blog/clinic-appointment-workflow.svg" alt="Clinic appointment booking workflow illustration"><div class="b2-art-label">Request → Slot → Reminder</div></div></div></section>
-<div class="b2-proof"><div class="b2-proof-grid"><div class="b2-proof-item"><div class="b2-proof-icon">✓</div><div><strong>Admin-only automation</strong><span>No diagnosis or medical advice</span></div></div><div class="b2-proof-item"><div class="b2-proof-icon">⏱</div><div><strong>Reminder timing</strong><span>Confirm, remind and rebook</span></div></div><div class="b2-proof-item"><div class="b2-proof-icon">H</div><div><strong>Human escalation</strong><span>Urgent or sensitive chats move to staff</span></div></div></div></div>
-<main id="main" class="b2-wrap"><article class="b2-article"><div class="b2-answer"><b>Quick answer</b><p>WhatsApp appointment booking for clinics should automate admin tasks only: acknowledging appointment requests, showing available slots, confirming bookings, sending reminders and collecting basic non-sensitive visit details. Emergencies, diagnosis, treatment decisions and sensitive medical questions need a qualified human process.</p></div>
+<main class="b01" id="main">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../blog.html">Blog</a> &rsaquo; Clinic Appointments</nav>
+  <span class="badge">Healthcare Workflow</span>
+  <h1>WhatsApp appointment booking for clinics without messy reception follow-ups</h1>
+  <p class="sub">Patients message when they are free, not when your reception desk is ready. A clear WhatsApp workflow can confirm slots, reduce no-shows and keep sensitive questions with the right human team.</p>
+  <div class="author-bar">
+  <div class="author-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+  <div class="author-details">
+    <p class="author-name">Samyoj Editorial Team <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></p>
+    <p class="author-date">Updated 7 December 2026 &middot; 4 min read</p>
+  </div>
+</div>
+  <div class="hero-media"><img src="../images/blog_clinic_appointments_3d.jpg" alt="WhatsApp appointment booking workflow for clinics" width="1200" height="675" decoding="async" /></div>
+  <div class="grid">
+    <article>
+<div class="b2-answer"><b>Quick answer</b><p>WhatsApp appointment booking for clinics should automate admin tasks only: acknowledging appointment requests, showing available slots, confirming bookings, sending reminders and collecting basic non-sensitive visit details. Emergencies, diagnosis, treatment decisions and sensitive medical questions need a qualified human process.</p></div>
 <p>This guide is written for small clinics, dental practices, diagnostic centres, dermatology clinics, wellness centres and multi-doctor practices that already receive appointment messages on WhatsApp.</p>
 <h2 id="why">Why clinic appointment chats become messy</h2><div class="b2-grid"><div class="b2-card"><div class="b2-number">01</div><h3>Reception hours mismatch</h3><p>Patients message at night or during lunch hours. By the time someone replies, the patient may have called another clinic.</p></div><div class="b2-card"><div class="b2-number">02</div><h3>Slot confusion</h3><p>Receptionists offer a slot, the patient replies late, and the slot is gone. A workflow needs expiry and confirmation rules.</p></div><div class="b2-card"><div class="b2-number">03</div><h3>No-show risk</h3><p>Confirmed patients forget the date or do not know what to bring. Reminder timing matters.</p></div><div class="b2-card"><div class="b2-number">04</div><h3>Sensitive information</h3><p>Clinics must be careful not to ask for or expose unnecessary medical information in broad team chats.</p></div></div>
 <h2 id="workflow">The safe appointment workflow</h2><figure class="b2-visual"><div class="b2-steps"><div class="b2-step"><span>1</span><strong>Request</strong></div><div class="b2-step"><span>2</span><strong>Service</strong></div><div class="b2-step"><span>3</span><strong>Slot</strong></div><div class="b2-step"><span>4</span><strong>Reminder</strong></div><div class="b2-step"><span>5</span><strong>Visit</strong></div></div><figcaption>The safest clinic automation is narrow. It books and reminds. It does not diagnose.</figcaption></figure>
@@ -145,8 +211,22 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
 <h2 id="checklist">Clinic workflow checklist</h2><ul class="b2-check"><li>Separate appointment booking from medical advice.</li><li>Use clear stages: request, slot offered, confirmed, reminded, arrived and rescheduled.</li><li>Limit access to patient conversations by role.</li><li>Use approved reminder text and avoid sensitive details.</li><li>Route urgent wording to a human, not a bot decision.</li></ul>
 <h2 id="faq">FAQs</h2><details class="b2-faq"><summary>Can WhatsApp reminders reduce clinic no-shows?</summary><p>They can help because patients receive the appointment details in the channel they already use. The workflow still needs clear consent, timing and a human route for rescheduling.</p></details><details class="b2-faq"><summary>Should clinics collect symptoms through WhatsApp automation?</summary><p>Be careful. A broad symptom form can create privacy and clinical risk. Keep automated questions limited to administrative routing unless your clinic has an approved clinical process.</p></details><details class="b2-faq"><summary>What is the safest first automation?</summary><p>Start with appointment acknowledgement, slot selection and reminders. Do not begin with diagnosis or medical-advice bots.</p></details>
 <section class="b2-cta"><div><h2>Make clinic appointment chats easier to manage</h2><p>Centralise appointment requests, reminders and staff handoff in one workspace.</p></div><a class="b2-btn" href="../industries.html">See healthcare workflow ideas</a></section>
-<div class="b2-related"><a href="customer-messaging-consent-india-multichannel.html"><span>Related</span>Consent checklist</a><a href="multichannel-customer-support-routing.html"><span>Guide</span>Support routing</a><a href="../features.html"><span>Next</span>See features</a></div><div class="b2-author"><div class="b2-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><strong>Written by Samyoj Editorial Team</strong><p>Reviewed for operational safety and product accuracy. Replace with a named healthcare workflow reviewer before final publication if available.</p></div></div><p class="b2-disclaimer">This article provides workflow guidance only and should not be used as medical advice.</p>
-</article><aside class="b2-toc"><strong>In this guide</strong><a href="#why">Why chats get messy</a><a href="#workflow">Safe workflow</a><a href="#planner">Reminder planner</a><a href="#privacy">Privacy basics</a><a href="#samyoj">Where Samyoj fits</a><a href="#faq">FAQs</a><div class="b2-side-cta"><p>Need a safer appointment inbox?</p><a class="b2-btn small" href="../contact.html">Talk to us</a></div></aside></main></div>
+<div class="b2-related"><a href="customer-messaging-consent-india-multichannel.html"><span>Related</span>Consent checklist</a><a href="multichannel-customer-support-routing.html"><span>Guide</span>Support routing</a><a href="../features.html"><span>Next</span>See features</a></div><p class="b2-disclaimer">This article provides workflow guidance only and should not be used as medical advice.</p>
+
+    </article>
+    <aside class="side">
+      <div class="box toc"><strong>In this guide</strong>
+<a href="#why">Why chats get messy</a><br>
+<a href="#workflow">Safe workflow</a><br>
+<a href="#planner">Reminder planner</a><br>
+<a href="#privacy">Privacy basics</a><br>
+<a href="#samyoj">Where Samyoj fits</a><br>
+<a href="#faq">FAQs</a><br>
+</div>
+      <div class="box"><h4>Try Samyoj</h4><p>Need a safer appointment inbox?</p><a class="btn" href="../contact.html">Talk to us</a></div>
+    </aside>
+  </div>
+</main>
 <footer class="sy-footer" aria-label="Site footer">
     <div class="sy-footer-inner">
       <div class="sy-footer-grid">
@@ -206,6 +286,8 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
       </div>
     </div>
   </footer>
+<script>(function(){var pref='standard';document.querySelectorAll('#reminderChoice button').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('#reminderChoice button').forEach(function(b){b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');pref=btn.dataset.value;update();});});document.getElementById('visit').addEventListener('change',update);document.getElementById('patient').addEventListener('change',update);function update(){var visit=document.getElementById('visit').value;var patient=document.getElementById('patient').value;var title='Use a standard reminder path';var steps=['Confirm date, time and location.','Send a 24-hour reminder.','Send a 2–3 hour arrival reminder with reschedule option.'];var rule='Keep messages administrative and privacy-safe.';if(visit==='urgent'){title='Route to clinic staff now';steps=['Do not let automation judge urgency.','Acknowledge the message and show clinic contact instructions.','Notify the responsible human team immediately.'];rule='Automation should not make clinical decisions.';}else if(pref==='light'){title='Use a lighter reminder path';steps=['Confirm the appointment.','Send one reminder 24 hours before.','Offer easy reschedule if the patient replies no.'];rule='Good for low-risk follow-ups or repeat visits.';}else if(pref==='call'){title='Add a human confirmation call';steps=['Confirm request in WhatsApp.','Create a staff task to call the patient.','Send final WhatsApp confirmation only after the call.'];rule='Use when the appointment needs staff clarification.';}if(patient==='new'&&visit!=='urgent'){rule+=' New patients may need location and first-visit instructions.';}document.getElementById('plannerResult').innerHTML='<span class="result-label">Recommended path</span><h4>'+title+'</h4><ol><li>'+steps.join('</li><li>')+'</li></ol><div class="result-rule">'+rule+'</div>';}update();})();</script>
   <script defer src="/analytics.js"></script>
   <script src="../samyoj-transitions.js?v=2"></script>
-<script>(function(){var pref='standard';document.querySelectorAll('#reminderChoice button').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('#reminderChoice button').forEach(function(b){b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');pref=btn.dataset.value;update();});});document.getElementById('visit').addEventListener('change',update);document.getElementById('patient').addEventListener('change',update);function update(){var visit=document.getElementById('visit').value;var patient=document.getElementById('patient').value;var title='Use a standard reminder path';var steps=['Confirm date, time and location.','Send a 24-hour reminder.','Send a 2–3 hour arrival reminder with reschedule option.'];var rule='Keep messages administrative and privacy-safe.';if(visit==='urgent'){title='Route to clinic staff now';steps=['Do not let automation judge urgency.','Acknowledge the message and show clinic contact instructions.','Notify the responsible human team immediately.'];rule='Automation should not make clinical decisions.';}else if(pref==='light'){title='Use a lighter reminder path';steps=['Confirm the appointment.','Send one reminder 24 hours before.','Offer easy reschedule if the patient replies no.'];rule='Good for low-risk follow-ups or repeat visits.';}else if(pref==='call'){title='Add a human confirmation call';steps=['Confirm request in WhatsApp.','Create a staff task to call the patient.','Send final WhatsApp confirmation only after the call.'];rule='Use when the appointment needs staff clarification.';}if(patient==='new'&&visit!=='urgent'){rule+=' New patients may need location and first-visit instructions.';}document.getElementById('plannerResult').innerHTML='<span class="result-label">Recommended path</span><h4>'+title+'</h4><ol><li>'+steps.join('</li><li>')+'</li></ol><div class="result-rule">'+rule+'</div>';}update();})();</script></body></html>
+</body>
+</html>
