@@ -649,8 +649,11 @@
                 </svg>
                 Send Message on WhatsApp
               </button>
-              <div class="cw-success" id="success" role="status">Opening WhatsApp with your enquiry. If a new tab does
-                not open, please call our sales team.</div>
+              <div class="cw-success" id="success" role="status">
+                <strong>Your enquiry is ready to send.</strong>
+                <span id="success-detail">WhatsApp should open in a new tab. If it did not, use the link below.</span>
+                <a id="success-link" class="cw-success-link" href="https://wa.me/918839888531" target="_blank" rel="noopener">Open WhatsApp with my enquiry</a>
+              </div>
             </form>
           </div>
 
@@ -1105,8 +1108,24 @@
           form.reportValidity();
           return;
         }
+
+        var waUrl = 'https://wa.me/918839888531?text=' + encodeURIComponent(buildMessage());
+        var win = null;
+        try { win = window.open(waUrl, '_blank', 'noopener'); } catch (err) { win = null; }
+
+        // Only claim success once a tab actually opened. A blocked popup used to
+        // show the same message, so the lead was lost with no way to recover it.
+        var detail = document.getElementById('success-detail');
+        var link = document.getElementById('success-link');
+        if (link) link.href = waUrl;
+
+        if (win) {
+          if (detail) detail.textContent = 'WhatsApp should have opened in a new tab. If it did not, use the link below.';
+        } else {
+          if (detail) detail.textContent = 'Your browser blocked the new tab. Tap the button below to send your enquiry.';
+          if (link) link.focus();
+        }
         document.getElementById('success').style.display = 'block';
-        window.open('https://wa.me/918839888531?text=' + encodeURIComponent(buildMessage()), '_blank', 'noopener');
       });
 
       // Auto-select interest option from URL query (e.g., ?interest=Demo)

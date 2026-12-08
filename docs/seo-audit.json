@@ -1,0 +1,343 @@
+{
+  "pages": 58,
+  "critical": 0,
+  "should": 34,
+  "info": 33,
+  "findings": [
+    {
+      "page": "blog/click-to-whatsapp-ads-cost-india-guide.html",
+      "severity": "SHOULD",
+      "message": "title 75 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/click-to-whatsapp-ads-cost-india-guide.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/connect-whatsapp-number-broadcasting-platform-guide.html",
+      "severity": "SHOULD",
+      "message": "title 94 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/connect-whatsapp-number-broadcasting-platform-guide.html",
+      "severity": "SHOULD",
+      "message": "description 212 chars (>165)"
+    },
+    {
+      "page": "blog/connect-whatsapp-number-broadcasting-platform-guide.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/customer-messaging-consent-india-multichannel.html",
+      "severity": "SHOULD",
+      "message": "title 70 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/customer-messaging-consent-india-multichannel.html",
+      "severity": "SHOULD",
+      "message": "description 198 chars (>165)"
+    },
+    {
+      "page": "blog/customer-messaging-consent-india-multichannel.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/deduplicate-customer-records-multiple-channels.html",
+      "severity": "SHOULD",
+      "message": "title 76 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/deduplicate-customer-records-multiple-channels.html",
+      "severity": "SHOULD",
+      "message": "description 191 chars (>165)"
+    },
+    {
+      "page": "blog/deduplicate-customer-records-multiple-channels.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/gmail-crm-integration-send-only.html",
+      "severity": "SHOULD",
+      "message": "title 82 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/gmail-crm-integration-send-only.html",
+      "severity": "SHOULD",
+      "message": "description 185 chars (>165)"
+    },
+    {
+      "page": "blog/gmail-crm-integration-send-only.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/instagram-comment-to-dm-automation-limits.html",
+      "severity": "SHOULD",
+      "message": "title 70 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/instagram-comment-to-dm-automation-limits.html",
+      "severity": "SHOULD",
+      "message": "description 215 chars (>165)"
+    },
+    {
+      "page": "blog/instagram-comment-to-dm-automation-limits.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/measure-lead-response-time-crm.html",
+      "severity": "SHOULD",
+      "message": "title 68 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/measure-lead-response-time-crm.html",
+      "severity": "SHOULD",
+      "message": "description 189 chars (>165)"
+    },
+    {
+      "page": "blog/measure-lead-response-time-crm.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/meta-lead-forms-not-syncing-crm.html",
+      "severity": "SHOULD",
+      "message": "title 71 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/meta-lead-forms-not-syncing-crm.html",
+      "severity": "SHOULD",
+      "message": "description 188 chars (>165)"
+    },
+    {
+      "page": "blog/meta-lead-forms-not-syncing-crm.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/meta-messaging-window-response-workflow.html",
+      "severity": "SHOULD",
+      "message": "title 82 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/meta-messaging-window-response-workflow.html",
+      "severity": "SHOULD",
+      "message": "description 202 chars (>165)"
+    },
+    {
+      "page": "blog/meta-messaging-window-response-workflow.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/meta-tech-provider-vs-whatsapp-bsp-explained.html",
+      "severity": "SHOULD",
+      "message": "title 75 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/meta-tech-provider-vs-whatsapp-bsp-explained.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/meta-whatsapp-api-pricing-2026-guide.html",
+      "severity": "SHOULD",
+      "message": "description 256 chars (>165)"
+    },
+    {
+      "page": "blog/missed-leads-across-social-inboxes.html",
+      "severity": "SHOULD",
+      "message": "title 74 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/missed-leads-across-social-inboxes.html",
+      "severity": "SHOULD",
+      "message": "description 188 chars (>165)"
+    },
+    {
+      "page": "blog/missed-leads-across-social-inboxes.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/multichannel-customer-support-routing.html",
+      "severity": "SHOULD",
+      "message": "title 79 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/multichannel-customer-support-routing.html",
+      "severity": "SHOULD",
+      "message": "description 188 chars (>165)"
+    },
+    {
+      "page": "blog/multichannel-customer-support-routing.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/no-code-whatsapp-chatbot-first-flows.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/track-multichannel-campaign-attribution.html",
+      "severity": "SHOULD",
+      "message": "description 188 chars (>165)"
+    },
+    {
+      "page": "blog/track-multichannel-campaign-attribution.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-api-no-code-setup-india-guide.html",
+      "severity": "SHOULD",
+      "message": "title 69 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/whatsapp-api-no-code-setup-india-guide.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-appointment-booking-clinics.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-automation-education-admissions.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-automation-travel-agencies.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-broadcast-opt-in-compliance-india.html",
+      "severity": "SHOULD",
+      "message": "title 66 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/whatsapp-broadcast-opt-in-compliance-india.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-business-api-messages-not-delivered.html",
+      "severity": "SHOULD",
+      "message": "title 87 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/whatsapp-business-api-messages-not-delivered.html",
+      "severity": "SHOULD",
+      "message": "description 227 chars (>165)"
+    },
+    {
+      "page": "blog/whatsapp-business-api-messages-not-delivered.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-business-api-onboarding-india-checklist.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-business-app-vs-cloud-api-coexistence.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-crm-real-estate-lead-follow-up.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-crm-small-teams-india-guide.html",
+      "severity": "SHOULD",
+      "message": "title 72 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/whatsapp-crm-small-teams-india-guide.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-lead-follow-up-system-india.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-message-templates-approval-guide.html",
+      "severity": "SHOULD",
+      "message": "title 73 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/whatsapp-message-templates-approval-guide.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-messaging-limit-tiers-india.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-multichannel-inbox-india-guide.html",
+      "severity": "SHOULD",
+      "message": "title 75 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/whatsapp-multichannel-inbox-india-guide.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-quality-rating-improvement-guide-india.html",
+      "severity": "SHOULD",
+      "message": "title 80 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/whatsapp-quality-rating-improvement-guide-india.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-recruitment-automation.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-service-conversation-charges-oct-2026.html",
+      "severity": "SHOULD",
+      "message": "title 75 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/whatsapp-service-conversation-charges-oct-2026.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog/whatsapp-shared-inbox-software-buyers-guide-india.html",
+      "severity": "SHOULD",
+      "message": "title 71 chars (>65, truncates in SERP)"
+    },
+    {
+      "page": "blog/whatsapp-shared-inbox-software-buyers-guide-india.html",
+      "severity": "INFO",
+      "message": "dead meta name=keywords present"
+    },
+    {
+      "page": "blog-industry-workflows.html",
+      "severity": "INFO",
+      "message": "missing Organization schema"
+    }
+  ]
+}

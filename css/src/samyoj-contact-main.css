@@ -926,6 +926,41 @@
       font-weight: 600;
     }
 
+    .cw-success strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .cw-success span {
+      display: block;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .cw-success-link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 8px;
+      padding: 8px 14px;
+      min-height: 40px;
+      background: #3B22C7;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .cw-success-link:hover {
+      background: #2f1ba0;
+      color: #fff;
+    }
+
+    .cw-success-link:focus-visible {
+      outline: 3px solid #3B22C7;
+      outline-offset: 2px;
+    }
+
     /* Bridge connector */
     .cw-bridge {
       position: relative;
