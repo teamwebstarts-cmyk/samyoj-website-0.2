@@ -1,6 +1,6 @@
 /* Announcement magic bar — shared layout (see index.html reference) */
 
-#aisensy-magic-bar {
+#samyoj-magic-bar {
   position: fixed;
   top: 0;
   left: 0;
@@ -17,7 +17,7 @@
   pointer-events: none;
 }
 
-#aisensy-magic-bar.mb-menu-open {
+#samyoj-magic-bar.mb-menu-open {
   display: none !important;
 }
 
@@ -31,7 +31,7 @@
   pointer-events: none !important;
 }
 
-#aisensy-magic-bar .mb-inner {
+#samyoj-magic-bar .mb-inner {
   pointer-events: auto;
   box-sizing: border-box;
   width: 100%;
@@ -51,30 +51,30 @@
   box-shadow: none;
 }
 
-#aisensy-magic-bar .mb-seg {
+#samyoj-magic-bar .mb-seg {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
 }
 
-#aisensy-magic-bar .mb-seg-left {
+#samyoj-magic-bar .mb-seg-left {
   flex: 0 0 auto;
 }
 
-#aisensy-magic-bar .mb-seg-mid {
+#samyoj-magic-bar .mb-seg-mid {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-#aisensy-magic-bar .mb-divider {
+#samyoj-magic-bar .mb-divider {
   width: 1px;
   height: 22px;
   background: rgba(75, 46, 235, 0.25);
   flex: 0 0 1px;
 }
 
-#aisensy-magic-bar .mb-pill {
+#samyoj-magic-bar .mb-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -90,14 +90,14 @@
   box-shadow: 0 2px 8px rgba(75, 46, 235, 0.32);
 }
 
-#aisensy-magic-bar .mb-spark {
+#samyoj-magic-bar .mb-spark {
   width: 18px;
   height: 18px;
   display: block;
   flex: 0 0 auto;
 }
 
-#aisensy-magic-bar .mb-icon {
+#samyoj-magic-bar .mb-icon {
   width: 22px;
   height: 22px;
   color: #7A3BFF;
@@ -105,7 +105,7 @@
   display: block;
 }
 
-#aisensy-magic-bar .mb-title {
+#samyoj-magic-bar .mb-title {
   display: block;
   color: #1E293B;
   font-size: 15px;
@@ -118,12 +118,12 @@
   text-overflow: ellipsis;
 }
 
-#aisensy-magic-bar .mb-title strong {
+#samyoj-magic-bar .mb-title strong {
   color: #4B2EEB;
   font-weight: 800;
 }
 
-#aisensy-magic-bar .mb-cta {
+#samyoj-magic-bar .mb-cta {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -137,27 +137,27 @@
   padding-right: 4px;
 }
 
-#aisensy-magic-bar .mb-cta svg {
+#samyoj-magic-bar .mb-cta svg {
   width: 16px;
   height: 16px;
   color: #4B2EEB;
   transition: transform .18s ease;
 }
 
-#aisensy-magic-bar .mb-cta:hover svg {
+#samyoj-magic-bar .mb-cta:hover svg {
   transform: translateX(3px);
 }
 
-#aisensy-magic-bar .mb-title-short {
+#samyoj-magic-bar .mb-title-short {
   display: none;
 }
 
 @media (max-width: 960px) {
-  #aisensy-magic-bar {
+  #samyoj-magic-bar {
     padding: 0;
   }
 
-  #aisensy-magic-bar .mb-inner {
+  #samyoj-magic-bar .mb-inner {
     max-width: none;
     width: 100%;
     margin: 0;
@@ -172,21 +172,21 @@
     background: transparent;
   }
 
-  #aisensy-magic-bar .mb-divider {
+  #samyoj-magic-bar .mb-divider {
     display: none;
   }
 
-  #aisensy-magic-bar .mb-icon {
+  #samyoj-magic-bar .mb-icon {
     display: none;
   }
 
-  #aisensy-magic-bar .mb-seg-mid {
+  #samyoj-magic-bar .mb-seg-mid {
     flex: 1 1 auto;
     min-width: 0;
     gap: 0;
   }
 
-  #aisensy-magic-bar .mb-title {
+  #samyoj-magic-bar .mb-title {
     font-size: 12.5px;
     white-space: nowrap;
     overflow: hidden;
@@ -195,15 +195,15 @@
     line-height: 1.25;
   }
 
-  #aisensy-magic-bar .mb-title-full {
+  #samyoj-magic-bar .mb-title-full {
     display: none;
   }
 
-  #aisensy-magic-bar .mb-title-short {
+  #samyoj-magic-bar .mb-title-short {
     display: inline;
   }
 
-  #aisensy-magic-bar .mb-pill {
+  #samyoj-magic-bar .mb-pill {
     font-size: 9.5px;
     padding: 4px 8px;
     gap: 4px;
@@ -214,30 +214,30 @@
     border-radius: 999px;
   }
 
-  #aisensy-magic-bar .mb-spark {
+  #samyoj-magic-bar .mb-spark {
     width: 10px;
     height: 10px;
   }
 
-  #aisensy-magic-bar .mb-cta {
+  #samyoj-magic-bar .mb-cta {
     font-size: 12.5px;
     padding-right: 0;
     flex: 0 0 auto;
     margin-left: auto;
   }
 
-  #aisensy-magic-bar .mb-cta svg {
+  #samyoj-magic-bar .mb-cta svg {
     width: 14px;
     height: 14px;
   }
 }
 
 @media (max-width: 380px) {
-  #aisensy-magic-bar .mb-title {
+  #samyoj-magic-bar .mb-title {
     font-size: 11.5px;
   }
 
-  #aisensy-magic-bar .mb-cta .mb-cta-text {
+  #samyoj-magic-bar .mb-cta .mb-cta-text {
     display: none;
   }
 }

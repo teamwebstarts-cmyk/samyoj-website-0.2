@@ -317,7 +317,7 @@ button._e70f123e.btn.primary:hover {
    TOP ANNOUNCEMENT / MAGIC BAR
    ========================================================================== */
 
-#aisensy-magic-bar,
+#samyoj-magic-bar,
 #samyoj-magic-bar {
   background-color: #D4E2FF !important;
   background: linear-gradient(90deg, #D4E2FF 0%, #E2D4FE 28%, #FCD0EC 50%, #E2D4FE 72%, #D4E2FF 100%) !important;
@@ -326,44 +326,44 @@ button._e70f123e.btn.primary:hover {
   opacity: 1 !important;
 }
 
-#aisensy-magic-bar .mb-inner,
+#samyoj-magic-bar .mb-inner,
 #samyoj-magic-bar .mb-inner {
   background: transparent !important;
 }
 
-#aisensy-magic-bar .mb-divider,
+#samyoj-magic-bar .mb-divider,
 #samyoj-magic-bar .mb-divider {
   background: rgba(75, 46, 235, 0.25) !important;
 }
 
-#aisensy-magic-bar .mb-title,
+#samyoj-magic-bar .mb-title,
 #samyoj-magic-bar .mb-title {
   color: #1E293B !important;
 }
 
-#aisensy-magic-bar .mb-pill,
+#samyoj-magic-bar .mb-pill,
 #samyoj-magic-bar .mb-pill {
   background: var(--sy-brand-indigo) !important;
   color: #FFFFFF !important;
   box-shadow: 0 2px 8px rgba(75, 46, 235, 0.32) !important;
 }
 
-#aisensy-magic-bar .mb-icon,
+#samyoj-magic-bar .mb-icon,
 #samyoj-magic-bar .mb-icon {
   color: var(--sy-brand-purple) !important;
 }
 
-#aisensy-magic-bar .mb-title strong,
+#samyoj-magic-bar .mb-title strong,
 #samyoj-magic-bar .mb-title strong {
   color: var(--sy-brand-indigo) !important;
 }
 
-#aisensy-magic-bar .mb-cta,
+#samyoj-magic-bar .mb-cta,
 #samyoj-magic-bar .mb-cta {
   color: var(--sy-brand-indigo) !important;
 }
 
-#aisensy-magic-bar .mb-cta svg,
+#samyoj-magic-bar .mb-cta svg,
 #samyoj-magic-bar .mb-cta svg {
   color: var(--sy-brand-indigo) !important;
 }

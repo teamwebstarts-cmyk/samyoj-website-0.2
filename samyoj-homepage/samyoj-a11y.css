@@ -1,0 +1,79 @@
+/**
+ * Samyoj accessibility layer
+ * --------------------------
+ * One small stylesheet for cross-page a11y fixes, so individual pages do not
+ * each need their own copy. Loaded last so it can override page CSS.
+ *
+ * Covers:
+ *   1. Skip link (visually hidden until focused)
+ *   2. Visible focus rings for anything that killed its outline
+ *   3. Reduced-motion guard for the skip link transition
+ */
+
+/* ---- 1. Skip link ---- */
+.sy-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2147483001;
+  padding: 12px 20px;
+  background: #4b2eeb;
+  color: #fff;
+  font: 700 15px/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-decoration: none;
+  border-radius: 0 0 10px 0;
+  box-shadow: 0 4px 18px rgba(11, 21, 40, 0.28);
+}
+
+.sy-skip-link:focus,
+.sy-skip-link:focus-visible {
+  left: 0;
+  outline: 3px solid #0b1528;
+  outline-offset: 2px;
+}
+
+/* ---- 2. Focus rings ---- */
+
+/*
+ * Pages set `outline: none` on inputs and rely on a border-colour change, which
+ * is not a reliable focus indicator (WCAG 2.4.7). Restore a real ring on
+ * keyboard focus only, so mouse users see no change.
+ */
+.newsletter-input:focus-visible,
+.blog-search input:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #4b2eeb;
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #4b2eeb;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Dark backgrounds need a light ring to stay visible. */
+.sy-on-dark a:focus-visible,
+.sy-on-dark button:focus-visible,
+footer a:focus-visible,
+footer button:focus-visible {
+  outline-color: #a5b4fc;
+}
+
+/* ---- 3. Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .sy-skip-link {
+    transition: none;
+  }
+}
+
+/* ---- 4. Main landmark ---- */
+/* Nothing visual; this only documents that <main> must not be display:none. */
+main:focus {
+  outline: none;
+}

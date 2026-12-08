@@ -549,14 +549,14 @@
 
 /* Magic Bar & Unified Header Fixes */
 :root {
-  /* Fallback until JS measures #aisensy-magic-bar */
+  /* Fallback until JS measures #samyoj-magic-bar */
   --um-banner-height: 50px;
   --um-nav-height: 65px;
   --um-header-height: calc(var(--um-nav-height) + var(--um-banner-height, 50px));
 }
 
 /* Announcement bar — always above the white nav */
-#aisensy-magic-bar {
+#samyoj-magic-bar {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
@@ -571,11 +571,11 @@
   pointer-events: none;
 }
 
-#aisensy-magic-bar.mb-menu-open {
+#samyoj-magic-bar.mb-menu-open {
   display: none !important;
 }
 
-#aisensy-magic-bar .mb-inner {
+#samyoj-magic-bar .mb-inner {
   pointer-events: auto;
   max-width: 1100px;
   margin: 0 auto;
@@ -626,7 +626,7 @@
 }
 
 /* Duplicate Umso banner slot — hide visually but keep layout height 0 without zeroing CSS var via JS */
-body:has(#aisensy-magic-bar) #um-header-banner {
+body:has(#samyoj-magic-bar) #um-header-banner {
   visibility: hidden !important;
   pointer-events: none !important;
   height: 0 !important;

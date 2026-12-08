@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-IN">
 <head>
     <meta charset="utf-8">
@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="samyoj-nav.css?v=15">
   <link rel="stylesheet" href="samyoj-magic-bar.css?v=1">
   <script defer src="/analytics.js"></script>
+<script defer src="/consent.js"></script>
 
 <style id="blog-channel-video-feature">
 </style>
@@ -51,10 +52,12 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
 .blog-animate.visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.blog-animate,html.blog-reveal-ready .blog-animate:not(.visible){opacity:1;transform:none;transition:none}}
 </style>
+  <link rel="stylesheet" href="/samyoj-a11y.css">
 </head>
 <body class="noScript">
 <script>document.body.classList.remove('noScript');</script>
-<header class="_58ce83d8">
+  <a class="sy-skip-link" href="#main">Skip to main content</a>
+  <header class="_58ce83d8">
     
     <div class="umso-header _37ad9200 header-hdr_lbofppypi0 buttons-btn_nob6m8rpy4">
       <div id="um-header-banner"
@@ -69,19 +72,19 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
             <script>
               (function () {
                 function init() {
-                  if (document.getElementById('aisensy-magic-bar')) return;
+                  if (document.getElementById('samyoj-magic-bar')) return;
                   var html =
-                    '<div id="aisensy-magic-bar" role="region" aria-label="Announcement">' +
+                    '<div id="samyoj-magic-bar" role="region" aria-label="Announcement">' +
                     '<div class="mb-inner">' +
                     '<div class="mb-seg mb-seg-left"><span class="mb-pill"><svg class="mb-spark" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M40 64C52 61 61 52 64 40C67 52 76 61 88 64C76 67 67 76 64 88C61 76 52 67 40 64Z" fill="currentColor"/><path d="M76 24C82 22 86 18 88 12C90 18 94 22 100 24C94 26 90 30 88 36C86 30 82 26 76 24Z" fill="currentColor"/><path d="M84 92C90 90 94 86 96 80C98 86 102 90 108 92C102 94 98 98 96 104C94 98 90 94 84 92Z" fill="currentColor"/></svg>NEW</span></div>' +
                     '<span class="mb-divider" aria-hidden="true"></span>' +
                     '<div class="mb-seg mb-seg-mid"><svg class="mb-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 18.2 4.2 20.5V7.2A2.7 2.7 0 0 1 6.9 4.5h10.2A2.7 2.7 0 0 1 19.8 7.2v8.3a2.7 2.7 0 0 1-2.7 2.7H7.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.2" cy="11.2" r="1.05" fill="currentColor"/><circle cx="12" cy="11.2" r="1.05" fill="currentColor"/><circle cx="14.8" cy="11.2" r="1.05" fill="currentColor"/></svg><span class="mb-title"><span class="mb-title-full">Smarter conversations start with <strong>AI Agents</strong></span><span class="mb-title-short">Smarter chats with <strong>AI Agents</strong></span></span></div>' +
                     '<span class="mb-divider" aria-hidden="true"></span>' +
-                    '<a class="mb-cta" href="features.html"><span class="mb-cta-text">Explore</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
+                    '<a class="mb-cta" href="features"><span class="mb-cta-text">Explore</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
                     '</div>' +
                     '</div>';
                   document.body.insertAdjacentHTML('afterbegin', html);
-                  var bar = document.getElementById('aisensy-magic-bar');
+                  var bar = document.getElementById('samyoj-magic-bar');
 
                   // Feed our real height into Umso's native banner variable so the navbar + content shift down.
                   function sync() {
@@ -118,7 +121,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
         <script>
           (function () {
             function syncBannerHeight() {
-              var magic = document.getElementById('aisensy-magic-bar');
+              var magic = document.getElementById('samyoj-magic-bar');
               var body = document.body;
               if (magic && !magic.classList.contains('mb-menu-open')) {
                 var mh = magic.offsetHeight || 50;
@@ -135,7 +138,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
               }
             }
             syncBannerHeight();
-            var magic = document.getElementById('aisensy-magic-bar');
+            var magic = document.getElementById('samyoj-magic-bar');
             var banner = document.getElementById('um-header-banner');
             if (typeof ResizeObserver !== 'undefined') {
               var ro = new ResizeObserver(syncBannerHeight);
@@ -150,18 +153,18 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
         style="--animationName:toBottom;--animationDuration:500;--animationDelay:0;--animationStagger:0;--animationSlideDistance:14px;--animationFromScale:0.95;width:100%">
         <div class="_f4c879d8">
           <div class="_592c9c5c wr">
-            <nav id="985hzqm8a3" class="_cd1263f2 um-nav-wrapper um-links-centered" style="position:relative">
+            <nav aria-label="Main" id="985hzqm8a3" class="_cd1263f2 um-nav-wrapper um-links-centered" style="position:relative">
               <div class="um-nav-children">
-                <div class="_730f12a7"><a href="index.html" style="display: inline-flex; gap: 10px;"><img
+                <div class="_730f12a7"><a href="./" style="display: inline-flex; gap: 10px;"><img
                       src="./images/samyoj-logo-new.png" alt="Samyoj — Business Automation &amp; CRM" width="160" height="53" decoding="async" loading="lazy" /></a></div>
               </div>
               <ul class="um-nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="features.html">Features</a></li>
-                <li><a href="pricing.html">Pricing</a></li>
-                <li><a href="industries.html">Industries</a></li>
-                <li><a href="blog.html" aria-current="page">Blog</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="./">Home</a></li>
+                <li><a href="features">Features</a></li>
+                <li><a href="pricing">Pricing</a></li>
+                <li><a href="industries">Industries</a></li>
+                <li><a href="blog" aria-current="page">Blog</a></li>
+                <li><a href="contact">Contact</a></li>
               </ul>
               <div class="um-nav-buttons"><button type="button" target="_blank" rel="noopener noreferrer" id="btn_7z9u86l3cj"
                   class="_af9d7b85 btn primary um-dragging"><span>Start for FREE</span><svg width="1em"
@@ -188,17 +191,17 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
               </div>
             </nav><button id="985hzqm8a3-drawerTrigger" class="um-nav-drawerTrigger" title="Open Mobile Menu" aria-label="Open Mobile Menu"></button>
             <div id="985hzqm8a3-drawer" class="_cd1263f2 um-nav-drawer sy-drawer um-hidden">
-              <header class="sy-drawer-head">
-                <a class="sy-drawer-brand" href="index.html"><img src="./images/samyoj-logo-new.png" alt="Samyoj" width="160" height="53" decoding="async" loading="lazy" /></a>
+              <div class="sy-drawer-head">
+                <a class="sy-drawer-brand" href="./"><img src="./images/samyoj-logo-new.png" alt="Samyoj" width="160" height="53" decoding="async" loading="lazy" /></a>
                 <button type="button" class="um-nav-drawerClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg></button>
-              </header>
+              </div>
               <ul class="um-drawer-links sy-drawer-links">
-                <li><a class="sy-drawer-link" href="index.html"><span class="sy-drawer-label">Home</span></a></li>
-                <li><a class="sy-drawer-link" href="features.html"><span class="sy-drawer-label">Features</span></a></li>
-                <li><a class="sy-drawer-link" href="pricing.html"><span class="sy-drawer-label">Pricing</span></a></li>
-                <li><a class="sy-drawer-link" href="industries.html"><span class="sy-drawer-label">Industries</span></a></li>
-                <li><a class="sy-drawer-link" href="blog.html" aria-current="page"><span class="sy-drawer-label">Blog</span></a></li>
-                <li><a class="sy-drawer-link" href="contact.html"><span class="sy-drawer-label">Contact</span></a></li>
+                <li><a class="sy-drawer-link" href="./"><span class="sy-drawer-label">Home</span></a></li>
+                <li><a class="sy-drawer-link" href="features"><span class="sy-drawer-label">Features</span></a></li>
+                <li><a class="sy-drawer-link" href="pricing"><span class="sy-drawer-label">Pricing</span></a></li>
+                <li><a class="sy-drawer-link" href="industries"><span class="sy-drawer-label">Industries</span></a></li>
+                <li><a class="sy-drawer-link" href="blog" aria-current="page"><span class="sy-drawer-label">Blog</span></a></li>
+                <li><a class="sy-drawer-link" href="contact"><span class="sy-drawer-label">Contact</span></a></li>
               </ul>
               <div class="um-drawer-buttons sy-drawer-btns">
                 <a href="https://app.samyoj.com/" target="_blank" rel="noopener noreferrer" class="btn primary">Start for FREE</a>
@@ -212,7 +215,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
     </div>
   </header>
 
-<main>
+<main id="main">
   <div class="blog-wrap">
 
 
@@ -284,7 +287,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
           </div>
 
           <div class="blog-latest-left-grid">
-            <a href="blog/whatsapp-crm-real-estate-lead-follow-up.html" class="blog-card" data-topic="crm">
+            <a href="blog/whatsapp-crm-real-estate-lead-follow-up" class="blog-card" data-topic="crm">
               <div class="blog-card-thumb"><img src="images/blog_real_estate_crm_3d.jpg" alt="Property enquiry moving through qualification, agent assignment and a booked site visit" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag blue">CRM</span>
@@ -293,7 +296,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 7, 2026 &middot; 5 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-automation-education-admissions.html" class="blog-card" data-topic="automation">
+            <a href="blog/whatsapp-automation-education-admissions" class="blog-card" data-topic="automation">
               <div class="blog-card-thumb"><img src="images/blog_ai_agent_3d.webp" alt="Admission enquiry moving through course qualification, counsellor assignment and counselling booking" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag purple">Automation</span>
@@ -302,7 +305,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 7, 2026 &middot; 4 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-appointment-booking-clinics.html" class="blog-card" data-topic="customer-operations">
+            <a href="blog/whatsapp-appointment-booking-clinics" class="blog-card" data-topic="customer-operations">
               <div class="blog-card-thumb"><img src="images/blog_clinic_appointments_3d.jpg" alt="Patient enquiry routing into doctor slot selection, reminder flow and staff handoff" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag green">Customer Operations</span>
@@ -311,7 +314,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 7, 2026 &middot; 4 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-recruitment-automation.html" class="blog-card" data-topic="customer-operations">
+            <a href="blog/whatsapp-recruitment-automation" class="blog-card" data-topic="customer-operations">
               <div class="blog-card-thumb"><img src="images/blog_shared_inbox_india.jpg" alt="Candidate application screened on WhatsApp, routed to recruiter and booked for interview" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag green">Customer Operations</span>
@@ -320,7 +323,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 7, 2026 &middot; 4 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-automation-travel-agencies.html" class="blog-card" data-topic="automation">
+            <a href="blog/whatsapp-automation-travel-agencies" class="blog-card" data-topic="automation">
               <div class="blog-card-thumb"><img src="images/blog_whatsapp_automation_examples.webp" alt="Trip enquiry captured with dates and budget, routed to travel agent and followed up cleanly" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag purple">Automation</span>
@@ -329,7 +332,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 7, 2026 &middot; 4 min read</p>
               </div>
             </a>
-            <a href="blog/no-code-whatsapp-chatbot-first-flows.html" class="blog-card" data-topic="automation">
+            <a href="blog/no-code-whatsapp-chatbot-first-flows" class="blog-card" data-topic="automation">
               <div class="blog-card-thumb"><img src="images/blog_automation_robot_3d.webp" alt="Bot handling repetitive WhatsApp questions while a human handles complaints" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag purple">Automation</span>
@@ -338,7 +341,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 7, 2026 &middot; 5 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-business-app-vs-cloud-api-coexistence.html" class="blog-card" data-topic="comparisons">
+            <a href="blog/whatsapp-business-app-vs-cloud-api-coexistence" class="blog-card" data-topic="comparisons">
               <div class="blog-card-thumb"><img src="images/blog_cloud_api_coexistence_hero.jpg" alt="WhatsApp Business App and Cloud API running on the same number" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag blue">Comparisons</span>
@@ -347,7 +350,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 7, 2026 &middot; 6 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-lead-follow-up-system-india.html" class="blog-card" data-topic="customer-operations">
+            <a href="blog/whatsapp-lead-follow-up-system-india" class="blog-card" data-topic="customer-operations">
               <div class="blog-card-thumb"><img src="images/blog_leads_3d.webp" alt="WhatsApp lead follow-up system with owners and scheduled reminders" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag green">Customer Operations</span>
@@ -356,7 +359,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 7, 2026 &middot; 6 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-messaging-limit-tiers-india.html" class="blog-card" data-topic="guides">
+            <a href="blog/whatsapp-messaging-limit-tiers-india" class="blog-card" data-topic="guides">
               <div class="blog-card-thumb"><img src="images/blog_broadcast_compliance_india.jpg" alt="WhatsApp messaging limit tiers explained for Indian businesses" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag purple">WhatsApp Marketing</span>
@@ -365,7 +368,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 7, 2026 &middot; 5 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-service-conversation-charges-oct-2026.html" class="blog-card" data-topic="guides">
+            <a href="blog/whatsapp-service-conversation-charges-oct-2026" class="blog-card" data-topic="guides">
               <div class="blog-card-thumb"><img src="images/blog_whatsapp_payments.webp" alt="WhatsApp service conversation charges and Meta pricing explained" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag orange">Payments</span>
@@ -374,7 +377,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 7, 2026 &middot; 7 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-crm-pricing-india-breakdown-2026.html" class="blog-card" data-topic="crm">
+            <a href="blog/whatsapp-crm-pricing-india-breakdown-2026" class="blog-card" data-topic="crm">
               <div class="blog-card-thumb"><img src="New-images/Samyoj-Omnichannel-CRM-Dashboard.webp" alt="WhatsApp CRM Pricing in India 2026 comparing Samyoj plans, GST, and Meta billing" width="300" height="180" style="object-fit: cover;" decoding="async" fetchpriority="high" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag purple">Latest Guide</span>
@@ -383,7 +386,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">Updated December 7, 2026 &middot; 8 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-business-api-messages-not-delivered.html" class="blog-card" data-topic="troubleshooting">
+            <a href="blog/whatsapp-business-api-messages-not-delivered" class="blog-card" data-topic="troubleshooting">
               <div class="blog-card-thumb"><img src="images/blog_faq_robot_3d.webp" alt="WhatsApp Business API message delivery troubleshooting guide" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
               <div class="blog-card-body">
                 <span class="blog-tag purple">Troubleshooting</span>
@@ -392,7 +395,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 <p class="blog-card-meta">December 5, 2026 &middot; 18 min read</p>
               </div>
             </a>
-            <a href="blog/whatsapp-business-api-onboarding-india-checklist.html" class="blog-card" data-topic="crm">
+            <a href="blog/whatsapp-business-api-onboarding-india-checklist" class="blog-card" data-topic="crm">
                           <div class="blog-card-thumb"><img src="images/blog_api_onboarding_india.jpg" alt="Interactive WhatsApp Business API setup checklist for India" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Latest Guide</span>
@@ -400,7 +403,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                             <p class="blog-card-meta">December 5, 2026 &middot; 5 min read</p>
                           </div>
             </a>
-            <a href="blog/whatsapp-api-no-code-setup-india-guide.html" class="blog-card" data-topic="crm">
+            <a href="blog/whatsapp-api-no-code-setup-india-guide" class="blog-card" data-topic="crm">
                           <div class="blog-card-thumb"><img src="images/blog_automation_robot_3d.webp" alt="A simple visual guide to setting up WhatsApp Business API without writing code" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Getting Started</span>
@@ -409,7 +412,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                             <p class="blog-card-meta">November 12, 2026 &middot; 30 min read</p>
                           </div>
             </a>
-            <a href="blog/connect-whatsapp-number-broadcasting-platform-guide.html" class="blog-card" data-topic="integrations">
+            <a href="blog/connect-whatsapp-number-broadcasting-platform-guide" class="blog-card" data-topic="integrations">
                           <div class="blog-card-thumb"><img src="images/blog_cloud_api_coexistence_hero.jpg" alt="Connect WhatsApp number for Cloud API and Coexistence onboarding" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Onboarding</span>
@@ -419,7 +422,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
             </a>
 
 
-            <a href="blog/whatsapp-quality-rating-improvement-guide-india.html" class="blog-card" data-topic="crm">
+            <a href="blog/whatsapp-quality-rating-improvement-guide-india" class="blog-card" data-topic="crm">
                           <div class="blog-card-thumb"><img src="images/blog_faq_robot_3d.webp" alt="" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Guides</span>
@@ -428,7 +431,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
             </a>
 
-            <a href="blog/whatsapp-multichannel-inbox-india-guide.html" class="blog-card" data-topic="crm">
+            <a href="blog/whatsapp-multichannel-inbox-india-guide" class="blog-card" data-topic="crm">
                           <div class="blog-card-thumb"><img src="images/shared-inbox-people.webp" alt="" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Guides</span>
@@ -437,7 +440,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
             </a>
 
-            <a href="blog/whatsapp-crm-small-teams-india-guide.html" class="blog-card" data-topic="crm">
+            <a href="blog/whatsapp-crm-small-teams-india-guide" class="blog-card" data-topic="crm">
                           <div class="blog-card-thumb"><img src="images/blog_crm_small_teams_india.jpg" alt="" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Guides</span>
@@ -446,7 +449,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
             </a>
 
-            <a href="blog/click-to-whatsapp-ads-cost-india-guide.html" class="blog-card" data-topic="crm">
+            <a href="blog/click-to-whatsapp-ads-cost-india-guide" class="blog-card" data-topic="crm">
                           <div class="blog-card-thumb"><img src="images/blog_ctwa_cost_india.jpg" alt="" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Guides</span>
@@ -456,7 +459,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
             </a>
 
 
-            <a href="blog/whatsapp-message-templates-approval-guide.html" class="blog-card" data-topic="crm">
+            <a href="blog/whatsapp-message-templates-approval-guide" class="blog-card" data-topic="crm">
                           <div class="blog-card-thumb"><img src="images/blog_message_templates_india.jpg" alt="" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Guides</span>
@@ -465,7 +468,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
             </a>
 
-            <a href="blog/meta-tech-provider-vs-whatsapp-bsp-explained.html" class="blog-card" data-topic="crm">
+            <a href="blog/meta-tech-provider-vs-whatsapp-bsp-explained" class="blog-card" data-topic="crm">
                           <div class="blog-card-thumb"><img src="images/blog_integrations_3d.webp" alt="" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Guides</span>
@@ -474,7 +477,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
             </a>
 
-            <a href="blog/whatsapp-shared-inbox-software-buyers-guide-india.html" class="blog-card" data-topic="crm">
+            <a href="blog/whatsapp-shared-inbox-software-buyers-guide-india" class="blog-card" data-topic="crm">
                           <div class="blog-card-thumb"><img src="images/blog_shared_inbox_india.jpg" alt="" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Guides</span>
@@ -483,7 +486,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
             </a>
 
-            <a href="blog/whatsapp-broadcast-opt-in-compliance-india.html" class="blog-card" data-topic="crm">
+            <a href="blog/whatsapp-broadcast-opt-in-compliance-india" class="blog-card" data-topic="crm">
                           <div class="blog-card-thumb"><img src="images/blog_broadcast_compliance_india.jpg" alt="" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Guides</span>
@@ -493,7 +496,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
             </a>
 
 
-            <a href="blog/missed-leads-across-social-inboxes.html" class="blog-card">
+            <a href="blog/missed-leads-across-social-inboxes" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_hero_dashboard_3d.webp" alt="A shared customer conversation workspace bringing several social channels together" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Operations</span>
@@ -502,7 +505,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/meta-lead-forms-not-syncing-crm.html" class="blog-card">
+            <a href="blog/meta-lead-forms-not-syncing-crm" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_integrations_3d.webp" alt="Connected business systems with customer lead information moving into a CRM" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Operations</span>
@@ -511,7 +514,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/instagram-comment-to-dm-automation-limits.html" class="blog-card">
+            <a href="blog/instagram-comment-to-dm-automation-limits" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_automation_robot_3d.webp" alt="A customer comment being routed into a direct message workflow" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Operations</span>
@@ -520,7 +523,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/meta-messaging-window-response-workflow.html" class="blog-card">
+            <a href="blog/meta-messaging-window-response-workflow" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_ai_agents_in_whatsapp.webp" alt="A business team reviewing incoming customer messages and response timing" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Operations</span>
@@ -529,7 +532,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/customer-messaging-consent-india-multichannel.html" class="blog-card">
+            <a href="blog/customer-messaging-consent-india-multichannel" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_ultimate_whatsapp_marketing_strategy_2026.webp" alt="A business reviewing customer communication preferences before sending messages" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Operations</span>
@@ -538,7 +541,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/deduplicate-customer-records-multiple-channels.html" class="blog-card">
+            <a href="blog/deduplicate-customer-records-multiple-channels" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_what_is_whatsapp_crm.webp" alt="Customer contact records organized with a shared conversation history" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Operations</span>
@@ -547,7 +550,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/gmail-crm-integration-send-only.html" class="blog-card">
+            <a href="blog/gmail-crm-integration-send-only" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_newsletter_envelope_3d.webp" alt="An email message being prepared from a business workspace" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Operations</span>
@@ -556,7 +559,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/multichannel-customer-support-routing.html" class="blog-card">
+            <a href="blog/multichannel-customer-support-routing" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_leads_3d.webp" alt="Customer support conversations assigned to team members with clear ownership" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Operations</span>
@@ -565,7 +568,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/measure-lead-response-time-crm.html" class="blog-card">
+            <a href="blog/measure-lead-response-time-crm" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_ai_agent_3d.webp" alt="A team reviewing response-time and open lead workflow indicators" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Operations</span>
@@ -574,7 +577,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/track-multichannel-campaign-attribution.html" class="blog-card">
+            <a href="blog/track-multichannel-campaign-attribution" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_click_to_whatsapp_ads.webp" alt="Campaign links and customer inquiries being tracked across channels" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Customer Operations</span>
@@ -583,7 +586,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/whatsapp-conversational-commerce.html" class="blog-card">
+            <a href="blog/whatsapp-conversational-commerce" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_whatsapp_conversational_commerce.webp" alt="Conversational Commerce" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag orange">E-commerce</span>
@@ -592,7 +595,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/ai-agents-in-whatsapp.html" class="blog-card">
+            <a href="blog/ai-agents-in-whatsapp" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_ai_agents_in_whatsapp.webp" alt="AI Agents" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag blue">AI &amp; Chatbots</span>
@@ -601,7 +604,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/how-to-collect-payments-on-whatsapp.html" class="blog-card">
+            <a href="blog/how-to-collect-payments-on-whatsapp" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_whatsapp_payments.webp" alt="WhatsApp Payments" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag green">Payments</span>
@@ -610,7 +613,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/whatsapp-lead-generation-strategies.html" class="blog-card">
+            <a href="blog/whatsapp-lead-generation-strategies" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_whatsapp_lead_generation.webp" alt="Lead Generation" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Growth Tips</span>
@@ -619,7 +622,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/whatsapp-automation-examples.html" class="blog-card">
+            <a href="blog/whatsapp-automation-examples" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_whatsapp_automation_examples.webp" alt="Automation Examples" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag green">Automation</span>
@@ -628,7 +631,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/ultimate-whatsapp-marketing-strategy-2026.html" class="blog-card">
+            <a href="blog/ultimate-whatsapp-marketing-strategy-2026" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_ultimate_whatsapp_marketing_strategy_2026.webp" alt="WhatsApp Marketing Strategy" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag green">WhatsApp Marketing</span>
@@ -637,7 +640,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/whatsapp-marketing-2026-trends.html" class="blog-card">
+            <a href="blog/whatsapp-marketing-2026-trends" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_hero_dashboard_3d.webp" alt="WhatsApp Marketing 2026 Trends" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag green">Trends</span>
@@ -646,7 +649,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/whatsapp-flows-guide-in-chat-forms.html" class="blog-card">
+            <a href="blog/whatsapp-flows-guide-in-chat-forms" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_faq_robot_3d.webp" alt="WhatsApp Flows Guide 2026" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag green">Automation</span>
@@ -655,7 +658,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/whatsapp-business-calling-voice-ai.html" class="blog-card">
+            <a href="blog/whatsapp-business-calling-voice-ai" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_loyalty_3d.webp" alt="WhatsApp Business Calling 2026" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag blue">AI &amp; Chatbots</span>
@@ -664,7 +667,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/meta-whatsapp-api-pricing-2026-guide.html" class="blog-card">
+            <a href="blog/meta-whatsapp-api-pricing-2026-guide" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_gift_box_3d.webp" alt="Meta WhatsApp API Pricing 2026" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag purple">Comparisons</span>
@@ -673,7 +676,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/whatsapp-click-to-chat-ads-vs-landing-pages.html" class="blog-card">
+            <a href="blog/whatsapp-click-to-chat-ads-vs-landing-pages" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/wa_marketing_hero_3d.webp" alt="Click to WhatsApp Ads Benchmark 2026" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag orange">Ads</span>
@@ -682,7 +685,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/how-to-avoid-whatsapp-account-bans-quality-score.html" class="blog-card">
+            <a href="blog/how-to-avoid-whatsapp-account-bans-quality-score" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_featured_wa_marketing_3d.webp" alt="Avoid WhatsApp Account Bans 2026" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag green">Growth Tips</span>
@@ -691,7 +694,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                           </div>
                         </a>
 
-            <a href="blog/whatsapp-crm-for-shopify-ecommerce-automation.html" class="blog-card">
+            <a href="blog/whatsapp-crm-for-shopify-ecommerce-automation" class="blog-card">
                           <div class="blog-card-thumb"><img src="images/blog_integrations_3d.webp" alt="Shopify WhatsApp CRM 2026" width="300" height="180" style="object-fit: cover;" decoding="async" loading="lazy" /></div>
                           <div class="blog-card-body">
                             <span class="blog-tag green">Integrations</span>
@@ -699,6 +702,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                             <p class="blog-card-meta">July 27, 2026 &middot; 8 min read</p>
                           </div>
                         </a>
+          </div><!-- end .blog-latest-left-grid -->
                   </section>
 
         <!-- FEATURED ARTICLES -->
@@ -714,7 +718,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
           <div class="blog-featured-left-grid">
 
             <!-- Main Featured Card: text LEFT + image RIGHT -->
-            <a href="blog/what-is-whatsapp-crm.html" class="blog-featured-main" aria-label="Featured article: What is a WhatsApp CRM?">
+            <a href="blog/what-is-whatsapp-crm" class="blog-featured-main" aria-label="Featured article: What is a WhatsApp CRM?">
               <div class="blog-featured-main-text">
                 <span class="blog-tag green">CRM</span>
                 <h3 class="blog-featured-main-title">What is a WhatsApp CRM? The Ultimate Guide for 2026</h3>
@@ -734,7 +738,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
             <!-- 3 Stacked Cards -->
             <div class="blog-featured-stack">
 
-              <a href="blog/top-7-whatsapp-business-api-providers.html" class="blog-stack-card">
+              <a href="blog/top-7-whatsapp-business-api-providers" class="blog-stack-card">
                 <div class="blog-stack-thumb">
                   <img src="images/blog_top_7_whatsapp_api_providers.webp" alt="WhatsApp API Providers" width="100" height="100" style="object-fit: cover;" decoding="async" loading="lazy" />
                 </div>
@@ -745,7 +749,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 </div>
               </a>
 
-              <a href="blog/how-to-set-up-click-to-whatsapp-ads.html" class="blog-stack-card">
+              <a href="blog/how-to-set-up-click-to-whatsapp-ads" class="blog-stack-card">
                 <div class="blog-stack-thumb">
                   <img src="images/blog_click_to_whatsapp_ads.webp" alt="Click-to-WhatsApp Ads" width="100" height="100" style="object-fit: cover;" decoding="async" loading="lazy" />
                 </div>
@@ -756,7 +760,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
                 </div>
               </a>
 
-              <a href="blog/automating-whatsapp-broadcasts.html" class="blog-stack-card">
+              <a href="blog/automating-whatsapp-broadcasts" class="blog-stack-card">
                 <div class="blog-stack-thumb">
                   <img src="images/blog_automating_whatsapp_broadcasts.webp" alt="Automating Broadcasts" width="100" height="100" style="object-fit: cover;" decoding="async" loading="lazy" />
                 </div>
@@ -781,7 +785,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
 
         <div class="blog-search">
           <label for="blog-search-input" class="sr-only">Search articles</label>
-          <input type="search" id="blog-search-input" placeholder="Search articles..." aria-label="Search articles">
+          <input type="search" id="blog-search-input" placeholder="Search articles...">
           <svg class="blog-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
           </svg>
@@ -790,11 +794,11 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
         <div class="blog-sidebar-box">
           <h3>Popular Posts</h3>
           <ol class="blog-popular-list">
-            <li class="blog-popular-item"><div class="blog-popular-num">1</div><div class="blog-popular-text"><a href="blog/what-is-whatsapp-crm.html" class="blog-popular-title">What is a WhatsApp CRM? The Ultimate Guide for 2026</a><div class="blog-popular-date">July 27, 2026</div></div></li>
-            <li class="blog-popular-item"><div class="blog-popular-num">2</div><div class="blog-popular-text"><a href="blog/top-7-whatsapp-business-api-providers.html" class="blog-popular-title">Top 7 WhatsApp Business API Providers (Samyoj vs. Alternatives)</a><div class="blog-popular-date">July 27, 2026</div></div></li>
-            <li class="blog-popular-item"><div class="blog-popular-num">3</div><div class="blog-popular-text"><a href="blog/whatsapp-marketing-2026-trends.html" class="blog-popular-title">WhatsApp Marketing Trends 2026</a><div class="blog-popular-date">July 27, 2026</div></div></li>
-            <li class="blog-popular-item"><div class="blog-popular-num">4</div><div class="blog-popular-text"><a href="blog/automating-whatsapp-broadcasts.html" class="blog-popular-title">Automating WhatsApp Broadcasts: A Step-by-Step Guide</a><div class="blog-popular-date">July 27, 2026</div></div></li>
-            <li class="blog-popular-item"><div class="blog-popular-num">5</div><div class="blog-popular-text"><a href="blog/how-to-set-up-click-to-whatsapp-ads.html" class="blog-popular-title">Click-to-WhatsApp Ads Setup</a><div class="blog-popular-date">July 27, 2026</div></div></li>
+            <li class="blog-popular-item"><div class="blog-popular-num">1</div><div class="blog-popular-text"><a href="blog/what-is-whatsapp-crm" class="blog-popular-title">What is a WhatsApp CRM? The Ultimate Guide for 2026</a><div class="blog-popular-date">July 27, 2026</div></div></li>
+            <li class="blog-popular-item"><div class="blog-popular-num">2</div><div class="blog-popular-text"><a href="blog/top-7-whatsapp-business-api-providers" class="blog-popular-title">Top 7 WhatsApp Business API Providers (Samyoj vs. Alternatives)</a><div class="blog-popular-date">July 27, 2026</div></div></li>
+            <li class="blog-popular-item"><div class="blog-popular-num">3</div><div class="blog-popular-text"><a href="blog/whatsapp-marketing-2026-trends" class="blog-popular-title">WhatsApp Marketing Trends 2026</a><div class="blog-popular-date">July 27, 2026</div></div></li>
+            <li class="blog-popular-item"><div class="blog-popular-num">4</div><div class="blog-popular-text"><a href="blog/automating-whatsapp-broadcasts" class="blog-popular-title">Automating WhatsApp Broadcasts: A Step-by-Step Guide</a><div class="blog-popular-date">July 27, 2026</div></div></li>
+            <li class="blog-popular-item"><div class="blog-popular-num">5</div><div class="blog-popular-text"><a href="blog/how-to-set-up-click-to-whatsapp-ads" class="blog-popular-title">Click-to-WhatsApp Ads Setup</a><div class="blog-popular-date">July 27, 2026</div></div></li>
           </ol>
         </div>
 
@@ -889,7 +893,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
 
       <!-- Brand column -->
       <div class="sy-footer-brand">
-        <a class="sy-footer-logo" href="index.html" aria-label="Samyoj home">
+        <a class="sy-footer-logo" href="./" aria-label="Samyoj home">
           <img src="images/samyoj-logo-new.png" alt="Samyoj — Business Automation &amp; CRM" width="160" height="53" loading="lazy" decoding="async" />
         </a>
         <p class="sy-footer-desc">Samyoj helps businesses automate, engage and grow with WhatsApp. Built for scale, backed by reliability.</p>
@@ -899,7 +903,7 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
         <p class="sy-footer-made">Made with <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path fill="#e11d48" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
           </svg> in India</p>
-        <div class="sy-footer-social" aria-label="Social links">
+        <div role="group" class="sy-footer-social" aria-label="Social links">
           <a href="https://www.linkedin.com/company/samyoj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zm-46.44-340.7C24.14 107.3 0 83.1 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.3-24.1 53.5-53.74 53.5zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a>
           <a href="https://www.instagram.com/samyoj_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zm6.4-8.4a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0zM12 2.2c2.7 0 3 .01 4.1.06 1.1.05 1.8.22 2.5.47.7.27 1.3.62 1.8 1.18.57.56.92 1.15 1.19 1.84.25.66.42 1.4.47 2.5.05 1.07.06 1.38.06 4.08s-.01 3.01-.06 4.08c-.05 1.1-.22 1.84-.47 2.5a4.9 4.9 0 0 1-1.19 1.84 4.9 4.9 0 0 1-1.84 1.19c-.66.25-1.4.42-2.5.47-1.07.05-1.38.06-4.08.06s-3.01-.01-4.08-.06c-1.1-.05-1.84-.22-2.5-.47a4.9 4.9 0 0 1-1.84-1.19 4.9 4.9 0 0 1-1.19-1.84c-.25-.66-.42-1.4-.47-2.5C2.21 15.01 2.2 14.7 2.2 12s.01-3.01.06-4.08c.05-1.1.22-1.84.47-2.5.27-.69.62-1.28 1.19-1.84A4.9 4.9 0 0 1 5.76 2.73c.66-.25 1.4-.42 2.5-.47C9.33 2.21 9.64 2.2 12 2.2M12 0C9.28 0 8.94 0 7.86.05 6.77.1 6.02.28 5.37.53A7.08 7.08 0 0 0 2.8 2.8 7.08 7.08 0 0 0 .53 5.37C.28 6.02.1 6.77.05 7.86 0 8.94 0 9.28 0 12s0 3.06.05 4.14c.05 1.09.23 1.84.48 2.49a7.08 7.08 0 0 0 2.27 2.57 7.08 7.08 0 0 0 2.57 2.27c.65.25 1.4.43 2.49.48C8.94 24 9.28 24 12 24s3.06 0 4.14-.05c1.09-.05 1.84-.23 2.49-.48a7.08 7.08 0 0 0 2.57-2.27 7.08 7.08 0 0 0 2.27-2.57c.25-.65.43-1.4.48-2.49C24 15.06 24 14.72 24 12s0-3.06-.05-4.14c-.05-1.09-.23-1.84-.48-2.49a7.08 7.08 0 0 0-2.27-2.57A7.08 7.08 0 0 0 18.63.53C17.98.28 17.23.1 16.14.05 15.06 0 14.72 0 12 0z"/></svg></a>
           <a href="https://www.youtube.com/@samyoj_official" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2A3 3 0 0 0 21.4 4.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.8 15.5v-7L16 12l-6.2 3.5z"/></svg></a>
@@ -910,10 +914,10 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
       <nav class="sy-footer-col" aria-label="Platform">
         <h3>Platform</h3>
         <ul class="sy-footer-links">
-          <li><a href="features.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-4.5 3.5L16.8 20 12 16.8 7.2 20l1.3-6.5L4 10l5.8-1.6L12 3z"/></svg>Features</a></li>
-          <li><a href="industries.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg>Industries</a></li>
-          <li><a href="blog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Blog</a></li>
-          <li><a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14v3a3 3 0 0 0 3 3h1v-4H4zm16 0h-4v4h1a3 3 0 0 0 3-3v-1zM4 10V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/><path d="M9 14v-2a3 3 0 0 1 6 0v2"/></svg>Contact Us</a></li>
+          <li><a href="features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-4.5 3.5L16.8 20 12 16.8 7.2 20l1.3-6.5L4 10l5.8-1.6L12 3z"/></svg>Features</a></li>
+          <li><a href="industries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg>Industries</a></li>
+          <li><a href="blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Blog</a></li>
+          <li><a href="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14v3a3 3 0 0 0 3 3h1v-4H4zm16 0h-4v4h1a3 3 0 0 0 3-3v-1zM4 10V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/><path d="M9 14v-2a3 3 0 0 1 6 0v2"/></svg>Contact Us</a></li>
           <li><a href="https://app.samyoj.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a></li>
         </ul>
       </nav>
@@ -922,11 +926,11 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
       <nav class="sy-footer-col" aria-label="Company" style="padding-left:20px;position:relative;">
         <h3>Company</h3>
         <ul class="sy-footer-links">
-          <li><a href="contact.html">About Us</a></li>
-          <li><a href="contact.html">Careers</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-          <li><a href="legal/privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="legal/terms-and-conditions.html">Terms of Service</a></li>
+          <li><a href="contact">About Us</a></li>
+          <li><a href="contact">Careers</a></li>
+          <li><a href="contact">Contact Us</a></li>
+          <li><a href="legal/privacy-policy">Privacy Policy</a></li>
+          <li><a href="legal/terms-and-conditions">Terms of Service</a></li>
         </ul>
       </nav>
 
@@ -947,10 +951,10 @@ html.blog-reveal-ready .blog-animate:not(.visible){opacity:0;transform:translate
     <div class="sy-footer-bottom">
       <p class="sy-footer-copy">© 2026 Samyoj. All rights reserved.</p>
       <div class="sy-footer-legal">
-        <a href="legal/privacy-policy.html">Privacy Policy</a><span aria-hidden="true"></span>
-        <a href="legal/refund-cancellation-policy.html">Refund Policy</a><span aria-hidden="true"></span>
-        <a href="legal/terms-and-conditions.html">Terms &amp; Conditions</a><span aria-hidden="true"></span>
-        <a href="legal/cookie-policy.html">Cookie Policy</a>
+        <a href="legal/privacy-policy">Privacy Policy</a><span aria-hidden="true"></span>
+        <a href="legal/refund-cancellation-policy">Refund Policy</a><span aria-hidden="true"></span>
+        <a href="legal/terms-and-conditions">Terms &amp; Conditions</a><span aria-hidden="true"></span>
+        <a href="legal/cookie-policy">Cookie Policy</a>
       </div>
     </div>
   </div>

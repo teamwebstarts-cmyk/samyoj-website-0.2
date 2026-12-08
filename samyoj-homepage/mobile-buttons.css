@@ -1,7 +1,6 @@
 /* Shared mobile button & CTA responsiveness across main pages */
 
 /* Use one announcement bar — hide legacy Umso banner when custom bar is active */
-body:has(#aisensy-magic-bar) #um-header-banner,
 body:has(#samyoj-magic-bar) #um-header-banner {
   display: none !important;
   height: 0 !important;

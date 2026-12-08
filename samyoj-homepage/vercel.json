@@ -102,6 +102,16 @@
       "source": "/acceptable-use-policy",
       "destination": "/legal/acceptable-use-policy",
       "permanent": true
+    },
+    {
+      "source": "/blog/blog-template",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/blog-template.html",
+      "destination": "/blog",
+      "permanent": true
     }
   ],
   "headers": [

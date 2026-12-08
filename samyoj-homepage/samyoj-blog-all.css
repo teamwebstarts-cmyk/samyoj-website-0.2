@@ -72,7 +72,7 @@
 }
 
 /* ===== original block #2 (30.1 KB) ===== */
-    *:not(header, header *, #aisensy-magic-bar, #aisensy-magic-bar *) { box-sizing: border-box; }
+    *:not(header, header *, #samyoj-magic-bar, #samyoj-magic-bar *) { box-sizing: border-box; }
 
     body {
       margin: 0;
