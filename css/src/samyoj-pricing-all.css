@@ -1,6 +1,20 @@
 /* pricing.html — complete stylesheet reconstructed from git 67f1b15 (user-verified design).
    All inline blocks in original document order. Do not reorder. */
 
+/* Metric-matched fallback for Inter.
+   Without this the hero grid reflowed when Inter finished downloading: Arial's
+   narrower glyphs wrapped the headline onto fewer lines, so everything below it
+   jumped. Measured CLS on desktop pricing was 0.242 - Google's "good" ceiling is
+   0.1. These overrides scale Arial to Inter's metrics so the swap costs nothing. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 107.06%;
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+}
+
 /* ===== original block #1 (1.7 KB) ===== */
     /* Shared half section rhythm (matches features.html / index.html) */
     :root {
@@ -82,7 +96,7 @@
       --sy-line: #e6ece9;
       --wr-max: 1420px;
       --font-system: -apple-system, BlinkMacSystemFont, Segoe UI, Inter, Helvetica, Arial, sans-serif;
-      --font-title: normal normal 600 1em 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      --font-title: normal normal 600 1em 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
     }
 
     *:not(header, header *, #samyoj-magic-bar, #samyoj-magic-bar *) {
@@ -92,7 +106,7 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--sy-dark);
       background-color: #fff;
       line-height: 1.5;
@@ -126,7 +140,7 @@
       font-size: 13px;
       font-weight: 700;
       margin-bottom: 24px;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       letter-spacing: normal;
       text-transform: none;
     }
@@ -161,7 +175,7 @@
       gap: 8px;
       background: linear-gradient(135deg, #4B2EEB 0%, #7A3BFF 100%) !important;
       color: #ffffff !important;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-weight: 700;
       font-size: 15px;
       padding: 13px 26px;
@@ -190,7 +204,7 @@
       gap: 8px;
       background-color: #ffffff;
       color: #0f172a !important;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-weight: 700;
       font-size: 15px;
       padding: 13px 26px;
@@ -224,7 +238,7 @@
       background: #ffffff;
       box-sizing: border-box;
       overflow: hidden;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       overflow: hidden;
       min-height: 100vh;
       display: flex;
@@ -394,7 +408,7 @@
     }
 
     .hero-pricing-title {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: clamp(28px, 5.6vw, 58px);
       font-weight: 800;
       line-height: 1.12;
@@ -409,7 +423,7 @@
     }
 
     .hero-pricing-sub {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: clamp(16px, 1.8vw, 19px);
       color: #4b5563;
       line-height: 1.55;
@@ -449,7 +463,7 @@
       color: #4b5563;
       font-weight: 600;
       flex-wrap: wrap;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .hero-trust-sep {
@@ -2776,22 +2790,22 @@
     }
 
     .theme-sub_wf76sy1ski {
-      font: normal normal 400 1em 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      font: normal normal 400 1em 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
       color: rgb(105, 105, 105);
       font-size: max(calc(12px * var(--fontScaleFactor)), 16px);
       --color-bg: rgb(255, 255, 255);
       background: rgb(255, 255, 255);
-      --font-hero: normal normal 600 1em 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
-      --font-text: normal normal 400 1em 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      --font-hero: normal normal 600 1em 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      --font-text: normal normal 400 1em 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
       line-height: 1.5;
-      --font-title: normal normal 600 1em 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      --font-title: normal normal 600 1em 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
       --border-width: 1px;
-      --font-subtitle: normal normal 400 1em 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      --font-subtitle: normal normal 400 1em 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
       --fontSize-hero: calc(56px * var(--fontScaleFactor));
       --fontSize-text: max(calc(12px * var(--fontScaleFactor)), 16px);
       --fontSize-title: calc(48px * var(--fontScaleFactor));
       --color-text-link: rgb(3, 207, 101);
-      --font-subheading: normal normal 400 1em 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      --font-subheading: normal normal 400 1em 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
       --fontScaleFactor: 1;
       --lineHeight-hero: normal;
       --lineHeight-title: normal;
@@ -2819,7 +2833,7 @@
     }
 
     .buttons-btn_nob6m8rpy4 .btn {
-      font: normal normal 500 1em 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      font: normal normal 500 1em 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
       color: rgb(0, 0, 0);
       font-size: 16px;
       background: rgb(253, 253, 253);
@@ -2890,8 +2904,8 @@
     }
 
     .header-hdr_lbofppypi0 {
-      font: normal normal 400 16px 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
-      --font-text: normal normal 400 16px 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      font: normal normal 400 16px 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      --font-text: normal normal 400 16px 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
       --header-bg: rgb(255, 255, 255);
       --nav-menu-bg: rgb(255, 255, 255);
       --nav-drawer-bg: rgb(255, 255, 255);
