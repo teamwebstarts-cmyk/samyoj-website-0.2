@@ -321,8 +321,8 @@
     /* ─── TWO-COLUMN MAIN LAYOUT ─── */
     .blog-main-layout {
       display: grid;
-      grid-template-columns: 1fr 300px;
-      gap: 48px; /* Increased gap for better spacing */
+      grid-template-columns: minmax(0, 1fr) 268px;
+      gap: 28px;
       align-items: start;
       margin-bottom: var(--sy-section-pad-y, clamp(20px, 4vw, 32px));
       color: var(--ink);
@@ -342,7 +342,7 @@
 
     .blog-content-area {
       min-width: 0;
-      padding-right: 24px;
+      padding-right: 18px;
       border-right: 1px solid #e2e8f0;
     }
 
@@ -757,8 +757,8 @@
     /* 4-card grid WITHIN the left content area */
     .blog-latest-left-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .blog-card {
@@ -778,7 +778,7 @@
 
     .blog-card-thumb {
       width: 100%;
-      aspect-ratio: 4/3;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
       background: #F8FAFF;
     }
@@ -803,7 +803,7 @@
 
     .blog-card-title {
       font-family: var(--font-head);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.4;
