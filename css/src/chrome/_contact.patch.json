@@ -1,0 +1,70 @@
+{
+  "replace": {
+    "0": {
+      "prelude": "body",
+      "body": "margin: 0;\r\n      padding: 0;\r\n      --wr-max: 1420px;\r\n      position: relative;\r\n      word-wrap: anywhere;\r\n      word-break: break-word;\r\n      line-height: 1.5;\r\n      --font-system: -apple-system, BlinkMacSystemFont, Segoe UI, Inter, Helvetica, Arial, sans-serif;\r\n      overflow-wrap: anywhere;\r\n      text-rendering: optimizeLegibility;\r\n      background-color: #fff;\r\n      --color-0j9q5wzxu4: rgb(35, 110, 52);\r\n      --color-19vuazmlrx: rgb(244, 194, 28);\r\n      --color-3cg413bfwq: rgb(3, 207, 101);\r\n      --color-3d8oqq7pn0: rgb(247, 247, 247);\r\n      --color-3i6zt6y015: rgb(234, 255, 212);\r\n      --color-4jixmvwln5: rgb(255, 255, 255);\r\n      --color-4quw8nw0c3: rgb(255, 255, 255);\r\n      --color-6u3ujrz93m: rgb(226, 64, 64);\r\n      --color-6x7yajbzq8: rgb(241, 255, 254);\r\n      --color-78gpl7a6pk: rgb(0, 0, 255);\r\n      --color-7e2r07l3zy: rgb(97, 180, 127);\r\n      --color-8wh7a0o1tk: rgb(193, 251, 215);\r\n      --color-98jhuztu1o: rgb(255, 255, 255);\r\n      --color-aydeg2r5l1: rgb(0, 158, 70);\r\n      --color-but7warbsy: rgb(245, 245, 245);\r\n      --color-clnscucmfv: rgb(245, 245, 245);\r\n      --color-d96et765k8: rgb(255, 255, 255);\r\n      --color-ec193fft96: rgb(245, 245, 245);\r\n      --color-fyvphquklg: rgb(43, 184, 23);\r\n      --color-h4d8xr3b5c: rgb(9, 3, 21);\r\n      --color-h6kg3sf4dy: rgb(0, 158, 70);\r\n      --color-hu5l99jqa9: rgb(216, 252, 213);\r\n      --color-i0t6osn9l8: rgb(66, 189, 97);\r\n      --color-iu4m8xz7bm: rgb(37, 211, 102);\r\n      --color-kvo1e9oddg: rgb(232, 248, 247);\r\n      --color-lmyqc39b9l: rgb(191, 246, 212);\r\n      --color-m5m75wuwcg: rgb(228, 228, 228);\r\n      --color-mj3vqzzoqr: rgb(64, 182, 94);\r\n      --color-mn62zg2f0e: rgb(31, 203, 158);\r\n      --color-n47wl2uaqz: rgb(38, 10, 10);\r\n      --color-n74cyk9sjw: rgb(48, 193, 102);\r\n      --color-o1pft3cns8: rgb(66, 184, 96);\r\n      --color-oplvrk0a1u: rgb(255, 220, 220);\r\n      --color-oy2auwq2wj: rgb(230, 255, 243);\r\n      --color-pbc0wg5aw4: rgb(225, 248, 246);\r\n      --color-pecg2paryr: rgb(252, 252, 190);\r\n      --color-pl7p7s5fxy: rgb(202, 37, 220);\r\n      --color-pm2z8ahclw: rgb(10, 62, 66);\r\n      --color-qqag09z9tx: rgb(230, 255, 232);\r\n      --color-rcold81an2: rgb(14, 169, 102);\r\n      --color-s3zw9us4rj: rgb(215, 233, 255);\r\n      --color-stv0grl7zs: rgb(255, 27, 27);\r\n      --color-tt2sijzlku: rgb(255, 255, 255);\r\n      --color-uitpwgrxcf: rgb(244, 244, 244);\r\n      --color-vtu49zc5x9: rgb(55, 115, 206);\r\n      --color-xiteay6278: rgb(255, 255, 255);\r\n      --color-xko1pcmhhx: rgb(10, 62, 66);\r\n      --color-zm0o52sbyx: rgb(185, 185, 185);\r\n      --gradient-4j5rl3o43s: linear-gradient(0deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%);\r\n      --gradient-8qt0qiqn7q: linear-gradient(45deg, rgb(116, 214, 172) 0%, rgb(0, 55, 31) 100%);\r\n      --gradient-9r0pw2mwet: linear-gradient(45deg, rgb(46, 125, 50) 0%, #495057 100%);\r\n      --gradient-amq8lxdisy: linear-gradient(45deg, rgb(217, 253, 205) 0%, rgb(247, 255, 214) 100%);\r\n      --gradient-bratipf0ig: linear-gradient(45deg, rgb(46, 125, 50) 0%, rgb(46, 125, 50) 100%);\r\n      --gradient-c346x9e8ts: linear-gradient(45deg, rgb(46, 125, 50) 0%, rgb(102, 187, 106) 100%);\r\n      --gradient-dvc81nyy1o: linear-gradient(45deg, rgb(163, 188, 213) 0%, #495057 100%);\r\n      --gradient-jqrrxq8qda: linear-gradient(45deg, rgb(35, 110, 52) 0%, rgb(35, 110, 52) 100%);\r\n      --gradient-kie94mozyx: linear-gradient(45deg, #212529 0%, rgb(46, 54, 63) 100%);\r\n      --gradient-o27yx5fkz8: linear-gradient(45deg, rgb(11, 187, 131) 0%, rgb(23, 27, 31) 100%);\r\n      --gradient-odxm5pezs4: linear-gradient(45deg, rgb(12, 173, 122) 0%, rgb(0, 36, 24) 100%);\r\n      --gradient-r1lbo5ssip: linear-gradient(45deg, rgb(191, 245, 177) 0%, rgb(225, 255, 238) 100%);\r\n      --gradient-vub2itsvad: linear-gradient(45deg, #212529 0%, rgb(112, 133, 151) 100%);\r\n      -webkit-font-smoothing: antialiased;\r\n      -moz-osx-font-smoothing: grayscale;\r\n      -webkit-text-size-adjust: 100%;"
+    },
+    "16": {
+      "prelude": "body:not(.noScript) main .umso-animated, body:not(.noScript) section .umso-animated",
+      "body": "opacity: 0;"
+    },
+    "84": {
+      "prelude": ".btn--success",
+      "body": "color: #fff !important;\r\n      background: #4B2EEB !important;"
+    },
+    "86": {
+      "prelude": ".btn--success:before",
+      "body": "top: 0;\r\n      left: 0;\r\n      right: 0;\r\n      bottom: 0;\r\n      content: '';\r\n      position: absolute;\r\n      box-shadow: 0 0 0 0 #4B2EEB3b;\r\n      border-radius: inherit;\r\n      animation-name: keyframes-buttonSuccess;\r\n      pointer-events: none;\r\n      animation-duration: 0.4s;\r\n      animation-fill-mode: both;\r\n      animation-timing-function: ease-out;"
+    },
+    "162": {
+      "prelude": ".umsoModal",
+      "body": "top: 50%;\r\n      left: 50%;\r\n      color: black;\r\n      display: block;\r\n      padding: 40px;\r\n      z-index: 10001;\r\n      position: fixed;\r\n      min-width: 500px;\r\n      transform: translate(-50%, -50%);\r\n      background: white;\r\n      box-shadow: rgba(14, 18, 22, 0.35) 0px 10px 38px -10px, rgba(14, 18, 22, 0.2) 0px 10px 20px -15px;\r\n      min-height: 300px;\r\n      overflow-y: initial !important;\r\n      border-radius: 10px;"
+    }
+  },
+  "append": [
+    {
+      "prelude": "._58ce83d8",
+      "body": "top: 0;\r\n      left: 0;\r\n      right: 0;\r\n      height: 70px;\r\n      display: flex;\r\n      z-index: 99;\r\n      position: fixed;"
+    },
+    {
+      "prelude": "._58ce83d8+section, ._58ce83d8+iframe+section",
+      "body": "padding-top: calc(var(--um-header-height) + var(--paddingTop));"
+    },
+    {
+      "prelude": "._58ce83d8 .wr",
+      "body": "height: 100%;"
+    },
+    {
+      "prelude": "._37ad9200>.wr",
+      "body": "height: 100%;"
+    },
+    {
+      "prelude": "._f4c879d8",
+      "body": "font: var(--header-fontPrimary, var(--font-system));\r\n      color: var(--color-text-secondary);\r\n      height: 100%;\r\n      display: flex;\r\n      padding: 0 20px;\r\n      z-index: 90;\r\n      position: relative;\r\n      flex-grow: 1;\r\n      background: var(--header-bg, transparent);\r\n      box-shadow: var(--header-boxShadow, none);\r\n      box-sizing: border-box;\r\n      align-items: center;\r\n      border-color: var(--header-borderColor);\r\n      border-style: solid;\r\n      border-width: var(--header-borderWidth, 0px);\r\n      border-radius: 0;\r\n      flex-direction: row;\r\n      border-top-width: 0;\r\n      border-left-width: 0;\r\n      border-right-width: 0;"
+    },
+    {
+      "prelude": "._f4c879d8>a:not(.btn)",
+      "body": "color: var(--header-textColorLink);"
+    },
+    {
+      "prelude": "._592c9c5c",
+      "body": "height: 100%;\r\n      display: flex;\r\n      position: relative;\r\n      flex-grow: 1;\r\n      align-items: center;\r\n      flex-direction: row;"
+    },
+    {
+      "prelude": "._730f12a7",
+      "body": "margin: 0;\r\n      display: flex;"
+    },
+    {
+      "prelude": "._730f12a7>a, ._730f12a7>span",
+      "body": "display: flex;\r\n      align-items: center;"
+    },
+    {
+      "prelude": "._730f12a7>a:hover, ._730f12a7>span:hover",
+      "body": "text-decoration: none;"
+    },
+    {
+      "prelude": "._58ce83d8+main",
+      "body": "padding-top: 0 !important;"
+    }
+  ]
+}
