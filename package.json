@@ -2,16 +2,25 @@
   "name": "samyoj-website",
   "version": "0.2.0",
   "private": true,
-  "description": "Samyoj marketing website (static HTML, samyoj-new-features-CRM)",
+  "description": "Samyoj marketing website (static HTML, Vercel production)",
   "scripts": {
     "dev": "serve samyoj-homepage -p 3000 --no-port-switching",
     "start": "serve samyoj-homepage -p 3000 --no-port-switching",
     "seo:audit": "node scripts/seo-audit.mjs",
     "seo:deep": "node scripts/seo-deep-audit.mjs",
-    "build:css": "esbuild samyoj-homepage/samyoj-index-main.css samyoj-homepage/samyoj-features-main.css samyoj-homepage/samyoj-pricing-all.css samyoj-homepage/samyoj-industries-all.css samyoj-homepage/samyoj-contact-main.css --minify --allow-overwrite --outdir=samyoj-homepage"
+    "build:css": "node scripts/build-css.mjs",
+    "build:chrome": "node scripts/build-chrome.mjs",
+    "verify:css": "node scripts/verify-css.mjs",
+    "verify:chrome": "node scripts/verify-chrome.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:html": "node scripts/validate-html.mjs",
+    "check:sitemap": "node scripts/sitemap-lastmod.mjs",
+    "check": "npm run verify:css && npm run verify:chrome && npm run check:links && npm run check:html && npm run seo:audit && npm run check:sitemap"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "html-validate": "^11.27.0",
+    "prettier": "^3.10.2",
     "serve": "^14.2.4",
     "sharp": "^0.35.5"
   },

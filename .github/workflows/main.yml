@@ -1,10 +1,20 @@
 name: Deploy Samyoj Website to GitHub Pages
 
+# STATUS: MIRROR ONLY — NOT PRODUCTION.
+#
+# Production is Vercel (project root: `samyoj-homepage`, config: `vercel.json`).
+# Verified 2026-12-08: https://samyoj.com/ responds with `Server: Vercel`.
+#
+# GitHub Pages cannot serve clean URLs (`/features` -> `/features.html`) without a
+# build step, and this site links ~2,500 internal URLs in clean form. Deploying
+# this artifact to Pages produces 404s on every clean URL. That is why this
+# workflow no longer runs on push: it is manual-dispatch only, kept so the Pages
+# artifact can still be generated for offline review or an emergency static mirror.
+#
+# Do not re-add a `push:` trigger unless clean URLs are removed from the site.
+
 on:
-  push:
-    branches:
-      - samyoj-new-features
-      - samyoj-new-features-CRM
+  workflow_dispatch:
 
 permissions:
   contents: read

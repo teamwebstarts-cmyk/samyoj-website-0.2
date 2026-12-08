@@ -7,3 +7,10 @@ Thumbs.db
 .env.*
 .secrets/*
 !.secrets/SETUP.md
+
+# Local-only media (515MB, 19k files) - never deploy, never track
+video/
+
+# Scratch scripts
+_*.mjs
+

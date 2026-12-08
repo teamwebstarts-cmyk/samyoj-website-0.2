@@ -1,0 +1,48 @@
+name: Quality gate
+
+# Runs the same checks you can run locally with `npm run check`.
+# Everything here is read-only: nothing deploys from this workflow.
+# Production deploys come from Vercel on push to main.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: CSS bundles match their sources
+        run: npm run verify:css
+
+      - name: Chrome stylesheets match their sources
+        run: npm run verify:chrome
+
+      - name: No broken internal links
+        run: npm run check:links
+
+      - name: HTML is structurally valid
+        run: npm run check:html
+
+      - name: No blocking SEO issues
+        run: npm run seo:audit
+
+      - name: Sitemap lastmod matches git history
+        run: npm run check:sitemap

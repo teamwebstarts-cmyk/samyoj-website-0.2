@@ -1,59 +1,125 @@
 #!/usr/bin/env node
 /**
- * Adds/updates <lastmod> in sitemap.xml from git last-commit dates. SEO plan §3.14
- * Usage: node scripts/sitemap-lastmod.mjs
+ * Syncs <lastmod> in sitemap.xml with real git commit dates.
+ *
+ * Why: a hand-stamped lastmod that does not match the file's actual last change
+ * is a lie to crawlers. Google ignores lastmod it cannot trust, and a future
+ * date (2026-12-07 on a file last touched 2026-11-12) is the fastest way to
+ * lose that trust.
+ *
+ * Rules:
+ *   - lastmod = date of the last commit that touched the HTML file
+ *   - uncommitted edits are ignored on purpose; they are not live yet
+ *   - if git has no history for a file, lastmod is dropped rather than faked
+ *   - URLs in the sitemap that map to no file are reported and left alone
+ *
+ * Usage:
+ *   node scripts/sitemap-lastmod.mjs            # report only
+ *   node scripts/sitemap-lastmod.mjs --write    # rewrite sitemap.xml
  */
 import { execSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "samyoj-homepage");
-const map = {
-  "": "index.html",
-  "features": "features.html",
-  "pricing": "pricing.html",
-  "industries": "industries.html",
-  "contact": "contact.html",
-  "blog": "blog.html",
-  "legal/privacy-policy": "legal/privacy-policy.html",
-  "legal/terms-and-conditions": "legal/terms-and-conditions.html",
-  "legal/cookie-policy": "legal/cookie-policy.html",
-  "legal/refund-cancellation-policy": "legal/refund-cancellation-policy.html",
-  "legal/acceptable-use-policy": "legal/acceptable-use-policy.html",
-};
+const HERE = dirname(fileURLToPath(import.meta.url));
+const REPO = join(HERE, "..");
+const SITE = join(REPO, "samyoj-homepage");
+const SITEMAP = join(SITE, "sitemap.xml");
+const WRITE = process.argv.includes("--write");
 
-// blog slugs auto-mapped from files
-for (const f of execSync(`git ls-files samyoj-homepage/blog`, { cwd: join(ROOT, ".."), encoding: "utf8" }).trim().split("\n")) {
-  const base = f.split("/").pop();
-  if (base.endsWith(".html") && base !== "blog-template.html") {
-    map["blog/" + base.replace(".html", "")] = f.replace("samyoj-homepage/", "");
+/** Resolve a sitemap URL path to the HTML file that serves it. */
+function fileFor(urlPath) {
+  const clean = urlPath.replace(/^\/+|\/+$/g, "");
+  const candidates = clean === ""
+    ? ["index.html"]
+    : [`${clean}.html`, `${clean}/index.html`];
+  for (const c of candidates) {
+    const abs = join(SITE, c);
+    if (existsSync(abs)) return abs;
   }
+  return null;
 }
 
-let xml = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
-let updated = 0;
-
-for (const [urlPath, file] of Object.entries(map)) {
-  const loc = `https://samyoj.com/${urlPath}`;
-  const urlBlockRe = new RegExp(`(<url>\\s*<loc>${loc.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}</loc>)([\\s\\S]*?)(</url>)`);
-  const m = xml.match(urlBlockRe);
-  if (!m) { console.warn(`skip (not found): ${loc}`); continue; }
-  let block = m[0];
-  let iso;
+/** Last commit date (YYYY-MM-DD) for a file, or null when git has no history. */
+function gitDate(abs) {
+  const rel = abs.slice(REPO.length + 1).replace(/\\/g, "/");
   try {
-    iso = execSync(`git log -1 --format=%cI -- "samyoj-homepage/${file}"`, { cwd: join(ROOT, ".."), encoding: "utf8" }).trim();
-  } catch { iso = ""; }
-  if (!iso) iso = new Date().toISOString();
-  const dateOnly = iso.slice(0, 10);
-  if (/<lastmod>/.test(block)) {
-    block = block.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${dateOnly}</lastmod>`);
-  } else {
-    block = block.replace("</url>", `<lastmod>${dateOnly}</lastmod></url>`);
+    const out = execSync(`git log -1 --format=%cs -- "${rel}"`, {
+      cwd: REPO,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return out || null;
+  } catch {
+    return null;
   }
-  xml = xml.replace(m[0], block);
-  updated++;
 }
 
-writeFileSync(join(ROOT, "sitemap.xml"), xml);
-console.log(`Updated lastmod on ${updated} URLs.`);
+const xml = readFileSync(SITEMAP, "utf8");
+const blockRe = /<url>[\s\S]*?<\/url>/g;
+const blocks = xml.match(blockRe) ?? [];
+
+if (blocks.length === 0) {
+  console.error("No <url> blocks found in sitemap.xml");
+  process.exit(1);
+}
+
+const rows = [];
+for (const block of blocks) {
+  const loc = (block.match(/<loc>([^<]+)<\/loc>/) ?? [])[1] ?? "";
+  const current = (block.match(/<lastmod>([^<]+)<\/lastmod>/) ?? [])[1] ?? null;
+  const urlPath = loc.replace(/^https?:\/\/[^/]+/, "");
+  const abs = fileFor(urlPath);
+  const real = abs ? gitDate(abs) : null;
+  rows.push({ block, loc, current, abs, real });
+}
+
+const missingFile = rows.filter((r) => !r.abs);
+const noHistory = rows.filter((r) => r.abs && !r.real);
+const stale = rows.filter((r) => r.abs && r.real && r.current !== r.real);
+const future = rows.filter(
+  (r) => r.abs && r.real && r.current && r.current > new Date().toISOString().slice(0, 10)
+);
+
+console.log(`sitemap URLs: ${rows.length}`);
+console.log(`  file not found       : ${missingFile.length}`);
+console.log(`  no git history       : ${noHistory.length}`);
+console.log(`  lastmod out of sync  : ${stale.length}`);
+console.log(`  lastmod in the future: ${future.length}`);
+
+for (const r of missingFile) console.log(`  [NO FILE] ${r.loc}`);
+for (const r of noHistory) console.log(`  [NO GIT]  ${r.loc}`);
+for (const r of stale) {
+  console.log(`  [STALE]   ${r.loc}  sitemap=${r.current ?? "none"} git=${r.real}`);
+}
+
+if (!WRITE) {
+  if (stale.length || missingFile.length || noHistory.length) {
+    console.log("\nDry run. Re-run with --write to apply.");
+  }
+  process.exit(0);
+}
+
+let next = xml;
+let changed = 0;
+for (const r of rows) {
+  if (!r.abs || !r.real) continue;
+  let updated = r.block;
+  if (/<lastmod>/.test(updated)) {
+    updated = updated.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${r.real}</lastmod>`);
+  } else {
+    updated = updated.replace("</url>", `<lastmod>${r.real}</lastmod></url>`);
+  }
+  if (updated !== r.block) {
+    next = next.replace(r.block, updated);
+    changed++;
+  }
+}
+
+if (changed) {
+  writeFileSync(SITEMAP, next);
+  console.log(`\nWrote sitemap.xml — ${changed} lastmod values updated.`);
+} else {
+  console.log("\nNothing to write; sitemap already in sync.");
+}
