@@ -15,7 +15,8 @@
     "check:links": "node scripts/check-links.mjs",
     "check:html": "node scripts/validate-html.mjs",
     "check:sitemap": "node scripts/sitemap-lastmod.mjs",
-    "check": "npm run verify:css && npm run verify:chrome && npm run check:links && npm run check:html && npm run seo:audit && npm run check:sitemap"
+    "check": "npm run verify:css && npm run verify:chrome && npm run check:links && npm run check:html && npm run seo:audit && npm run check:sitemap",
+    "fonts:fetch": "node scripts/fetch-fonts.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
