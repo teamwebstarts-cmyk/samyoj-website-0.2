@@ -41,10 +41,11 @@ html {
   background-color: #ffffff;
 }
 
-body {
-  /* Smooth page reveal upon initial load & navigation */
-  animation: syPageEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
+/* NOTE: the initial-load "page reveal" (body opacity 0 -> 1) was removed.
+   It held the whole document at opacity:0 for 260ms, and elements at opacity:0
+   are not valid LCP candidates, so it delayed LCP on every page.
+   The exit animation below still runs on internal navigation, and Chromium
+   uses native View Transitions for the enter side. */
 
 /* Page exit state triggered immediately upon clicking internal links */
 body.sy-page-exiting {
@@ -73,10 +74,11 @@ body.sy-page-exiting {
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
   .sy-hero-anim {
-    opacity: 0;
-    transform: translateY(18px);
-    animation: syHeroRise 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-    animation-delay: calc(120ms + var(--sy-hero-i, 0) * 90ms);
+    /* No opacity gate: hero text is the LCP element on some pages, and
+       opacity:0 elements are not LCP candidates. It still rises into place. */
+    transform: translateY(14px);
+    animation: syHeroRise 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    animation-delay: calc(60ms + var(--sy-hero-i, 0) * 70ms);
   }
 }
 
