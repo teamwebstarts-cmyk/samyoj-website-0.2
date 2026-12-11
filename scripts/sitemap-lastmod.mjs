@@ -75,11 +75,27 @@ for (const block of blocks) {
   rows.push({ block, loc, current, abs, real });
 }
 
+/**
+ * Today's date as YYYY-MM-DD in the machine's own timezone.
+ *
+ * This has to be local, not UTC. `git log --format=%cs` reports the commit
+ * date in the commit's own timezone, so a commit made at 00:16 IST carries the
+ * date of the next UTC day. Comparing that against a UTC "today" made every
+ * commit between midnight and 05:30 IST look like a future date, which is
+ * exactly the state --write produces and then immediately flags.
+ */
+function localToday() {
+  const now = new Date();
+  const shifted = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+  return shifted.toISOString().slice(0, 10);
+}
+
 const missingFile = rows.filter((r) => !r.abs);
 const noHistory = rows.filter((r) => r.abs && !r.real);
 const stale = rows.filter((r) => r.abs && r.real && r.current !== r.real);
+const today = localToday();
 const future = rows.filter(
-  (r) => r.abs && r.real && r.current && r.current > new Date().toISOString().slice(0, 10)
+  (r) => r.abs && r.real && r.current && r.current > today
 );
 
 console.log(`sitemap URLs: ${rows.length}`);
