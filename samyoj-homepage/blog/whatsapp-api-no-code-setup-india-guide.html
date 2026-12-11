@@ -427,19 +427,19 @@
 <h2>Think like a marketing lead, not a software shopper</h2>
 <p>Most teams search <strong>whatsapp api setup without developer</strong> when WhatsApp already drives revenue—but ops is messy. Your buyer is usually marketers. They do not want another login; they want fewer missed chats and a number that still works after Diwali campaigns.</p>
 <p>Success in 30 days is simple to say and hard to do: every inbound message has an owner within business hours, promotional sends use an <em>approved</em> template, and you can report go-live without engineering ticket without opening five apps.</p>
-<h3>Monday to Friday rhythm</h3>
-<p><strong>Monday:</strong> review weekend chats; assign overdue threads.<br>
-<strong>Tuesday:</strong> template performance—any spikes in blocks?<br>
-<strong>Wednesday:</strong> ad → WhatsApp handoff audit if you run Click-to-WhatsApp.<br>
-<strong>Thursday:</strong> train one new macro reply; retire one spammy broadcast.<br>
-<strong>Friday:</strong> leadership snapshot—chats opened, qualified, closed (definitions unchanged week to week).</p>
-<h3>Words that confuse buyers (use carefully)</h3>
+<h3>A realistic setup sequence</h3>
+<p><strong>Day 1:</strong> confirm the Meta Business Portfolio is yours and business verification is started.<br>
+<strong>Day 2:</strong> clear the number — it cannot stay live on the WhatsApp Business app if you are moving to Standard.<br>
+<strong>Day 3:</strong> connect the number, submit the display name, and wait for review rather than resubmitting.<br>
+<strong>Day 4:</strong> submit three utility templates tied to processes you already run.<br>
+<strong>Day 5:</strong> build the first reply and the routing rule, then send yourself a real test conversation.</p>
+<h3>Terms worth getting right</h3>
 <ul>
-<li><strong>BSP</strong> vs <strong>Tech Provider</strong>—verify on Meta’s partner directory; Samyoj is a Tech Provider today.</li>
-<li><strong>Coexistence</strong>—keep Business App + API; eligibility is Meta’s call.</li>
-<li><strong>Quality rating</strong>—not the same as star reviews; it affects sending limits.</li>
+<li><strong>Embedded signup</strong>—Meta's in-product flow for connecting a number without building OAuth yourself.</li>
+<li><strong>Display name review</strong>—the approval step that most often delays a launch.</li>
+<li><strong>Coexistence</strong>—keeping the Business App and the API on one number; eligibility is Meta's call.</li>
 </ul>
-<p>When you are ready, start the <a href="https://app.samyoj.com/">14-day Launch trial</a> and keep this page open as your operating manual—not a one-time read.</p>
+<p>Start the <a href="https://app.samyoj.com/">14-day Launch trial</a> and work the sequence in order — most stalls come from skipping a step, not from missing code.</p>
 
 
 <section><h2>Day-by-day: first 14 days on WhatsApp API (no developer)</h2>
@@ -459,17 +459,13 @@
 <p>You need engineering if you want custom warehouse logic, a proprietary scoring model inside your ERP, or bi-directional sync with a database Samyoj does not integrate today. You do <em>not</em> need engineering to answer chats, tag leads, send approved templates, or run Samyoj automations on supported paths.</p>
 </section>
 
-<section class="onboard-faq"><h2>Extra questions teams ask in week one</h2>
-<details><summary>How long does WhatsApp API onboarding take?</summary><p>Meta and your provider control the clock. A clean Standard signup can finish in a day; display-name or portfolio issues can add a week. Coexistence depends on Meta eligibility—not a promise from any vendor.</p></details>
-<details><summary>Do I lose my WhatsApp Business App chats?</summary><p>On Standard Cloud API registration, the same number usually leaves the mobile app. On Coexistence, the app can stay—read Meta’s current coexistence docs before you promise staff anything.</p></details>
-<details><summary>What is the first template I should submit?</summary><p>A utility template tied to a real process you already run—order update, appointment confirmation, or payment receipt. Marketing templates should wait until utility is approved and quality rating is stable.</p></details>
-<details><summary>How does Samyoj pricing work with Meta?</summary><p>Public plans: Launch trial (₹0), Instagram (₹699/mo), WhatsApp (₹799/mo, 3 numbers), and Multi-channel (₹1,499/mo, 5 numbers) with separate AI chat, image, and calling allowances. Meta WhatsApp fees apply only to WhatsApp plans and bill at actuals — confirm on <a href="../pricing">pricing</a>.</p></details>
-<details><summary>Can I run Click-to-WhatsApp ads on day one?</summary><p>Only if the number is active, billing works, agents reply fast, and you can track leads in one CRM workspace. Slow replies waste ad spend more than slow SEO.</p></details>
-<details><summary>What is a Meta Tech Provider?</summary><p>A partner track for software built on the WhatsApp Cloud API. Samyoj is a Meta Tech Provider for the WhatsApp Business Platform. Tech Provider and Business Solution Provider are different partner categories.</p></details>
-<details><summary>How do I collect opt-in for broadcasts?</summary><p>Checkbox at checkout, keyword opt-in, or signed form at events—document the wording. Never buy phone lists.</p></details>
-<details><summary>What happens at the 250-recipient limit?</summary><p>Many new portfolios start around 250 unique recipients per rolling 24 hours. Plan campaigns accordingly; scaling requires Meta’s quality and verification path.</p></details>
-<details><summary>Should I connect Instagram on day one?</summary><p>Only if someone will answer Instagram daily. Otherwise master WhatsApp on the ₹799 plan first.</p></details>
-<details><summary>Where do I get official policy updates?</summary><p><a href="https://developers.facebook.com/docs/whatsapp" target="_blank" rel="noopener noreferrer">Meta WhatsApp documentation</a> and WhatsApp Business Terms—blogs summarize; Meta decides.</p></details>
+<section class="onboard-faq"><h2>What no-code setup can and cannot do for you</h2>
+<details><summary>Can I really connect WhatsApp without a developer?</summary><p>Yes, for the standard path. Meta's embedded signup and a no-code builder cover number connection, template submission and basic flows. You will still need someone comfortable following instructions carefully — the failure mode is a wrong detail, not missing code.</p></details>
+<details><summary>What breaks first in a no-code setup?</summary><p>Usually the Meta Business Portfolio. A portfolio that already exists under a different admin, or a number that is still active on the WhatsApp Business app, causes more stalls than any builder limitation.</p></details>
+<details><summary>Do I need my own Meta Business Portfolio?</summary><p>Yes. The portfolio should be yours, with your business verification, even when a vendor helps you set it up. If the portfolio sits under the vendor, you lose leverage later.</p></details>
+<details><summary>How long does no-code setup take?</summary><p>A clean signup can complete in a day. Display-name review, business verification or a number-portfolio conflict can each add several days. Plan for a week and be pleased when it is faster.</p></details>
+<details><summary>What genuinely needs code?</summary><p>Deep custom integrations — a bespoke ERP, unusual webhook logic, or data syncs your builder does not support natively. Start no-code, and only write code when a specific requirement proves it necessary.</p></details>
+<details><summary>Can I move to a developer later without starting over?</summary><p>Yes. The number and templates live in your portfolio, so a later migration keeps them. Building no-code first does not lock you out of a custom build.</p></details>
 </section>
 <p class="blog-sources"><strong>Primary sources:</strong>
 <a href="https://developers.facebook.com/docs/whatsapp" rel="noopener noreferrer" target="_blank">Meta WhatsApp Business Platform documentation</a>,
