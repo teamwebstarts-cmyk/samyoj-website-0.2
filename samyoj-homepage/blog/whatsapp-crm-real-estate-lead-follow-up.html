@@ -273,7 +273,42 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
 <div class="b2-note ok"><p><strong>Good fit:</strong> small and mid-sized property teams that already get enquiries through WhatsApp, Instagram, Facebook or Meta ads and need a cleaner handoff system.</p></div>
 <h2 id="checklist">Implementation checklist</h2><ul class="b2-check"><li>Create one shared source of truth for all WhatsApp property leads.</li><li>Define mandatory fields: locality, budget, property type, timeline and visit preference.</li><li>Route by project or geography, not by whoever is online first.</li><li>Use a site-visit confirmation template with map link and agent name.</li><li>Set follow-up rules for no-reply, brochure-sent, visit-booked and visited leads.</li><li>Review lost leads weekly and update qualification rules.</li></ul>
 <h2 id="faq">FAQs</h2><details class="b2-faq"><summary>Can a real estate agent use the normal WhatsApp Business app?</summary><p>Yes, a solo agent can start there. The problem appears when multiple agents handle the same number, leads come from several channels, and management needs visibility into response time, stage and ownership.</p></details><details class="b2-faq"><summary>Should every property lead get an automatic reply?</summary><p>Every lead should receive a fast acknowledgement, but not every conversation should be fully automated. High-value, negotiation-heavy or confused leads should move quickly to a human agent.</p></details><details class="b2-faq"><summary>What is the most important field to capture?</summary><p>Budget and buying timeline together are the strongest first filter. Location matters too, but a person with no timeline is usually a nurture lead, not an urgent sales call.</p></details>
-<section class="b2-cta"><div><h2>Turn property enquiries into trackable site visits</h2><p>Use Samyoj to capture WhatsApp, Instagram and Facebook leads in one CRM workspace, then assign and follow up without screenshots.</p></div><a class="b2-btn" href="../industries">Explore industry workflows</a></section>
+<section id="kpis"><h2>The three numbers that tell you if this works</h2>
+<p>There is no published benchmark for Indian property enquiries that I would trust, and any article quoting one is guessing. So compute your own. Three numbers, taken from your CRM, tell you more than any industry average.</p>
+<h3>1. First response time</h3>
+<p>Take the timestamp on the enquiry and the timestamp on the first outbound reply, subtract, and average the last thirty leads by source. Split it by source — portal, click-to-WhatsApp ad, Instagram DM, walk-in. The gap between sources is usually the interesting finding, not the average.</p>
+<h3>2. Enquiry to site visit rate</h3>
+<p>Count leads that reached a scheduled site visit, divide by total enquiries in the same period. Do it per source and per agent. A team-wide number hides the fact that one source converts and another only fills the pipeline.</p>
+<h3>3. Follow-ups before a decision</h3>
+<p>Count how many outbound attempts a lead received before they either booked, said no, or went silent. If most leads stop receiving contact after two attempts, your follow-up rule is the bottleneck, not lead quality. This is the number most teams never look at, and it is usually the cheapest one to fix.</p>
+<p>Review all three monthly. If response time drops and the visit rate does not move, the problem is qualification, not speed.</p>
+<p>Two more things worth recording, because they explain the three numbers when they go wrong. <strong>Source mix:</strong> note what share of enquiries came from each source that month. A month where portal volume collapsed will look like a conversion problem when it is really a demand problem. <strong>Agent load:</strong> note how many active leads each agent carried. One agent holding forty open enquiries will show a bad response time no matter how good the workflow is.</p>
+<p>Keep the review to fifteen minutes and the same three numbers every month. A dashboard nobody reads is worse than a spreadsheet somebody updates, because it creates the impression that measurement is happening.</p>
+</section>
+
+<section id="compliance"><h2>Compliance notes for property enquiries</h2>
+<p>Property marketing attracts more regulatory attention than most industries, and messaging is the visible part of it. A few habits keep the workflow clean.</p>
+<ul>
+<li><strong>Keep the consent record next to the lead.</strong> If someone enquired through a portal form or a click-to-WhatsApp ad, store what they agreed to and when. If a customer later asks why they received a message, you should be able to answer from the CRM rather than from memory.</li>
+<li><strong>Respect a stop request immediately.</strong> A "not interested, stop messaging" reply is an opt-out, not a negotiation opening. Route it to a suppression action, not to an agent's judgement.</li>
+<li><strong>Do not promise outcomes.</strong> No message should imply a guaranteed approval, a guaranteed price, or a guaranteed site visit slot. State what you can confirm and when.</li>
+<li><strong>Keep the project details dated.</strong> Prices, availability and possession timelines change. A template that hard-codes a price will eventually send a wrong one.</li>
+</ul>
+<p>None of this is legal advice, and RERA and state-level requirements vary. Have your own compliance contact review the message set before you scale it.</p>
+</section>
+
+<section><h2>Which Samyoj plan fits a property team</h2>
+<p>Most property teams start WhatsApp-only and move to Multi-channel when Instagram enquiries become a real share of the pipeline. The plan difference matters less than the number of seats.</p>
+<ul>
+<li><strong>WhatsApp — ₹799/month.</strong> 5 seats, 3 WhatsApp numbers, 10,000 contacts, 500 AI chat credits, 15 minutes of AI calling. This covers a typical site team: one number for the project, one for resale, one spare.</li>
+<li><strong>Multi-Channel — ₹1,499/month.</strong> 5 seats, 5 numbers, 1,500 AI chat credits, 10 workflows, 30 minutes of AI calling, plus Instagram and Facebook inboxes. Worth it once you are running Instagram ads against the same project.</li>
+<li><strong>Instagram — ₹699/month.</strong> 3 seats, 300 AI chat credits. Only sensible if Instagram is your entire channel, which for property it rarely is.</li>
+</ul>
+<p>All prices exclude 18% GST, and Meta's per-message charges are billed at actuals with no markup from us. The 14-day Launch trial gives you 1 seat, 1 number and 25 AI credits — enough to test the first two stages of the workflow on real leads before you commit.</p>
+</section>
+
+<section class="b2-cta"><div><h2>Turn property enquiries into trackable site visits</h2>
+<p>Use Samyoj to capture WhatsApp, Instagram and Facebook leads in one CRM workspace, then assign and follow up without screenshots.</p></div><a class="b2-btn" href="../industries">Explore industry workflows</a></section>
 <div class="b2-related"><a href="../blog-industry-workflows"><span>Series</span>All industry workflow guides</a><a href="measure-lead-response-time-crm"><span>Related</span>Measure lead response time</a><a href="whatsapp-crm-small-teams-india-guide"><span>Guide</span>WhatsApp CRM for small teams</a><a href="../pricing"><span>Next</span>Compare Samyoj plans</a></div>
 
 <p class="b2-disclaimer">This article gives workflow guidance. It does not replace legal, financial or property advisory checks.</p>
@@ -285,10 +320,10 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
 <a href="#workflow">Five-stage workflow</a><br>
 <a href="#planner">Routing planner</a><br>
 <a href="#samyoj">Where Samyoj fits</a><br>
-<a href="#checklist">Checklist</a><br>
+<a href="#checklist">Checklist</a><br><a href="#kpis">The three numbers</a><br><a href="#compliance">Compliance notes</a><br>
 <a href="#faq">FAQs</a><br>
 </div>
-      <div class="box"><h4>Try Samyoj</h4><p>Need a shared inbox for property leads?</p><a class="btn" href="../features">See features</a></div>
+      <div class="box"><h4>Try Samyoj</h4><p>Need dedicated WhatsApp and Instagram inboxes for property leads?</p><a class="btn" href="../features">See features</a></div>
     </aside>
   </div>
 </main>

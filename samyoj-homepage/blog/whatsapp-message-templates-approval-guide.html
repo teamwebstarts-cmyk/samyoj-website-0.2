@@ -381,7 +381,11 @@
               <div class="blog-toc-title">In this article</div>
                             <ul class="blog-toc-list">
                 <li><a href="#categories">Template categories Meta uses</a></li>
-                <li><a href="#common-rejections">Common rejection reasons</a></li>
+                <li><a href="#common-rejections">Template rejected? Start here</a></li>
+                <li><a href="#twelve-reasons">The twelve rejection reasons</a></li>
+                <li><a href="#template-states">Rejected, paused or disabled</a></li>
+                <li><a href="#resubmit">Editing and resubmitting</a></li>
+                <li><a href="#prevention">Prevention checklist</a></li>
                 <li><a href="#writing-rules">Writing templates that survive review</a></li>
                 <li><a href="#operational-workflow">Operational workflow for teams</a></li>
                 <li><a href="#samyoj-notes">Using templates inside Samyoj</a></li>
@@ -394,13 +398,94 @@
             <!-- Article Body -->
 <section id="categories"><h2>Template categories Meta uses</h2>
 <p>Outbound business-initiated messages generally require <strong>approved templates</strong>. Categories (marketing, utility, authentication, service) affect pricing and policy. Definitions live in Meta’s template documentation—do not guess category to save money; miscategorization can pause the WABA.</p></section>
-<section id="common-rejections"><h2>Common rejection reasons</h2>
+<section id="common-rejections"><h2>Template rejected? Start here</h2>
+<p>Read the rejection reason before you touch the wording. Meta names a category of problem, not a sentence, and the fix is usually structural: the template was filed under the wrong category, a variable arrived without context around it, or the copy promoted something inside a message that was supposed to be transactional.</p>
+<p>Work down this list in order and stop at the first line that matches.</p>
+<ol>
+<li><strong>Status is Rejected and the reason mentions content.</strong> Rewrite the body, keep the structure. The twelve reasons below cover almost all of it.</li>
+<li><strong>Status is Paused.</strong> The template passed review and something at send time broke it — a quality rating drop, a variable that failed to resolve, or a policy flag on the account. Fix the send, not the template.</li>
+<li><strong>Status is Disabled.</strong> Meta has withdrawn it. You cannot resubmit under the same name. Create a new template and retire the old one.</li>
+<li><strong>Status sits Pending for more than a day.</strong> Do not resubmit identical text. Change the part most likely to be the problem — usually the category or a variable — and submit the corrected version.</li>
+</ol>
+<p>If the reason is blank or generic, treat it as a content problem and rewrite. Resubmitting the same text unchanged is the most common way teams lose a working day.</p></section>
+
+<section id="twelve-reasons"><h2>The twelve reasons templates get rejected</h2>
+<p>These are the patterns reviewers actually flag. Most rejections are one of the first four.</p>
+
+<h3>1. Promotional copy inside a utility template</h3>
+<p>Utility templates confirm something the customer already started: an order, an appointment, a payment, a delivery. The moment you add "and get 10% off your next order", it stops being utility. File it as marketing, or cut the promotion and keep the transaction clean.</p>
+
+<h3>2. A variable with no context around it</h3>
+<p><code>Hi {{1}}, your order {{2}} is ready</code> reads fine to a machine and badly to a reviewer, because nothing tells them what {{2}} contains. Surround every variable with words that describe it: "your order number {{2}} is ready for pickup".</p>
+
+<h3>3. Missing or malformed sample values</h3>
+<p>Meta asks for example content when you submit. A sample that is empty, contains placeholder text like "sample", or looks nothing like the real value will stall the review. Use a realistic example — a real order format, a real date format, a real amount.</p>
+
+<h3>4. No opt-in context for a marketing template</h3>
+<p>Marketing templates need a clear path back to how the person agreed to hear from you, plus a way out. If the message reads like it arrived from nowhere, it gets rejected. Keep the opt-out line short and visible.</p>
+
+<h3>5. Grammar and formatting that changes the meaning</h3>
+<p>Broken punctuation, stray brackets, or a sentence that runs into the variable can flip the meaning of a transactional message. Read the rendered preview, not the editor. If the preview looks wrong, the template is wrong.</p>
+
+<h3>6. Prohibited goods or claims</h3>
+<p>Certain categories are restricted or banned outright, and health, finance and supplement claims get extra scrutiny. A template promising a medical outcome or a guaranteed return will be rejected regardless of how the category is filed.</p>
+
+<h3>7. Manufactured urgency</h3>
+<p>"Last chance", "expires in 10 minutes", "only 2 left" — when the deadline is not real, reviewers treat it as pressure tactics. Real deadlines tied to a real event are fine. Invented ones are not.</p>
+
+<h3>8. A duplicate of a template you already have</h3>
+<p>Submitting the same body under a second name does not create a second approval. It creates a maintenance problem and sometimes a rejection for duplication. Version the existing template instead.</p>
+
+<h3>9. Language mismatch</h3>
+<p>If you declare the template as Hindi and the body is Hinglish, or the sample values are in a different script from the body, the review stalls. Declare what the message actually is, and submit separate templates per language rather than mixing scripts in one.</p>
+
+<h3>10. A broken or shortened URL</h3>
+<p>Link shorteners are a common rejection. The domain in the template should match the verified business, and the link should resolve when a reviewer clicks it. Test it in a private window before you submit.</p>
+
+<h3>11. A phone number or contact detail in the body</h3>
+<p>Asking the customer to call a number or reply off-platform inside a business-initiated message is treated as an attempt to move the conversation outside the channel. Put the call to action in the flow, not the text.</p>
+
+<h3>12. A category chosen to save money, not to describe the message</h3>
+<p>Filing a promotion as utility to pay less is the most expensive mistake on this list. It gets rejected, and repeated miscategorisation puts the whole number at risk. Choose the category that describes the message honestly.</p>
+</section>
+
+<section id="template-states"><h2>Rejected, paused and disabled are three different states</h2>
+<p>Teams use these words interchangeably and then apply the wrong fix. They are not the same event.</p>
+<div style="overflow-x:auto; margin:24px 0;"><table style="width:100%; border-collapse:collapse; text-align:left; font-size:15px; min-width:560px;">
+<thead><tr><th scope="col" style="padding:12px 14px; background:#f1f5f9; border-bottom:1px solid #e2e8f0;">State</th><th scope="col" style="padding:12px 14px; background:#f1f5f9; border-bottom:1px solid #e2e8f0;">What happened</th><th scope="col" style="padding:12px 14px; background:#f1f5f9; border-bottom:1px solid #e2e8f0;">What to do</th></tr></thead>
+<tbody>
+<tr><td style="padding:12px 14px; border-bottom:1px solid #e2e8f0;"><strong>Rejected</strong></td><td style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">Review did not pass. The template was never usable.</td><td style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">Edit the body or the category, then resubmit. The name stays.</td></tr>
+<tr><td style="padding:12px 14px; border-bottom:1px solid #e2e8f0;"><strong>Paused</strong></td><td style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">It passed, then something at send time or on the account caused a stop.</td><td style="padding:12px 14px; border-bottom:1px solid #e2e8f0;">Check quality rating, variable resolution and account status. Fix the cause, then resume.</td></tr>
+<tr><td style="padding:12px 14px;"><strong>Disabled</strong></td><td style="padding:12px 14px;">Meta withdrew it, usually after repeated policy problems.</td><td style="padding:12px 14px;">Build a new template. The disabled one does not come back.</td></tr>
+</tbody>
+</table></div>
+<p>A paused template is not a rejection, and treating it as one sends teams into rewriting copy that was already approved. Check the state before you edit anything.</p>
+</section>
+
+<section id="resubmit"><h2>How to edit and resubmit without losing the template</h2>
+<p>Small edits — a typo, a sample value — sometimes go through without a fresh review. A changed body almost always means a new review. Plan for that.</p>
 <ul>
-<li>Promotional language in a utility template.</li>
-<li>Missing opt-out language where required for marketing.</li>
-<li>Variable placeholders without sample values.</li>
-<li>URL shorteners or mismatched domains vs verified business.</li>
-</ul></section>
+<li><strong>Keep the old version live until the new one passes.</strong> A rejected replacement should not take a working message offline.</li>
+<li><strong>Change one thing at a time.</strong> If you rewrite the category, the body and the samples together and it is rejected again, you have learned nothing about which change caused it.</li>
+<li><strong>Write the rejection reason into the template name.</strong> Something like <code>order_ready_v3_utility</code> tells the next person what was already tried.</li>
+<li><strong>Retire rather than delete.</strong> Keeping the failed version around stops someone rebuilding the same rejected text six weeks later.</li>
+</ul>
+<p>If two attempts fail on the same template, stop editing and read Meta's rejection reason against the twelve reasons above. The third attempt is usually the one that works, and it works because the category was finally right.</p>
+</section>
+
+<section id="prevention"><h2>Prevention checklist before you hit submit</h2>
+<ul>
+<li>Does the category describe what the message does, not what it costs?</li>
+<li>Does every variable have words around it that explain what it holds?</li>
+<li>Are the sample values realistic and in the same language as the body?</li>
+<li>Does the rendered preview read correctly with no stray brackets?</li>
+<li>Is there an opt-out line on anything promotional?</li>
+<li>Does the link resolve, and does the domain match your verified business?</li>
+<li>Is there any urgency claim you could not defend to a customer?</li>
+<li>Is this a duplicate of a template you already run?</li>
+</ul>
+<p>Eight questions, about two minutes. It catches the majority of what gets rejected, and it costs far less than a day of resubmission.</p>
+</section>
 <section id="writing-rules"><h2>Writing templates that survive review</h2>
 <p>Write the customer-facing text first, then map to category. Keep one clear CTA. For India, English and Hindi templates may need parallel approval if you send both—check current Meta language support for your WABA.</p></section>
 <section id="operational-workflow"><h2>Operational workflow for teams</h2>
