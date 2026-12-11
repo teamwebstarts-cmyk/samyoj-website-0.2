@@ -30,7 +30,7 @@ const STRICT = ARGS.has("--strict");
 const SHOW_ALL = ARGS.has("--all");
 const AS_JSON = ARGS.has("--json");
 
-const SKIP_DIRS = new Set(["images", "New images", "New-images", "doc", "node_modules", "legal", "favicon_io"]);
+const SKIP_DIRS = new Set(["images", "New images", "New-images", "doc", "node_modules", "favicon_io"]);
 const SKIP_FILES = new Set(["nav-component.html", "new_nav.html", "samyoj-hero.html", "blog-template.html"]);
 
 // This site is English-only. A self-referencing hreflang="en" on every page is

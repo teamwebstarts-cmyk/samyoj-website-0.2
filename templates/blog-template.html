@@ -16,14 +16,58 @@
   <title>{{ARTICLE_TITLE}} | Samyoj Blog</title>
   <meta name="description" content="{{ARTICLE_EXCERPT}}">
   <meta name="keywords" content="{{ARTICLE_KEYWORDS}}">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://samyoj.com/blog/{{ARTICLE_SLUG}}" />
+  <meta name="author" content="Samyoj Team">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://samyoj.com/#organization",
+        "name": "Samyoj",
+        "url": "https://samyoj.com/",
+        "logo": "https://samyoj.com/images/og/index-og.png"
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "{{ARTICLE_TITLE}}",
+        "description": "{{ARTICLE_EXCERPT}}",
+        "datePublished": "{{PUBLISH_DATE}}",
+        "dateModified": "{{PUBLISH_DATE}}",
+        "inLanguage": "en-IN",
+        "author": { "@type": "Organization", "name": "Samyoj Team" },
+        "publisher": { "@id": "https://samyoj.com/#organization" },
+        "image": "https://samyoj.com/images/{{FEATURED_IMAGE_FILENAME}}",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://samyoj.com/blog/{{ARTICLE_SLUG}}"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://samyoj.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://samyoj.com/blog" },
+          { "@type": "ListItem", "position": 3, "name": "{{ARTICLE_TITLE}}", "item": "https://samyoj.com/blog/{{ARTICLE_SLUG}}" }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://samyoj.com/blog/{{ARTICLE_SLUG}}" />
   <meta property="og:title" content="{{ARTICLE_TITLE}}" />
   <meta property="og:description" content="{{ARTICLE_EXCERPT}}" />
   <meta property="og:image" content="https://samyoj.com/images/{{FEATURED_IMAGE_FILENAME}}" />
+  <meta property="og:image:alt" content="{{ARTICLE_TITLE}}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Samyoj" />
+  <meta property="og:locale" content="en_IN" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ARTICLE_TITLE}}" />
@@ -382,7 +426,7 @@
             <h3 class="sidebar-widget-title">Related Articles</h3>
             <div class="related-list">
               <!-- Related Article Item 1 -->
-              <a href="whatsapp-automation-workflows" class="related-item">
+              <a href="whatsapp-automation-examples" class="related-item">
                 <img src="../images/blog_automation_robot_3d.webp" alt="Automation" class="related-thumb" decoding="async" />
                 <div class="related-info">
                   <span class="related-cat">AUTOMATION</span>
@@ -391,7 +435,7 @@
                 </div>
               </a>
               <!-- Related Article Item 2 -->
-              <a href="ai-agents-customer-support" class="related-item">
+              <a href="ai-agents-in-whatsapp" class="related-item">
                 <img src="../images/blog_ai_agent_3d.webp" alt="AI Agent" class="related-thumb" decoding="async" />
                 <div class="related-info">
                   <span class="related-cat">AI &amp; CHATBOTS</span>
@@ -400,7 +444,7 @@
                 </div>
               </a>
               <!-- Related Article Item 3 -->
-              <a href="samyoj-june-2026-product-roundup" class="related-item">
+              <a href="what-is-whatsapp-crm" class="related-item">
                 <img src="../images/blog_gift_box_3d.webp" alt="Roundup" class="related-thumb" decoding="async" />
                 <div class="related-info">
                   <span class="related-cat">PRODUCT UPDATES</span>
