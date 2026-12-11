@@ -4,7 +4,7 @@
 
 ## What Samyoj Does
 
-- **Unified omnichannel inbox**: WhatsApp, Instagram DMs and Facebook Messenger in one shared team inbox.
+- **Dedicated channel inboxes**: WhatsApp, Instagram and Facebook inboxes in one CRM workspace.
 - **AI lead qualification**: AI agents respond and qualify leads 24/7, scoring and routing them in the CRM pipeline.
 - **Automated follow-up sequences**: Timed, behavior-triggered follow-ups across channels.
 - **Official WhatsApp Business API access**: Verified business profile, template messaging, broadcasts, catalogs, and Click-to-WhatsApp Ads integration — delivered via Meta Cloud API as a Tech Provider.
