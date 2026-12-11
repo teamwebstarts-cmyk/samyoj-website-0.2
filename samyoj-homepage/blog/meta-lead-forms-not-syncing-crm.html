@@ -189,7 +189,7 @@
       "description": "A Facebook or Instagram lead form can collect a submission while the CRM stays empty. Check access, page ownership, form selection, connection health, and test records in a reliable order.",
       "image": "https://samyoj.com/images/blog_integrations_3d.webp",
       "datePublished": "2026-10-30",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-11",
       "inLanguage": "en-IN",
       "author": {
         "@type": "Organization",
@@ -349,7 +349,7 @@
                   Samyoj Team
 
                 </div>
-                <div class="blog-author-date">October 30, 2026 · 4 min read</div>
+                <div class="blog-author-date">Updated December 11, 2026 · 9 min read</div>
               </div>
             </div>
 
@@ -377,6 +377,10 @@
                 <li><a href="#section-1">Confirm where the lead was created</a></li>
                 <li><a href="#section-2">Check access and page permissions</a></li>
                 <li><a href="#section-3">Test the full handoff</a></li>
+                <li><a href="#section-5">The five places a lead goes missing</a></li>
+                <li><a href="#section-6">What a healthy handoff looks like</a></li>
+                <li><a href="#section-7">Duplicates: the quiet failure</a></li>
+                <li><a href="#section-8">What to check every week</a></li>
                 <li><a href="#section-4">Build a failure-safe routine</a></li>
               </ul>
             </div>
@@ -399,6 +403,49 @@
 <p>Submit a new test form and note the time. Check the source lead, the integration log, and the CRM record in sequence. This isolates the failure: if Meta has no record, inspect the form; if Meta has it but the integration log does not, inspect access or delivery; if the integration received it but the CRM did not, inspect field mapping, duplicate rules, and validation errors.</p>
 <p>Watch for mismatched phone formats, required CRM fields that the form does not collect, and duplicate rules that silently update an older contact instead of creating a visible new row. A “successful” sync can therefore still look like a missing lead. Search by email and phone before concluding that the record was lost.</p>
 <p>Keep the test narrow. Change one setting at a time and write down the result. Rebuilding the integration before collecting evidence can remove useful logs and create duplicate connections.</p></section>
+<section id="section-5"><h2>The five places a Meta lead actually goes missing</h2>
+<p>Every lost lead I have traced fell into one of five buckets. Naming them shortens the search, because each one has a different fix and a different owner.</p>
+<h3>1. The form was never submitted</h3>
+<p>A click on the ad, a form view, and a completed submission are three different events. Meta's own lead export is the source of truth here. If the submission is not in Meta, nothing downstream can be fixed — the problem is the form or the ad, not the CRM.</p>
+<h3>2. The form is on a Page nobody connected</h3>
+<p>Businesses with several Pages, or with a Page created recently for a new brand, often connect one and assume all forms flow. Forms belong to a Page. A new form on an unconnected Page will collect leads into Meta and never send them anywhere.</p>
+<h3>3. The connection was authorised by someone who left</h3>
+<p>Integrations inherit the access of whoever approved them. When that person's role changes or their account is deactivated, the pull can fail silently while the ad keeps spending. This is the most expensive failure on the list because it looks like a demand problem.</p>
+<h3>4. The CRM rejected the record</h3>
+<p>The lead arrived and the CRM refused it: a required field the form did not collect, a phone format the validation rejects, or a duplicate rule that merged the record into an existing contact and sent no notification. Nothing is broken in the integration; the receiving system made a decision nobody watched.</p>
+<h3>5. The lead arrived and nobody was told</h3>
+<p>The record exists, the data is correct, and no one was assigned. This is the most common one, and the only one that is purely a workflow problem. If nobody owns the lead, "syncing" is technically true and commercially useless.</p>
+</section>
+
+<section id="section-6"><h2>What a healthy handoff looks like</h2>
+<p>You do not need to read Meta's API documentation to verify a handoff, but you do need to know what a complete record contains. A lead that arrives with only a name and a phone number is a partial record, and partial records are where follow-up breaks.</p>
+<ul>
+<li><strong>Identity:</strong> name and phone, in the format your CRM expects. Phone format mismatches are the single most common reason a valid lead fails validation.</li>
+<li><strong>Source context:</strong> which form, which campaign, which ad. Without this you cannot tell a high-intent enquiry from a broad-reach one, and you cannot report on anything.</li>
+<li><strong>Timestamp:</strong> when the person submitted, not when the record was created. The gap between the two is your sync latency, and it is worth knowing.</li>
+<li><strong>The answers they actually gave:</strong> custom questions on the form are the qualification data. If those fields are dropped, your team starts every call from zero.</li>
+<li><strong>Consent:</strong> what the person agreed to when they submitted. Store it with the record, because a WhatsApp message sent later needs to be defensible.</li>
+</ul>
+<p>Run one test submission with every field filled in, then check the CRM record against the form. If a field is missing, the mapping is incomplete — fix it before you spend another rupee on the campaign.</p>
+</section>
+
+<section id="section-7"><h2>Duplicates: the quiet failure</h2>
+<p>A duplicate rule that merges silently is worse than no rule at all, because it makes the lead disappear from the new-lead queue while leaving a record behind that nobody is watching.</p>
+<p>Decide the rule before you connect anything. Match on phone number, normalised to the last ten digits, because that is the field that is actually stable. Names vary in spelling, emails are often blank on lead forms, and city fields are inconsistent. Phone is the only reliable key.</p>
+<p>Then decide what happens on a match: merge and append the new answers, merge and notify an owner, or create a separate enquiry against the same contact. For most sales teams the second option is right — the person is one contact, but the enquiry is a new event that somebody needs to act on. Merging without a notification is how a returning buyer gets ignored.</p>
+</section>
+
+<section id="section-8"><h2>What to check every week</h2>
+<p>Five minutes a week prevents the failure that costs a month of pipeline.</p>
+<ul>
+<li><strong>Compare counts.</strong> Meta's lead count for the week against the CRM's new records for the same period and the same form. A gap of more than a couple of records is a signal, not a rounding error.</li>
+<li><strong>Check the connection status.</strong> Open the integration settings and confirm it still shows as connected, with the right Page and the right form list.</li>
+<li><strong>Look at the oldest unassigned lead.</strong> If it is more than an hour old during working hours, assignment is broken.</li>
+<li><strong>Read one transcript.</strong> Pick a lead from the week and read what actually happened after it arrived. Numbers tell you whether the pipe is connected; transcripts tell you whether anyone is using it.</li>
+</ul>
+<p>Put it in a calendar with a named owner. A weekly check that belongs to everyone is a weekly check that happens twice and then stops.</p>
+</section>
+
 <section id="section-4"><h2>Build a failure-safe routine</h2>
 <p>After the fix, assign an owner to review recent form leads on a schedule and compare a small sample against CRM records. Set an internal alert for a connection failure or a period with no deliveries only if your campaign normally receives submissions; a quiet campaign is not automatically a broken integration.</p>
 <ul><li>Keep the Page, form, and integration owner documented.</li><li>Recheck access after staff or agency changes.</li><li>Record test outcomes and the last known successful sync.</li><li>Use a manual export only as a controlled temporary fallback, with access limited to the right team.</li></ul>
