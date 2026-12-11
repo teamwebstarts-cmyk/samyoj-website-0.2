@@ -7,8 +7,9 @@
  */
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("../samyoj-homepage", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const ROOT = fileURLToPath(new URL("../samyoj-homepage", import.meta.url));
 const SITE = "https://samyoj.com";
 const SKIP_FILES = ["nav-component.html", "new_nav.html", "samyoj-hero.html", "blog-template.html"];
 const pages = [];
