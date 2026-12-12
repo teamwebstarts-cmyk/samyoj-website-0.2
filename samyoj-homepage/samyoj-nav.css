@@ -636,8 +636,16 @@ body:has(#samyoj-magic-bar) #um-header-banner {
   border: 0 !important;
 }
 
+/* Umso's inner nav container is width:100% with 20px side padding, but it ships
+   as content-box, so the padding is added on top of the full width and the bar
+   overflows its own parent by 40px. On desktop that left the "Login" button only
+   10px from the right edge (the logo sits 50px from the left), and on mobile it
+   pushed the hamburger past the viewport. Border-box makes both gutters equal. */
 ._f4c879d8 {
   background: #ffffff !important;
+  box-sizing: border-box !important;
+  min-width: 0;
+  max-width: 100%;
 }
 
 ._592c9c5c {

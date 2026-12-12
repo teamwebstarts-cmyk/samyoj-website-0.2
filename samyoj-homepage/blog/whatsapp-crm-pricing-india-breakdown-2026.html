@@ -35,7 +35,7 @@
 
   <link rel="stylesheet" href="/samyoj-fonts.css">
   <link rel="stylesheet" href="../mobile-buttons.css">
-  <link rel="stylesheet" href="../samyoj-footer.css?v=9">
+  <link rel="stylesheet" href="../samyoj-footer.css?v=10">
   <link rel="stylesheet" href="../samyoj-mobile-drawer.css?v=1">
 
   <style id="shared-site-chrome">
@@ -148,7 +148,7 @@
     .blog-post-nav { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--sy-line); gap: 20px; }
     .blog-nav-link { display: flex; flex-direction: column; gap: 4px; text-decoration: none; max-width: 48%; }
     .blog-nav-link.next { text-align: right; align-items: flex-end; }
-    .blog-nav-dir { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; display: flex; align-items: center; gap: 6px; }
+    .blog-nav-dir { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; display: flex; align-items: center; gap: 6px; }
     .blog-nav-title { font-size: 14.5px; font-weight: 700; color: var(--sy-dark); line-height: 1.4; transition: color 0.18s; }
     .blog-nav-link:hover .blog-nav-title { color: var(--sy-green-hover); }
     .blog-sidebar { display: flex; flex-direction: column; gap: 24px; position: sticky; top: 95px; max-height: calc(100vh - 115px); overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; align-self: start; }
@@ -165,17 +165,17 @@
     .related-info { display: flex; flex-direction: column; gap: 3px; }
     .related-cat { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #4B2EEB; }
     .related-title { font-size: 13.5px; font-weight: 700; color: var(--sy-dark); line-height: 1.35; }
-    .related-meta { font-size: 11.5px; color: #94a3b8; }
+    .related-meta { font-size: 11.5px; color: #64748b; }
     .btn-outline-sm { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #334155; text-decoration: none; margin-top: 12px; }
     .btn-outline-sm:hover { border-color: #4b2eeb; color: #4b2eeb; }
   </style>
 
   <link rel="stylesheet" href="../samyoj-theme.css">
-  <link rel="stylesheet" href="../samyoj-nav.css">
+  <link rel="stylesheet" href="../samyoj-nav.css?v=18">
   <link rel="stylesheet" href="../samyoj-magic-bar.css?v=1">
   <link rel="stylesheet" href="../samyoj-transitions.css?v=2">
   <link rel="stylesheet" href="../samyoj-blog-post-responsive.css?v=2">
-  <link rel="stylesheet" href="../samyoj-pricing-guide.css?v=3">
+  <link rel="stylesheet" href="../samyoj-pricing-guide.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -699,7 +699,7 @@
                 <h2>5. One-Time AI Top-Up Packs &amp; Rollover Rules</h2>
                 <p>Need extra AI volume during festive sales or product launches? Buy fixed one-time top-up packs for any meter. All listed prices exclude 18% GST.</p>
 
-                <div class="pg-pack-tabs" role="tablist" aria-label="Filter top-up packs">
+                <div class="pg-pack-tabs" role="group" aria-label="Filter top-up packs">
                   <button type="button" class="pg-pack-tab active" data-pg-pack-filter="all">All 10 Packs</button>
                   <button type="button" class="pg-pack-tab" data-pg-pack-filter="chat">Chat Credits (3)</button>
                   <button type="button" class="pg-pack-tab" data-pg-pack-filter="image">AI Images (3)</button>
@@ -735,17 +735,17 @@
                 <div class="pg-flow-row">
                   <div class="pg-flow-step">
                     <span class="pg-flow-step-num">01</span>
-                    <h4>Included Balance First</h4>
+                    <h3>Included Balance First</h3>
                     <p>Usage deducts from your monthly plan allowance before touching purchased packs.</p>
                   </div>
                   <div class="pg-flow-step">
                     <span class="pg-flow-step-num">02</span>
-                    <h4>Monthly Resets</h4>
+                    <h3>Monthly Resets</h3>
                     <p>Included plan allowances refresh monthly (even on quarterly or annual billing cycles).</p>
                   </div>
                   <div class="pg-flow-step">
                     <span class="pg-flow-step-num">03</span>
-                    <h4>Purchased Packs Roll Over</h4>
+                    <h3>Purchased Packs Roll Over</h3>
                     <p>Unused top-up pack balances roll over across billing months until consumed.</p>
                   </div>
                 </div>
@@ -827,22 +827,22 @@
                 <div class="pg-persona-grid">
                   <div class="pg-persona-card">
                     <span class="sy-eyebrow">CREATORS &amp; IG SELLERS</span>
-                    <h4>Instagram — ₹699/mo</h4>
+                    <h3>Instagram — ₹699/mo</h3>
                     <p>Best if all customer conversations happen on Instagram DMs, post comments, and Facebook Page inbox with zero WhatsApp fees.</p>
                   </div>
                   <div class="pg-persona-card">
                     <span class="sy-eyebrow">WHATSAPP-FIRST TEAMS</span>
-                    <h4>WhatsApp — ₹799/mo</h4>
+                    <h3>WhatsApp — ₹799/mo</h3>
                     <p>Ideal for Indian SMEs running broadcasts, up to 3 WhatsApp numbers, 10,000 contacts, 500 AI chat credits, and 15 calling minutes.</p>
                   </div>
                   <div class="pg-persona-card">
                     <span class="sy-eyebrow">GROWING BRANDS</span>
-                    <h4>Multi-channel — ₹1,499/mo</h4>
+                    <h3>Multi-channel — ₹1,499/mo</h3>
                     <p>Built for teams uniting 5 WhatsApp numbers, IG, FB, 10 workflows, 1,500 AI chat credits, 30 AI images, and 30 calling minutes.</p>
                   </div>
                   <div class="pg-persona-card">
                     <span class="sy-eyebrow">HIGH-VOLUME &amp; CUSTOM</span>
-                    <h4>Enterprise — Custom</h4>
+                    <h3>Enterprise — Custom</h3>
                     <p>Unlimited seats, contacts, numbers, and workflows paired with committed-volume AI allowances and dedicated support.</p>
                   </div>
                 </div>

@@ -167,7 +167,7 @@
 
 .pg-plan-pill span {
   font-size: 12px;
-  color: #64748b;
+  color: #5b6b7f;
   font-weight: 600;
 }
 
@@ -619,7 +619,7 @@
   margin-bottom: 10px;
 }
 
-.pg-flow-step h4 {
+.pg-flow-step h3 {
   margin: 0 0 6px;
   font-size: 15px;
   font-weight: 800;
@@ -648,7 +648,7 @@
   background: #fff;
 }
 
-.pg-persona-card h4 {
+.pg-persona-card h3 {
   margin: 6px 0 6px;
   font-size: 16px;
   font-weight: 800;
