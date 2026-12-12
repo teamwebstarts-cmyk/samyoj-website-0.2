@@ -652,6 +652,13 @@ body:has(#samyoj-magic-bar) #um-header-banner {
   padding-top: var(--um-header-height, calc(65px + var(--um-banner-height, 0px)));
 }
 
+/* When the first block of <main> is a hero, that hero already pads itself by
+   the header height. Keeping the offset here too pushed the headline down by
+   a second header height (~116-148px of dead space). Let the hero own it. */
+._58ce83d8 + main:has(> section:first-child) {
+  padding-top: 0;
+}
+
 ._58ce83d8 + section,
 ._58ce83d8 + iframe + section {
   padding-top: calc(var(--um-header-height, calc(65px + var(--um-banner-height, 0px))) + var(--paddingTop, 0px));

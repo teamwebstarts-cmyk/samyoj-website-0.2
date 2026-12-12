@@ -54,7 +54,7 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
     ._730f12a7 { display: flex; align-items: center; }
 </style>
 <link rel="stylesheet" href="../samyoj-theme.css">
-<link rel="stylesheet" href="../samyoj-nav.css?v=2">
+<link rel="stylesheet" href="../samyoj-nav.css?v=17">
 <link rel="stylesheet" href="../samyoj-magic-bar.css?v=1">
 <link rel="stylesheet" href="../samyoj-transitions.css?v=2">
 
@@ -388,7 +388,7 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
   </footer>
 <script>(function(){var action='visit';document.querySelectorAll('#visitChoice button').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('#visitChoice button').forEach(function(b){b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');action=btn.dataset.value;update();});});document.getElementById('budget').addEventListener('change',update);document.getElementById('timeline').addEventListener('change',update);function update(){var budget=document.getElementById('budget').value;var timeline=document.getElementById('timeline').value;var title='Create a nurture task';var steps=['Send brochure and ask one qualifying question.','Assign to inside sales, not a field agent yet.','Follow up in 48 hours with one useful property option.'];var rule='Use automation for acknowledgement, then human review if the buyer replies.';if(budget==='premium'||(budget==='match'&&timeline==='now'&&action==='visit')){title='Route to senior agent today';steps=['Confirm locality, budget and visit slot.','Assign to the matching project or area owner.','Send map link and create a reminder 3 hours before the visit.'];rule='High-intent buyers should not wait for end-of-day callbacks.';}else if(timeline==='soon'&&action!=='visit'){title='Build a warm follow-up sequence';steps=['Share two matching options, not a long catalogue.','Ask for the preferred call time.','Set a three-day reminder if there is no reply.'];rule='Do not push a site visit before the person has chosen a shortlist.';}else if(budget==='low'){title='Disqualify politely or re-route';steps=['Acknowledge the budget honestly.','Offer a lower-budget alternative if available.','Move to future nurture if there is no fit.'];rule='Bad-fit leads should not consume field-agent time.';}document.getElementById('plannerResult').innerHTML='<span class="result-label">Recommended next move</span><h4>'+title+'</h4><ol><li>'+steps.join('</li><li>')+'</li></ol><div class="result-rule">'+rule+'</div>';}update();})();</script>
   <script defer src="/analytics.js"></script>
-<script defer src="/consent.js"></script>
+<script defer src="/consent.js?v=17"></script>
   <script src="../samyoj-transitions.js?v=2"></script>
 </body>
 </html>

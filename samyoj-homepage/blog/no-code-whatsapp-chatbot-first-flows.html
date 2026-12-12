@@ -44,7 +44,7 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
     ._730f12a7 { display: flex; align-items: center; }
 </style>
 <link rel="stylesheet" href="../samyoj-theme.css">
-<link rel="stylesheet" href="../samyoj-nav.css?v=2">
+<link rel="stylesheet" href="../samyoj-nav.css?v=17">
 <link rel="stylesheet" href="../samyoj-magic-bar.css?v=1">
 <link rel="stylesheet" href="../samyoj-transitions.css?v=2">
 
@@ -244,7 +244,7 @@ Reply with:
   </footer>
 <script>(function(){var items=[['Price and opening hours','bot'],['Refund complaint','human'],['Order status','bot'],['Bulk order negotiation','human'],['Appointment slot booking','bot'],['Angry customer asking for manager','human'],['Product catalogue request','bot'],['Legal or medical advice','human']];var box=document.getElementById('sorter'),res=document.getElementById('sres'),ans={};items.forEach(function(it,i){var row=document.createElement('div');row.className='srow';row.innerHTML='<span>'+it[0]+'</span><div class="sbtns"><button type="button" class="ok" aria-pressed="false">Bot</button><button type="button" class="no" aria-pressed="false">Human</button></div>';var bs=row.querySelectorAll('button');bs[0].addEventListener('click',function(){set(i,'bot',bs)});bs[1].addEventListener('click',function(){set(i,'human',bs)});box.appendChild(row)});function set(i,v,bs){ans[i]=v;bs.forEach(function(b){b.setAttribute('aria-pressed','false')});bs[v==='bot'?0:1].setAttribute('aria-pressed','true');score()}function score(){var done=Object.keys(ans).length,ok=0;items.forEach(function(it,i){if(ans[i]===it[1])ok++});if(!done){res.textContent='Choose an answer for each row.';return}res.textContent=ok+' correct out of '+done+'. '+(ok>=6?'Good split. Your bot would save time without hiding from hard conversations.':ok>=4?'Close. Review the red-flag conversations and escalate them earlier.':'Too much is being automated. Keep sensitive or high-value chats with people.')}})();</script>
   <script defer src="/analytics.js"></script>
-<script defer src="/consent.js"></script>
+<script defer src="/consent.js?v=17"></script>
   <script src="../samyoj-transitions.js?v=2"></script>
 </body>
 </html>

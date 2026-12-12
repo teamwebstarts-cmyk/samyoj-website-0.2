@@ -51,7 +51,7 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
     ._730f12a7 { display: flex; align-items: center; }
 </style>
 <link rel="stylesheet" href="../samyoj-theme.css">
-<link rel="stylesheet" href="../samyoj-nav.css?v=2">
+<link rel="stylesheet" href="../samyoj-nav.css?v=17">
 <link rel="stylesheet" href="../samyoj-magic-bar.css?v=1">
 <link rel="stylesheet" href="../samyoj-transitions.css?v=2">
 
@@ -340,7 +340,7 @@ body { margin: 0; padding: 0; --wr-max: 1420px; position: relative; word-wrap: a
   </footer>
 <script>(function(){var pref='standard';document.querySelectorAll('#reminderChoice button').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('#reminderChoice button').forEach(function(b){b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');pref=btn.dataset.value;update();});});document.getElementById('visit').addEventListener('change',update);document.getElementById('patient').addEventListener('change',update);function update(){var visit=document.getElementById('visit').value;var patient=document.getElementById('patient').value;var title='Use a standard reminder path';var steps=['Confirm date, time and location.','Send a 24-hour reminder.','Send a 2–3 hour arrival reminder with reschedule option.'];var rule='Keep messages administrative and privacy-safe.';if(visit==='urgent'){title='Route to clinic staff now';steps=['Do not let automation judge urgency.','Acknowledge the message and show clinic contact instructions.','Notify the responsible human team immediately.'];rule='Automation should not make clinical decisions.';}else if(pref==='light'){title='Use a lighter reminder path';steps=['Confirm the appointment.','Send one reminder 24 hours before.','Offer easy reschedule if the patient replies no.'];rule='Good for low-risk follow-ups or repeat visits.';}else if(pref==='call'){title='Add a human confirmation call';steps=['Confirm request in WhatsApp.','Create a staff task to call the patient.','Send final WhatsApp confirmation only after the call.'];rule='Use when the appointment needs staff clarification.';}if(patient==='new'&&visit!=='urgent'){rule+=' New patients may need location and first-visit instructions.';}document.getElementById('plannerResult').innerHTML='<span class="result-label">Recommended path</span><h4>'+title+'</h4><ol><li>'+steps.join('</li><li>')+'</li></ol><div class="result-rule">'+rule+'</div>';}update();})();</script>
   <script defer src="/analytics.js"></script>
-<script defer src="/consent.js"></script>
+<script defer src="/consent.js?v=17"></script>
   <script src="../samyoj-transitions.js?v=2"></script>
 </body>
 </html>

@@ -25,24 +25,29 @@
   function injectStyles() {
     if (document.getElementById("samyoj-consent-style")) return;
     var css = [
-      "#samyoj-consent{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;",
-      "background:#0b1528;color:#e8edf7;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;",
-      "padding:16px 20px;box-shadow:0 -4px 24px rgba(0,0,0,.28);",
-      "display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}",
+      "#samyoj-consent{position:fixed;z-index:2147483000;right:16px;bottom:16px;",
+      "max-width:min(340px,calc(100vw - 32px));box-sizing:border-box;",
+      "background:#0b1528;color:#e8edf7;",
+      "font:12.5px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;",
+      "padding:11px 13px;border-radius:11px;box-shadow:0 8px 28px rgba(15,23,42,.22);",
+      "display:flex;flex-direction:column;gap:9px;animation:sc-rise .22s ease-out}",
+      "@keyframes sc-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}",
       "#samyoj-consent[hidden]{display:none}",
-      "#samyoj-consent p{margin:0;max-width:640px;color:#c7d2e4}",
+      "#samyoj-consent p{margin:0;color:#c7d2e4;font-size:12.5px;line-height:1.45}",
       "#samyoj-consent a{color:#a5b4fc;text-decoration:underline}",
-      "#samyoj-consent .sc-actions{display:flex;gap:10px;flex-shrink:0}",
-      "#samyoj-consent button{font:inherit;font-weight:700;cursor:pointer;border-radius:8px;",
-      "padding:9px 18px;border:1.5px solid transparent;transition:background .15s,border-color .15s}",
+      "#samyoj-consent .sc-actions{display:flex;gap:7px;justify-content:flex-end}",
+      "#samyoj-consent button{font:inherit;font-size:12px;font-weight:700;cursor:pointer;",
+      "border-radius:7px;padding:6px 13px;border:1px solid transparent;",
+      "transition:background .15s,border-color .15s}",
       "#samyoj-consent .sc-accept{background:#4b2eeb;color:#fff}",
       "#samyoj-consent .sc-accept:hover{background:#3b22c7}",
       "#samyoj-consent .sc-decline{background:transparent;color:#c7d2e4;border-color:#3d4a63}",
       "#samyoj-consent .sc-decline:hover{border-color:#c7d2e4}",
       "#samyoj-consent button:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}",
-      "@media(max-width:600px){#samyoj-consent{padding:14px 16px;gap:12px}",
-      "#samyoj-consent .sc-actions{width:100%}#samyoj-consent button{flex:1}}",
-      "@media(prefers-reduced-motion:reduce){#samyoj-consent button{transition:none}}"
+      "@media(max-width:600px){#samyoj-consent{left:12px;right:12px;bottom:12px;",
+      "max-width:none;padding:11px 12px}}",
+      "@media(prefers-reduced-motion:reduce){#samyoj-consent{animation:none}",
+      "#samyoj-consent button{transition:none}}"
     ].join("");
     var style = document.createElement("style");
     style.id = "samyoj-consent-style";
@@ -56,7 +61,7 @@
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Cookie consent");
     bar.innerHTML =
-      '<p>We use Google Analytics to understand how the site is used. ' +
+      '<p>We use Google Analytics to see how the site is used. ' +
       'Nothing is measured until you accept. ' +
       '<a href="/legal/cookie-policy">Cookie policy</a></p>' +
       '<div class="sc-actions">' +
@@ -87,10 +92,6 @@
     bar.querySelector(".sc-decline").addEventListener("click", function () {
       finish(bar, "denied");
     });
-
-    // Move focus to the bar so keyboard users are not stranded behind it.
-    var first = bar.querySelector(".sc-accept");
-    if (first) first.focus({ preventScroll: true });
   }
 
   if (document.readyState === "loading") {
