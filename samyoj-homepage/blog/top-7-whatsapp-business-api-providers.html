@@ -1283,8 +1283,6 @@
   .provider-cta-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .provider-text-link{font-size:14px;font-weight:700;text-decoration:none!important}
   .provider-disclosure{font-size:12px!important;color:#64748b!important;border-top:1px solid #e8eaf1;padding-top:16px;margin-top:28px!important}
-  .provider-progress{position:fixed;top:70px;left:0;width:100%;height:3px;background:transparent;z-index:1000;pointer-events:none}
-  .provider-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#4b2eeb,#10b981);transform-origin:left}
   .provider-guide .reveal{opacity:1;transform:none}
   .provider-motion-ready .provider-guide .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
   .provider-motion-ready .provider-guide .reveal.is-visible{opacity:1;transform:translateY(0)}
@@ -1377,7 +1375,6 @@
   .provider-sources-section{border-top-color:#e5ece6!important}
   .provider-final-cta{background:linear-gradient(135deg,#f1f8f2 0%,#f9fbf8 100%)!important;border-color:#dce9df!important}
   .provider-final-cta h3{color:#17251d!important}
-  .provider-progress span{background:linear-gradient(90deg,#15803d,#42b66b)!important}
   .provider-guide .reveal.is-visible{transform:translateY(0)}
   @media(max-width:760px){.provider-hero-illustration{max-height:none}}
 .provider-guide .btn.primary,.provider-final-cta .btn.primary{background:#16834b!important;background-image:none!important;box-shadow:0 5px 14px rgba(22,131,75,.16)!important;color:#fff!important}.provider-guide .btn.primary:hover,.provider-final-cta .btn.primary:hover{background:#116c3d!important}
@@ -2043,22 +2040,6 @@
 <script id="whatsapp-provider-interactions">
 (function(){
   document.documentElement.classList.add('provider-motion-ready');
-  var progress=document.createElement('div');
-  progress.className='provider-progress';
-  progress.setAttribute('aria-hidden','true');
-  progress.innerHTML='<span></span>';
-  document.body.appendChild(progress);
-  var progressBar=progress.querySelector('span');
-  function updateProgress(){
-    var doc=document.documentElement;
-    var max=doc.scrollHeight-window.innerHeight;
-    var value=max>0?(window.scrollY/max)*100:0;
-    progressBar.style.width=Math.max(0,Math.min(100,value))+'%';
-  }
-  updateProgress();
-  window.addEventListener('scroll',updateProgress,{passive:true});
-  window.addEventListener('resize',updateProgress);
-
   var filterButtons=Array.prototype.slice.call(document.querySelectorAll('[data-provider-filter]'));
   function setFilter(value){
     filterButtons.forEach(function(button){
