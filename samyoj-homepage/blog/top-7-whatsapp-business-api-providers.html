@@ -1286,14 +1286,15 @@
   .provider-disclosure{font-size:12px!important;color:#64748b!important;border-top:1px solid #e8eaf1;padding-top:16px;margin-top:28px!important}
   .provider-progress{position:fixed;top:70px;left:0;width:100%;height:3px;background:transparent;z-index:1000;pointer-events:none}
   .provider-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#4b2eeb,#10b981);transform-origin:left}
-  .provider-guide .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
-  .provider-guide .reveal.is-visible{opacity:1;transform:translateY(0)}
+  .provider-guide .reveal{opacity:1;transform:none}
+  .provider-motion-ready .provider-guide .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .provider-motion-ready .provider-guide .reveal.is-visible{opacity:1;transform:translateY(0)}
   .provider-guide .provider-review-card:nth-of-type(2){transition-delay:.04s}
   .provider-guide a:focus-visible,.provider-guide button:focus-visible,.provider-guide summary:focus-visible{outline:3px solid rgba(109,40,217,.35);outline-offset:3px;border-radius:5px}
   @media(max-width:900px){.provider-proof-strip{grid-template-columns:repeat(2,1fr)}.provider-rate-grid{grid-template-columns:repeat(2,1fr)}.provider-related-grid{grid-template-columns:repeat(2,1fr)}.provider-final-cta{grid-template-columns:1fr!important}.provider-final-cta img{display:none}}
   @media(max-width:760px){.provider-table-wrap{display:none}.provider-mobile-cards{display:grid;gap:10px}.provider-mobile-card{padding:16px;border:1px solid #e8eaf1;border-radius:15px;background:#fff}.mobile-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.mobile-card-head strong{font-size:16px;color:#111827}.provider-mobile-card p{font-size:13px;margin:9px 0}.provider-mobile-card>a{font-size:12px;font-weight:700}.calculator-grid{grid-template-columns:1fr}.calculator-results{min-height:330px}.provider-facts-grid{grid-template-columns:1fr}.provider-fit-label{margin-left:54px}.provider-review-card{padding:19px}.provider-article-title{font-size:35px}.provider-source-list{grid-template-columns:1fr}}
   @media(max-width:620px){.blog-post-container{padding:0 16px}.provider-guide h2{margin-top:43px!important}.provider-fit-grid,.provider-checklist-grid,.provider-related-grid{grid-template-columns:1fr}.provider-proof-strip{gap:8px}.provider-proof-strip div{padding:12px}.provider-proof-strip strong{font-size:19px}.provider-toc .blog-toc-list{grid-template-columns:1fr}.provider-toc{padding:18px}.provider-rate-grid{gap:8px}.rate-card{padding:13px}.rate-card strong{font-size:20px}.provider-hero-media{border-radius:16px}.provider-hero-media img{max-height:260px}.provider-answer-card{padding:19px}.provider-cta-actions{align-items:stretch;flex-direction:column}.provider-cta-actions .btn{width:100%}.provider-text-link{text-align:center}}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.provider-guide .reveal{opacity:1;transform:none;transition:none}.provider-fit-card,.provider-related-card{transition:none}.provider-fit-card:hover,.provider-related-card:hover{transform:none}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.provider-motion-ready .provider-guide .reveal,.provider-guide .reveal{opacity:1;transform:none;transition:none}.provider-fit-card,.provider-related-card{transition:none}.provider-fit-card:hover,.provider-related-card:hover{transform:none}}
 </style>
 </head>
 
@@ -1913,6 +1914,7 @@
   <script src="../samyoj-transitions.js?v=2"></script>
 <script id="whatsapp-provider-interactions">
 (function(){
+  document.documentElement.classList.add('provider-motion-ready');
   var progress=document.createElement('div');
   progress.className='provider-progress';
   progress.setAttribute('aria-hidden','true');
