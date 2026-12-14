@@ -27,6 +27,14 @@
       // No separate short line existed for this headline, so the mobile view
       // shows the same words and lets CSS truncate them. Never invent copy here.
       short: 'Automate leads across <strong>WhatsApp, Instagram &amp; Facebook</strong>'
+    },
+    // Launch-day only (14 Dec 2026). The CTA points off-site, so this variant
+    // carries its own absolute href and label instead of the default "features".
+    'producthunt': {
+      full: 'We\'re live on <strong>Product Hunt</strong> today',
+      short: 'Live on <strong>Product Hunt</strong>',
+      cta: 'https://www.producthunt.com/products/samyoj?launch=samyoj',
+      ctaText: 'See the launch'
     }
   };
 
@@ -35,11 +43,13 @@
   var variant = VARIANTS[variantKey] || VARIANTS['ai-agents'];
 
   // Resolve the CTA against this script's own location so ../ never has to be
-  // hand-maintained per page depth.
-  var ctaHref = 'features';
-  if (self && self.src) {
+  // hand-maintained per page depth. A variant can override it with an absolute
+  // href (the Product Hunt launch bar does).
+  var ctaHref = variant.cta || 'features';
+  if (!variant.cta && self && self.src) {
     try { ctaHref = new URL('features', self.src).href; } catch (e) { /* keep relative */ }
   }
+  var ctaText = variant.ctaText || 'Explore';
 
   var SPARK =
     '<svg class="mb-spark" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
@@ -73,7 +83,7 @@
           '</span>' +
         '</div>' +
         '<span class="mb-divider" aria-hidden="true"></span>' +
-        '<a class="mb-cta" href="' + ctaHref + '"><span class="mb-cta-text">Explore</span>' + ARROW + '</a>' +
+        '<a class="mb-cta" href="' + ctaHref + '"><span class="mb-cta-text">' + ctaText + '</span>' + ARROW + '</a>' +
       '</div>' +
     '</div>';
 
