@@ -1,0 +1,21 @@
+# Remotion render output. MP4s belong in CI artifacts or a release,
+# never in git history.
+out/
+
+# Generated soundtrack. Recreate with `npm run audio:generate`.
+public/audio/*.wav
+public/audio/*.mp3
+
+# Human/TTS narration may be large and licensed. Keep it out of git.
+public/audio/vo/**/*.wav
+public/audio/vo/**/*.mp3
+
+# Dependencies
+node_modules/
+
+# Remotion caches
+.remotion/
+
+# Editor / OS noise
+.DS_Store
+*.log
