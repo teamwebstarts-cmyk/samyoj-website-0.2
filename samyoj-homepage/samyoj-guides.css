@@ -1,0 +1,116 @@
+/* Guides / Resources hub — homepage internal-linking section.
+   Sits directly above the footer. Adds crawlable paths from the homepage
+   into the blog so posts inherit the homepage's authority. */
+
+.sy-guides {
+  background: var(--sy-neutral-surface, #FFFFFF);
+  border-top: 1px solid var(--sy-neutral-border, #E2E8F0);
+  padding: clamp(48px, 7vw, 88px) 0;
+}
+
+.sy-guides-inner {
+  width: min(1180px, 92vw);
+  margin: 0 auto;
+}
+
+.sy-guides-title {
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--sy-neutral-text-primary, #0F172A);
+  margin: 0 0 10px;
+  letter-spacing: -0.015em;
+}
+
+.sy-guides-sub {
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--sy-neutral-text-muted, #64748B);
+  margin: 0 0 clamp(24px, 3.5vw, 36px);
+  max-width: 62ch;
+}
+
+.sy-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sy-guide-card {
+  display: block;
+  padding: 22px 22px 24px;
+  border: 1px solid var(--sy-neutral-border, #E2E8F0);
+  border-radius: 14px;
+  background: var(--sy-neutral-bg, #F8FAFF);
+  text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.sy-guide-card:hover,
+.sy-guide-card:focus-visible {
+  border-color: var(--sy-primary-border, rgba(75, 46, 235, 0.22));
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+  transform: translateY(-2px);
+}
+
+.sy-guide-card b {
+  display: block;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--sy-neutral-text-primary, #0F172A);
+  margin-bottom: 7px;
+}
+
+.sy-guide-card span {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--sy-neutral-text-muted, #64748B);
+}
+
+.sy-guides-more {
+  margin: clamp(22px, 3vw, 30px) 0 0;
+  font-size: 0.95rem;
+}
+
+.sy-guides-more a {
+  color: var(--sy-primary, #4B2EEB);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 140ms ease;
+}
+
+.sy-guides-more a:hover,
+.sy-guides-more a:focus-visible {
+  border-bottom-color: currentColor;
+}
+
+@media (max-width: 900px) {
+  .sy-guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .sy-guides-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sy-guide-card {
+    padding: 18px 18px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sy-guide-card {
+    transition: none;
+  }
+
+  .sy-guide-card:hover,
+  .sy-guide-card:focus-visible {
+    transform: none;
+  }
+}

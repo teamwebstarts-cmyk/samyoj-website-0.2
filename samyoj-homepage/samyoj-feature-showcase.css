@@ -600,3 +600,31 @@
   .sf-link span,
   .sf-bottom-cta a span { transition: none; }
 }
+
+/* Internal-linking helper: "Read: <guide>" line under each feature's CTA.
+   Points feature pages at the matching blog guide so posts inherit page authority. */
+.sf-guide-link {
+  margin: 14px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sy-neutral-text-muted, #64748B);
+}
+
+.sf-guide-link a {
+  color: var(--sy-primary, #4B2EEB);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 140ms ease;
+}
+
+.sf-guide-link a:hover,
+.sf-guide-link a:focus-visible {
+  border-bottom-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-guide-link a {
+    transition: none;
+  }
+}
