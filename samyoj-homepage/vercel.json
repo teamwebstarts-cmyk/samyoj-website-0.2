@@ -35,6 +35,10 @@
       "destination": "/legal/privacy-policy.html"
     },
     {
+      "source": "/legal/limited-use",
+      "destination": "/legal/limited-use.html"
+    },
+    {
       "source": "/legal/terms-and-conditions",
       "destination": "/legal/terms-and-conditions.html"
     },
