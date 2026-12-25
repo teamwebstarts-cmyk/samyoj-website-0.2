@@ -55,6 +55,7 @@ const storage = new Map();
 const scripts = [];
 const document = {
   title: 'Pricing',
+  referrer: 'https://example.com/from?email=private@example.com',
   cookie: '',
   head: { appendChild: (element) => scripts.push(element) },
   createElement: (tag) => ({ tag }),
@@ -76,6 +77,9 @@ window.samyojTrack('cta_start_trial');
 assert.equal(events().filter((e) => e[0] === 'event').length, 0);
 window.samyojConsent.grant();
 assert.equal(scripts.length, 1);
+const config = events().find((e) => e[0] === 'config');
+assert.equal(config[2].page_location, 'https://samyoj.com/pricing?utm_source=search');
+assert.equal(config[2].page_referrer, 'https://example.com/from');
 window.samyojConsent.grant();
 assert.equal(scripts.length, 1);
 const views = events().filter((e) => e[0] === 'event' && e[1] === 'page_view');
