@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="samyoj-nav.css?v=18">
   <link rel="stylesheet" href="samyoj-magic-bar.css?v=1">
 
+  <script src="/plan-catalog.js?v=1"></script>
   <script defer src="/analytics.js"></script>
 <script defer src="/consent.js?v=17"></script>
   <link rel="stylesheet" href="/samyoj-a11y.css">
@@ -1202,21 +1203,16 @@
   <!-- Interactive JavaScript -->
   <script>
     (function () {
-      var PLAN_PRICES = {
-        launch: { monthly: 0, quarterly: 0, annual: 0 },
-        instagram: { monthly: 699, quarterly: 664, annual: 559 },
-        whatsapp: { monthly: 799, quarterly: 759, annual: 639 },
-        multichannel: { monthly: 1499, quarterly: 1424, annual: 1199 }
-      };
-      var PLAN_LABELS = {
-        launch: 'Launch (Trial)',
-        instagram: 'Instagram',
-        whatsapp: 'WhatsApp',
-        multichannel: 'Multi-channel'
-      };
-      var PLAN_CONTACTS = { launch: 100, instagram: 5000, whatsapp: 10000, multichannel: 10000 };
-      var PLAN_WA_NUMBERS = { launch: 1, instagram: 0, whatsapp: 3, multichannel: 5 };
-      var META_RATES = { utility: 0.1150, marketing: 0.8631, authentication: 0.1150, service: 0.1150 };
+      var catalog = window.SamyojPlans;
+      var PLAN_PRICES = {}, PLAN_LABELS = {}, PLAN_CONTACTS = {}, PLAN_WA_NUMBERS = {};
+      Object.keys(catalog.plans).forEach(function (key) {
+        var plan = catalog.plans[key];
+        PLAN_PRICES[key] = plan.prices;
+        PLAN_LABELS[key] = plan.label;
+        PLAN_CONTACTS[key] = plan.contacts;
+        PLAN_WA_NUMBERS[key] = plan.numbers;
+      });
+      var META_RATES = catalog.metaIndia;
       var META_LABELS = { utility: 'Utility', marketing: 'Marketing', authentication: 'Authentication', service: 'Service' };
 
       var billingPeriod = 'monthly';
@@ -1323,7 +1319,7 @@
         var metaCost = 0;
 
         if (waNums > 0 && totalMsgs > 0) {
-          var serviceFreeAllowance = category === 'service' ? waNums * 1000 : 0;
+          var serviceFreeAllowance = category === 'service' ? waNums * META_RATES.freeServicePerNumber : 0;
           var billableMsgs = Math.max(0, totalMsgs - serviceFreeAllowance);
           metaCost = billableMsgs * rate;
         }
@@ -1354,8 +1350,8 @@
           if (waNums === 0) {
             metaEstimateNote.textContent = 'Instagram covers IG DMs & Facebook Page only — ₹0 Meta WhatsApp usage charges.';
           } else if (category === 'service') {
-            var freeCount = waNums * 1000;
-            metaEstimateNote.textContent = 'With ' + waNums + ' WhatsApp numbers connected, up to ' + freeCount.toLocaleString('en-IN') + ' service replies are free monthly, then ₹0.1150/reply before GST.';
+            var freeCount = waNums * META_RATES.freeServicePerNumber;
+            metaEstimateNote.textContent = 'With ' + waNums + ' WhatsApp numbers connected, up to ' + freeCount.toLocaleString('en-IN') + ' service replies are free monthly, then ₹' + META_RATES.service.toFixed(4) + '/reply before GST.';
           } else {
             metaEstimateNote.textContent = totalMsgs.toLocaleString('en-IN') + ' delivered ' + categoryLabel.toLowerCase() + ' message(s) at ₹' + rate.toFixed(4) + ' each before GST.';
           }
