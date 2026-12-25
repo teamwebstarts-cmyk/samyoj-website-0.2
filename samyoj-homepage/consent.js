@@ -11,9 +11,10 @@
  * Included by every page: <script defer src="/consent.js"></script>
  */
 (function () {
-  var STORAGE_KEY = "samyoj-consent-v1";
+  var STORAGE_KEY = "samyoj-consent-v2";
 
   function hasChoice() {
+    if (window.samyojConsent) return !!window.samyojConsent.get();
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return false;
@@ -61,8 +62,8 @@
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Cookie consent");
     bar.innerHTML =
-      '<p>We use Google Analytics to see how the site is used. ' +
-      'Nothing is measured until you accept. ' +
+      '<p>We use Google Analytics for website usage and successful app signups. ' +
+      'Your choice applies across Samyoj. Nothing is measured until you accept. ' +
       '<a href="/legal/cookie-policy">Cookie policy</a></p>' +
       '<div class="sc-actions">' +
       '<button type="button" class="sc-decline">Decline</button>' +
