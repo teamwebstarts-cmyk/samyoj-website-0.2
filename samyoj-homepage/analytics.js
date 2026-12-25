@@ -4,7 +4,7 @@
  */
 (function () {
   var MEASUREMENT_ID = "G-T8L8R0JP32";
-  var STORAGE_KEY = "samyoj-consent-v1";
+  var STORAGE_KEY = "samyoj-consent-v2";
   var loaded = false;
   var pageViewSent = false;
   window.dataLayer = window.dataLayer || [];
@@ -19,8 +19,8 @@
   function sharedChoice() {
     try {
       var entry = document.cookie.split(";").map(function (s) { return s.trim(); })
-        .find(function (s) { return s.indexOf("samyoj_consent_v1=") === 0; });
-      var value = entry && entry.slice("samyoj_consent_v1=".length);
+        .find(function (s) { return s.indexOf("samyoj_consent_v2=") === 0; });
+      var value = entry && entry.slice("samyoj_consent_v2=".length);
       return value === "granted" || value === "denied" ? value : null;
     } catch (e) { return null; }
   }
@@ -28,7 +28,7 @@
   function saveSharedChoice(choice) {
     if (choice !== "granted" && choice !== "denied") return;
     if (location.hostname !== "samyoj.com" && !location.hostname.endsWith(".samyoj.com")) return;
-    document.cookie = "samyoj_consent_v1=" + choice +
+    document.cookie = "samyoj_consent_v2=" + choice +
       "; Path=/; Domain=samyoj.com; Max-Age=15552000; SameSite=Lax" +
       (location.protocol === "https:" ? "; Secure" : "");
   }
