@@ -80,7 +80,28 @@
     bar.remove();
   }
 
+  function bindSettings() {
+    var buttons = document.querySelectorAll("[data-samyoj-consent]");
+    var status = document.getElementById("samyoj-consent-status");
+    function updateStatus() {
+      if (!status || !window.samyojConsent) return;
+      var choice = window.samyojConsent.get();
+      status.textContent = choice === "granted" ? "Analytics is enabled." :
+        choice === "denied" ? "Analytics is disabled." : "Analytics is disabled until you choose.";
+    }
+    Array.prototype.forEach.call(buttons, function (button) {
+      button.addEventListener("click", function () {
+        if (!window.samyojConsent) return;
+        if (button.getAttribute("data-samyoj-consent") === "granted") window.samyojConsent.grant();
+        else window.samyojConsent.deny();
+        updateStatus();
+      });
+    });
+    updateStatus();
+  }
+
   function init() {
+    bindSettings();
     if (hasChoice()) return; // respect a previous decision, no banner
     injectStyles();
     var bar = build();

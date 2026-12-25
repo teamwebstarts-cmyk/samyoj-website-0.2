@@ -1113,6 +1113,8 @@
           return;
         }
 
+        // This measures the handoff attempt, not a delivered message or lead.
+        if (window.samyojTrack) window.samyojTrack('contact_whatsapp_handoff');
         var waUrl = 'https://wa.me/918839888531?text=' + encodeURIComponent(buildMessage());
         var win = null;
         try { win = window.open(waUrl, '_blank', 'noopener'); } catch (err) { win = null; }

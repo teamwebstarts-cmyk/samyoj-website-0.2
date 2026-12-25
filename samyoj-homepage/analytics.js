@@ -1,122 +1,126 @@
 /**
- * Samyoj Analytics (GA4 via gtag.js) with GDPR consent gating
- * ----------------------------------------------------------
- * Loads asynchronously; never blocks rendering.
- *
- * Consent model (Google Consent Mode v2):
- *   - Default state is `denied` for analytics_storage, ad_storage,
- *     ad_user_data and ad_personalization. Nothing is stored and no
- *     measurement is sent until the visitor opts in.
- *   - The banner shipped by `consent.js` calls
- *     `window.samyojConsent.grant()` or `.deny()`.
- *   - The choice persists in localStorage under `samyoj-consent-v1`.
- *
- * Why this exists: the site previously fired gtag("config") immediately on
- * every page load with no consent gate, while features.html advertised
- * "GDPR Ready". Under GDPR/ePrivacy, analytics cookies need consent in the EU.
- * Consent Mode keeps the tag present but suppresses storage and measurement
- * until the visitor agrees.
- *
- * Included by every page: <script defer src="/analytics.js"></script>
+ * Consent-gated GA4 for the marketing site. No Google tag is loaded until
+ * analytics consent is granted. Advertising consent is never inferred.
  */
 (function () {
   var MEASUREMENT_ID = "G-T8L8R0JP32";
-  if (/^G-XXXXXXXXXX$/.test(MEASUREMENT_ID)) return; // not configured
-
   var STORAGE_KEY = "samyoj-consent-v1";
-
+  var loaded = false;
+  var pageViewSent = false;
   window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
+  function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
-
-  // Consent Mode v2 defaults. Must run before gtag("config").
+  window["ga-disable-" + MEASUREMENT_ID] = true;
   gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "denied",
-    functionality_storage: "granted",
-    security_storage: "granted",
-    wait_for_update: 500
-  });
-
-  gtag("js", new Date());
-
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
-  document.head.appendChild(s);
-
-  // Config with storage denied by default: the tag loads but writes no cookies
-  // and sends no measurement events until consent is granted below.
-  gtag("config", MEASUREMENT_ID, {
-    anonymize_ip: true,
-    send_page_view: false
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    analytics_storage: "denied", functionality_storage: "granted", security_storage: "granted"
   });
 
   function readChoice() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return null;
-      return JSON.parse(raw).choice || null;
-    } catch (e) { return null; }
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}").choice || null; }
+    catch (e) { return null; }
+  }
+
+  function pageLocation() {
+    // Retain standard campaign attribution without sending arbitrary query
+    // parameters or fragments, which may contain personal information.
+    var url = new URL(location.href);
+    var clean = new URL(url.origin + url.pathname);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid"].forEach(function (key) {
+      if (url.searchParams.has(key)) clean.searchParams.set(key, url.searchParams.get(key));
+    });
+    return clean.href;
   }
 
   function applyChoice(choice) {
     var granted = choice === "granted";
-    gtag("consent", "update", {
-      ad_storage: granted ? "granted" : "denied",
-      ad_user_data: granted ? "granted" : "denied",
-      ad_personalization: granted ? "granted" : "denied",
-      analytics_storage: granted ? "granted" : "denied"
-    });
-    if (granted) {
-      // Only now send the page view that was held back.
-      gtag("event", "page_view", {
-        page_path: location.pathname + location.search,
-        page_location: location.href,
-        page_title: document.title
-      });
-    }
     window.__samyojAnalyticsAllowed = granted;
+    window["ga-disable-" + MEASUREMENT_ID] = !granted;
+    gtag("consent", "update", { analytics_storage: granted ? "granted" : "denied",
+      ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    if (!granted) return;
+    if (!loaded) {
+      loaded = true;
+      gtag("js", new Date());
+      gtag("config", MEASUREMENT_ID, {
+        send_page_view: false, allow_google_signals: false,
+        allow_ad_personalization_signals: false, cookie_domain: "auto"
+      });
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
+      document.head.appendChild(script);
+    }
+    if (!pageViewSent) {
+      pageViewSent = true;
+      gtag("event", "page_view", { page_location: pageLocation(), page_path: location.pathname, page_title: document.title });
+    }
   }
 
-  var stored = readChoice();
-  if (stored) applyChoice(stored);
-  else window.__samyojAnalyticsAllowed = false;
+  function clearAnalyticsCookies() {
+    var names = ["_ga", "_ga_" + MEASUREMENT_ID.replace("G-", "")];
+    names.forEach(function (name) {
+      [location.hostname, "." + location.hostname, ".samyoj.com"].forEach(function (domain) {
+        document.cookie = name + "=; Max-Age=0; path=/; domain=" + domain + "; SameSite=Lax";
+      });
+      document.cookie = name + "=; Max-Age=0; path=/; SameSite=Lax";
+    });
+  }
 
-  // Public API used by consent.js
+  function saveChoice(choice) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ choice: choice, at: Date.now() })); } catch (e) {}
+    applyChoice(choice);
+    if (choice === "denied") clearAnalyticsCookies();
+  }
+
   window.samyojConsent = {
-    get: function () { return readChoice(); },
-    grant: function () {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ choice: "granted", at: Date.now() })); } catch (e) {}
-      applyChoice("granted");
-    },
-    deny: function () {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ choice: "denied", at: Date.now() })); } catch (e) {}
-      applyChoice("denied");
-    }
+    get: readChoice,
+    grant: function () { saveChoice("granted"); },
+    deny: function () { saveChoice("denied"); }
   };
+  applyChoice(readChoice());
 
-  // CTA click tracking. Gated on consent so no events leave the browser until
-  // the visitor agrees.
+  var allowedEvents = {
+    cta_start_trial: true, cta_book_demo: true, cta_pricing: true,
+    cta_contact: true, pricing_plan_select: true, billing_period_select: true,
+    contact_whatsapp_handoff: true
+  };
+  var allowedPlans = ["launch", "instagram", "whatsapp", "multichannel"];
+  var allowedPeriods = ["monthly", "quarterly", "annual"];
+  function track(name, details) {
+    if (!window.__samyojAnalyticsAllowed || !Object.prototype.hasOwnProperty.call(allowedEvents, name)) return;
+    var params = { page_path: location.pathname, page_location: pageLocation() };
+    details = details || {};
+    if (allowedPlans.indexOf(details.plan) !== -1) params.plan = details.plan;
+    if (allowedPeriods.indexOf(details.billing_period) !== -1) params.billing_period = details.billing_period;
+    gtag("event", name, params);
+  }
+  window.samyojTrack = track;
+
   document.addEventListener("click", function (event) {
     if (!window.__samyojAnalyticsAllowed) return;
-    var el = event.target && event.target.closest ? event.target.closest("a[href], button") : null;
+    var el = event.target && event.target.closest ? event.target.closest("a[href], button, [data-plan]") : null;
     if (!el) return;
-    var href = el.tagName === "A" ? (el.getAttribute("href") || "") : "";
+    var plan = el.closest("[data-est-plan], .pricing-card[data-plan]");
+    if (plan) track("pricing_plan_select", { plan: plan.getAttribute("data-est-plan") || plan.getAttribute("data-plan") });
+    var period = el.closest("[data-billing]");
+    if (period) track("billing_period_select", { billing_period: period.getAttribute("data-billing") });
+
+    var href = el.getAttribute("href") || "";
     var label = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+    var url;
+    try { url = href ? new URL(href, location.href) : null; } catch (e) { return; }
+    var isTrialLabel = /^(start|try|create)\b.*(free|trial|account)/.test(label);
     var name = "";
-    if (/calendly\.com/i.test(href)) name = "cta_book_demo";
-    else if (/app\.samyoj\.com/i.test(href)) name = "cta_start_trial";
-    else if (/(?:^|\/)pricing(?:\.html)?(?:$|[?#])/i.test(href)) name = "cta_pricing";
-    else if (/(?:^|\/)contact(?:\.html)?(?:$|[?#])/i.test(href)) name = "cta_contact";
-    else if (el.tagName === "BUTTON" && /start for free|start free|free trial|start 14-day/.test(label)) name = "cta_start_trial";
-    if (!name) return;
-    gtag("event", name, {
-      link_url: el.tagName === "A" ? el.href : "https://app.samyoj.com/",
-      page_path: location.pathname,
-      link_text: label.slice(0, 80)
-    });
+    if (url && url.hostname === "calendly.com") name = "cta_book_demo";
+    else if (isTrialLabel && (!url || url.hostname === "app.samyoj.com")) name = "cta_start_trial";
+    else if (url && url.origin === location.origin && /\/pricing(?:\.html)?\/?$/.test(url.pathname)) name = "cta_pricing";
+    else if (url && url.origin === location.origin && /\/contact(?:\.html)?\/?$/.test(url.pathname)) name = "cta_contact";
+    if (name) track(name);
   }, true);
+
+  document.addEventListener("change", function (event) {
+    var el = event.target;
+    if (el && el.id === "samyoj-est-plan") track("pricing_plan_select", { plan: el.value });
+  });
 })();

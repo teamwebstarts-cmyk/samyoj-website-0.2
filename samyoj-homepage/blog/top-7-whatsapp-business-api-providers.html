@@ -1153,6 +1153,7 @@
 
   <link rel="stylesheet" href="../samyoj-transitions.css?v=2">
   <link rel="stylesheet" href="../samyoj-blog-post-responsive.css?v=1">
+  <script src="/plan-catalog.js?v=1"></script>
   <script defer src="/analytics.js"></script>
 <script defer src="/consent.js?v=17"></script>
   <link rel="stylesheet" href="/samyoj-a11y.css">
@@ -1689,12 +1690,13 @@
         <img src="../images/whatsapp-api-cost-breakdown.svg" alt="Diagram showing the four parts of a WhatsApp API bill: platform plan, Meta usage, provider fee and add-ons" width="1200" height="520" loading="lazy" decoding="async">
         <figcaption>Four bill components to check before signing a provider contract.</figcaption>
       </figure>
+      <p class="provider-small-note"><a href="https://app.samyoj.com">Start Samyoj's 14-day free trial</a> or <a href="../pricing">compare Samyoj plans</a> if a shared CRM fits your team.</p>
       <div class="provider-calculator reveal" id="samyoj-cost-estimator">
         <div class="calculator-intro"><span class="provider-eyebrow">Samyoj India estimate</span><h3>Estimate your platform + Meta message charges</h3><p>Use your expected monthly delivered messages. This is an estimate before GST, not a Meta invoice.</p></div>
         <div class="calculator-grid">
           <div class="calculator-controls">
             <label for="samyoj-est-plan">Samyoj plan</label>
-            <select id="samyoj-est-plan"><option value="799" data-numbers="1">WhatsApp · ₹799/month · 1 number</option><option value="1499" data-numbers="3">Multi-channel · ₹1,499/month · 3 numbers</option></select>
+            <select id="samyoj-est-plan"><option value="whatsapp">WhatsApp · ₹799/month · 3 numbers</option><option value="multichannel">Multi-channel · ₹1,499/month · 5 numbers</option></select>
             <div class="calculator-field"><label for="est-marketing">Marketing templates delivered per month</label><input id="est-marketing" type="number" min="0" step="100" value="500"><small>India reference rate: ₹0.8631 per delivered template.</small></div>
             <div class="calculator-field"><label for="est-utility">Utility templates delivered per month</label><input id="est-utility" type="number" min="0" step="100" value="1000"><small>India reference rate: ₹0.1150 per delivered template.</small></div>
             <div class="calculator-field"><label for="est-auth">Authentication templates delivered per month</label><input id="est-auth" type="number" min="0" step="100" value="500"><small>India reference rate: ₹0.1150 per delivered template.</small></div>
@@ -1750,11 +1752,11 @@
         <div class="provider-review-heading"><span class="provider-rank">01</span><div><span class="provider-eyebrow">CRM + shared team inbox</span><h3>Samyoj</h3></div><span class="provider-fit-label">Best fit: WhatsApp-led teams</span></div>
         <p>Samyoj combines a shared WhatsApp inbox with contact CRM, broadcasts and workflow automation. Its Multi-channel plan adds Instagram and Facebook inboxes in the same workspace. It is designed for teams that need to manage conversations and follow-ups together rather than connect a raw messaging API to their own software.</p>
         <div class="provider-facts-grid">
-          <div><small>WhatsApp plan</small><strong>₹799 / month</strong><span>1 WhatsApp number · 5 teammates</span></div>
-          <div><small>Multi-channel</small><strong>₹1,499 / month</strong><span>3 WhatsApp numbers · WhatsApp, Instagram and Facebook</span></div>
+          <div><small>WhatsApp plan</small><strong>₹799 / month</strong><span>3 WhatsApp numbers · 5 teammates</span></div>
+          <div><small>Multi-channel</small><strong>₹1,499 / month</strong><span>5 WhatsApp numbers · WhatsApp, Instagram and Facebook</span></div>
           <div><small>Paid-plan limits</small><strong>10,000 contacts</strong><span>5 workflows on WhatsApp · 10 on Multi-channel</span></div>
         </div>
-        <ul class="provider-points"><li>Meta message charges are billed at actuals; Samyoj states it adds no markup.</li><li>Paid plans include 200 AI credits per month; Launch is a 14-day trial and has no included AI credits.</li><li>Samyoj describes itself as a Meta Tech Provider. Do not confuse this designation with Meta Solution Provider/BSP status.</li></ul>
+        <ul class="provider-points"><li>Meta message charges are billed at actuals; Samyoj states it adds no markup.</li><li>WhatsApp includes 500 AI chat credits per month and Multi-channel includes 1,500. The 14-day Launch trial includes 25 AI chat credits.</li><li>Samyoj describes itself as a Meta Tech Provider. Do not confuse this designation with Meta Solution Provider/BSP status.</li></ul>
         <p><strong>Check before choosing:</strong> confirm that the included number count, AI-credit policy, integrations and the channels covered by automation match your workflow. Ask for a live walkthrough of human handoff and message failure visibility.</p>
         <p class="provider-source">Official sources: <a href="https://samyoj.com/pricing" target="_blank" rel="noopener">Samyoj plans and pricing</a> · <a href="https://samyoj.com/features" target="_blank" rel="noopener">Product features</a> · <a href="meta-tech-provider-vs-whatsapp-bsp-explained">Tech Provider vs BSP explained</a>.</p>
       </article>
@@ -2069,13 +2071,16 @@
   function money(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2}).format(n);}
   function calculate(){
     if(!plan)return;
-    var option=plan.options[plan.selectedIndex];
-    var platform=Number(plan.value)||0;
-    var numbers=Number(option.getAttribute('data-numbers'))||1;
-    var marketing=numberFrom(fields.marketing)*0.8631;
-    var utility=numberFrom(fields.utility)*0.1150;
-    var auth=numberFrom(fields.auth)*0.1150;
-    var service=Math.max(0,numberFrom(fields.service)-1000)*0.1150*numbers;
+    var catalog=window.SamyojPlans;
+    var selected=catalog.plans[plan.value];
+    if(!selected)return;
+    var rates=catalog.metaIndia;
+    var platform=selected.prices.monthly;
+    var numbers=selected.numbers;
+    var marketing=numberFrom(fields.marketing)*rates.marketing;
+    var utility=numberFrom(fields.utility)*rates.utility;
+    var auth=numberFrom(fields.auth)*rates.authentication;
+    var service=Math.max(0,numberFrom(fields.service)-rates.freeServicePerNumber)*rates.service*numbers;
     var total=platform+marketing+utility+auth+service;
     document.getElementById('est-platform').textContent=money(platform);
     document.getElementById('est-marketing-cost').textContent=money(marketing);
