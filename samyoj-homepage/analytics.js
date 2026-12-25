@@ -16,7 +16,26 @@
     analytics_storage: "denied", functionality_storage: "granted", security_storage: "granted"
   });
 
+  function sharedChoice() {
+    try {
+      var entry = document.cookie.split(";").map(function (s) { return s.trim(); })
+        .find(function (s) { return s.indexOf("samyoj_consent_v1=") === 0; });
+      var value = entry && entry.slice("samyoj_consent_v1=".length);
+      return value === "granted" || value === "denied" ? value : null;
+    } catch (e) { return null; }
+  }
+
+  function saveSharedChoice(choice) {
+    if (choice !== "granted" && choice !== "denied") return;
+    if (location.hostname !== "samyoj.com" && !location.hostname.endsWith(".samyoj.com")) return;
+    document.cookie = "samyoj_consent_v1=" + choice +
+      "; Path=/; Domain=samyoj.com; Max-Age=15552000; SameSite=Lax" +
+      (location.protocol === "https:" ? "; Secure" : "");
+  }
+
   function readChoice() {
+    var shared = sharedChoice();
+    if (shared) return shared;
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}").choice || null; }
     catch (e) { return null; }
   }
@@ -77,6 +96,7 @@
 
   function saveChoice(choice) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ choice: choice, at: Date.now() })); } catch (e) {}
+    saveSharedChoice(choice);
     applyChoice(choice);
     if (choice === "denied") clearAnalyticsCookies();
   }
@@ -86,7 +106,9 @@
     grant: function () { saveChoice("granted"); },
     deny: function () { saveChoice("denied"); }
   };
-  applyChoice(readChoice());
+  var initialChoice = readChoice();
+  if (initialChoice && !sharedChoice()) saveSharedChoice(initialChoice);
+  applyChoice(initialChoice);
 
   var allowedEvents = {
     cta_start_trial: true, cta_book_demo: true, cta_pricing: true,
