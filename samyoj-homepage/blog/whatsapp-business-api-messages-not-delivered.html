@@ -322,7 +322,7 @@
         "mainEntityOfPage":{"@type":"WebPage","@id":"https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered"},
         "url":"https://samyoj.com/blog/whatsapp-business-api-messages-not-delivered",
         "datePublished":"2026-12-05",
-        "dateModified":"2026-12-05",
+        "dateModified":"2026-12-25",
         "inLanguage":"en-IN",
         "author":{"@type":"Organization","name":"Samyoj Team","url":"https://samyoj.com/"},
         "publisher":{"@id":"https://samyoj.com/#organization"},
@@ -519,6 +519,19 @@
           <div class="blog-prose">
             <!-- Article Body Content HTML inserted here -->
             
+<section id="delivery-status-check" class="sy-article-section">
+<h2>Check the message status first</h2>
+<p>Use the message ID returned by the send request to find the matching status update. Check the timestamp and any error details before deciding what to do next.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left">
+<thead><tr><th scope="col" style="padding:10px;border-bottom:1px solid #ccd8d2">What you see</th><th scope="col" style="padding:10px;border-bottom:1px solid #ccd8d2">Next check</th></tr></thead>
+<tbody>
+<tr><td style="padding:10px;border-bottom:1px solid #ccd8d2">API accepted the request</td><td style="padding:10px;border-bottom:1px solid #ccd8d2">Save the message ID and wait for the status webhook. Acceptance does not confirm delivery.</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid #ccd8d2">Sent, no delivery update</td><td style="padding:10px;border-bottom:1px solid #ccd8d2">Check webhook delivery and processing logs for that ID. Avoid sending a duplicate while the outcome is unclear.</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid #ccd8d2">Failed</td><td style="padding:10px;border-bottom:1px solid #ccd8d2">Read the error details. Check template status, account health, the service window and applicable limits before retrying.</td></tr>
+<tr><td style="padding:10px">Delivered or read</td><td style="padding:10px">Record the latest status. A missing read receipt alone does not establish a delivery failure.</td></tr>
+</tbody></table></div>
+<p>See the <a href="whatsapp-message-templates-approval-guide">template approval guide</a> and <a href="whatsapp-messaging-limit-tiers-india">messaging limits guide</a> for those checks.</p>
+</section>
 <section id="quick-answer" class="sy-article-section">
   <div class="sy-answer-card">
     <div class="sy-answer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v9m0 5v.01M4.93 4.93l14.14 14.14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
@@ -641,7 +654,11 @@
   <div class="sy-code-tool" id="sy-code-tool">
     <div class="sy-code-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><label class="sy-visually-hidden" for="sy-code-search">Search WhatsApp error codes</label><input id="sy-code-search" type="search" placeholder="Search a code or problem, e.g. 131047" autocomplete="off"></div>
     <div class="sy-code-results" id="sy-code-results" aria-live="polite">
-      <article class="sy-code-row" data-code="131026" data-search="recipient undeliverable number whatsapp phone"><div class="sy-code-top"><code>131026</code><span class="sy-code-tag stop">Recipient check</span></div><h3>Message undeliverable</h3><p>The recipient cannot currently receive the message. Check the number and recipient eligibility.</p><div class="sy-code-action"><strong>Next step:</strong> Verify the country code and WhatsApp number. Do not retry unchanged in a loop.</div></article>
+      <article class="sy-code-row" data-code="131026" data-search="recipient undeliverable number whatsapp phone"><div class="sy-code-top"><code>131026</code><span class="sy-code-tag stop">Recipient check</span></div><h3>Message undeliverable</h3><p>The recipient cannot currently receive the message. Check the number and recipient eligibility.</p><div class="sy-code-action"><strong>Next step:</strong> Verify the country code and WhatsApp number. Do not retry unchanged in a loop.</div><section class="workflow-reading" aria-label="Further reading"><h2>Further reading for this workflow</h2><ul>
+<li><a href="automating-whatsapp-broadcasts">Plan a broadcast workflow with permission and delivery checks.</a></li>
+<li><a href="meta-messaging-window-response-workflow">Check how the response workflow changes when the customer service window closes.</a></li>
+</ul></section>
+</article>
       <article class="sy-code-row" data-code="131047" data-search="24 hour window re engagement template customer last reply"><div class="sy-code-top"><code>131047</code><span class="sy-code-tag fix">Messaging window</span></div><h3>Re-engagement message required</h3><p>More than 24 hours have passed since the recipient last messaged the business.</p><div class="sy-code-action"><strong>Next step:</strong> Use an approved template that fits the message purpose.</div></article>
       <article class="sy-code-row" data-code="131049" data-search="per user marketing cap held back engagement recipient"><div class="sy-code-top"><code>131049</code><span class="sy-code-tag wait">Recipient protection</span></div><h3>Message not delivered to protect engagement</h3><p>Meta may hold back a marketing message to protect the recipient's experience.</p><div class="sy-code-action"><strong>Next step:</strong> Do not immediately resend the same marketing message. Review audience relevance and follow the returned details.</div></article>
       <article class="sy-code-row" data-code="130429" data-search="throughput rate limit too many messages per second"><div class="sy-code-top"><code>130429</code><span class="sy-code-tag wait">Throughput</span></div><h3>Cloud API message throughput reached</h3><p>The sending rate has exceeded the available throughput for the phone number.</p><div class="sy-code-action"><strong>Next step:</strong> Slow the queue, apply backoff and resume gradually when permitted.</div></article>
