@@ -32,6 +32,13 @@
     return clean.href;
   }
 
+  function safeReferrer() {
+    try {
+      var ref = new URL(document.referrer);
+      return ref.origin + ref.pathname;
+    } catch (e) { return ""; }
+  }
+
   function applyChoice(choice) {
     var granted = choice === "granted";
     window.__samyojAnalyticsAllowed = granted;
@@ -44,7 +51,8 @@
       gtag("js", new Date());
       gtag("config", MEASUREMENT_ID, {
         send_page_view: false, allow_google_signals: false,
-        allow_ad_personalization_signals: false, cookie_domain: "auto"
+        allow_ad_personalization_signals: false, cookie_domain: "auto",
+        page_location: pageLocation(), page_referrer: safeReferrer()
       });
       var script = document.createElement("script");
       script.async = true;
