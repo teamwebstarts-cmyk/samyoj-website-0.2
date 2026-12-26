@@ -2,6 +2,10 @@
 
 Static marketing site for Samyoj. Site files live in `samyoj-homepage/`.
 
+- [Official Samyoj website](https://samyoj.com/)
+- [Product pricing](https://samyoj.com/pricing)
+- [WhatsApp Business API provider comparison](https://samyoj.com/blog/top-7-whatsapp-business-api-providers)
+
 ## Deploy source of truth
 
 **Production is Vercel.** Verified 2026-12-08: `https://samyoj.com/` returns `Server: Vercel`.
