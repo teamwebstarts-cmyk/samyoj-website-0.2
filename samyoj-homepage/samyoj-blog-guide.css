@@ -1,0 +1,19 @@
+/* Responsive article visuals and practical exercises */
+.b01 .guide-visual{margin:24px 0;background:#f0f8f5;border:1px solid #cce1d8;border-radius:20px;overflow:hidden;padding:18px 20px}
+.guide-visual svg{display:block;width:100%;height:auto;max-height:240px}
+.guide-visual figcaption{font-size:.86rem;color:#36594c;line-height:1.5;margin-top:8px}
+.b01 .guide-panel{border:1px solid #c9ded4;border-radius:18px;background:#fff;padding:20px;margin:20px 0;box-shadow:0 6px 22px #184c3010}
+.guide-panel label{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid #e2ebe6;cursor:pointer}
+.guide-panel input[type=checkbox]{width:20px;height:20px;accent-color:#08724c;flex-shrink:0}
+.guide-panel progress{width:100%;height:12px;accent-color:#08724c}
+.guide-panel button,.guide-panel select{font:inherit;border:1px solid #78988a;border-radius:9px;padding:8px 14px;background:#fff;color:#164735}
+.guide-panel button{cursor:pointer;margin-top:12px}
+.guide-panel :focus-visible,.b01 a:focus-visible{outline:3px solid #17734e;outline-offset:3px}
+.b01 .guide-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px}
+.b01 .guide-toc{position:sticky;top:90px;padding:18px;background:#f4f8f6;border-radius:14px;border:1px solid #dbe6e1}
+.guide-toc a{display:block;padding:5px 0;color:#175c41;text-decoration:underline;text-underline-offset:3px}
+.b01 .guide-links{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.b01 .guide-links a{display:inline-block;padding:8px 14px;border:1px solid #b9d6c9;border-radius:9px}
+@media(max-width:760px){.b01 .guide-grid{grid-template-columns:1fr;gap:12px}.b01 .guide-toc{position:static}.b01 .guide-visual{padding:12px}.b01 .guide-panel{padding:14px}}
+
+.b01 .guide-toc{align-self:start}
