@@ -343,6 +343,14 @@
   }
   </script>
   <link rel="stylesheet" href="/samyoj-a11y.css">
+<style>
+.sy-review-example{margin:1.5rem 0;padding:1rem;border:1px solid #c7d2fe;border-radius:12px;background:#f8faff;color:#202b53}
+.sy-review-example figure{margin:1rem auto;max-width:420px}
+.sy-review-example svg{display:block;width:100%;height:auto}
+.sy-review-example summary{cursor:pointer;font-weight:600;padding:.5rem 0}
+.sy-review-example summary:focus-visible{outline:2px solid #3949ab;outline-offset:3px}
+.sy-review-example a{color:#303f9f;text-decoration:underline}
+</style>
 </head>
 
 <body class="noScript">
@@ -690,6 +698,38 @@
   <ol><li>Copy the <code>wamid</code> from the send response.</li><li>Confirm that your app is subscribed to the WhatsApp <code>messages</code> webhook field.</li><li>Inspect the raw webhook request logs at the time the message was sent.</li><li>Check whether your endpoint returned a successful response.</li><li>Confirm that your event processor saves status updates and matches them to the same message ID.</li></ol>
 </section>
 
+<section id="missing-status-example" class="sy-review-example">
+  <h2>Sent in your inbox, but no delivery update?</h2>
+  <p>For an Indian store sending an order update, a successful API response alone does not confirm delivery. Match the message ID to the status events your webhook receives.</p>
+  <figure>
+    <svg viewBox="0 0 340 226" width="100%" role="img" aria-labelledby="sy-status-title sy-status-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="sy-status-title">Check a missing delivery update</title>
+      <desc id="sy-status-desc">Start with the message ID. Check webhook events. If delivered, update the inbox. If no event arrives, investigate webhook logging before resending.</desc>
+      <g fill="#eef2ff" stroke="#3949ab" stroke-width="1.5">
+        <rect x="22" y="8" width="296" height="42" rx="8"/>
+        <rect x="22" y="75" width="296" height="42" rx="8"/>
+        <rect x="4" y="149" width="160" height="65" rx="8"/>
+        <rect x="176" y="149" width="160" height="65" rx="8"/>
+      </g>
+      <g stroke="#3949ab" stroke-width="2" fill="none">
+        <path d="M170 50 V75 M170 117 V133 H84 V149 M170 133 H256 V149"/>
+      </g>
+      <g fill="#202b53" font-size="15" font-family="system-ui,sans-serif" text-anchor="middle">
+        <text x="170" y="34">Find the message ID</text>
+        <text x="170" y="101">Check status events</text>
+        <text x="84" y="175">Delivered event</text>
+        <text x="84" y="195">Update inbox</text>
+        <text x="256" y="175">No event</text>
+        <text x="256" y="195">Check webhook logs</text>
+      </g>
+    </svg>
+    <figcaption>Example diagnostic path. A failed event needs its error details reviewed separately.</figcaption>
+  </figure>
+  <details><summary>Walk through a missing order update</summary>
+    <p>Suppose an order update has a message ID but the inbox still shows sent. Check the webhook subscription and endpoint logs, then look for a matching status event. If the event arrived, check the inbox's processing and deduplication. If it did not, investigate delivery of the webhook before considering another send.</p>
+    <p>For order-specific checks, see <a href="whatsapp-order-update-workflow-india">the WhatsApp order update workflow</a>. Refer to <a href="https://developers.facebook.com/docs/graph-api/webhooks/getting-started/">Meta's webhook documentation</a> for endpoint handling.</p>
+  </details>
+</section>
 <section id="retry-safely" class="sy-article-section">
   <h2>When should you retry a failed WhatsApp message?</h2>
   <p>Retrying is not a universal fix. A retry is useful only when the reason for failure is temporary or has been corrected. If the request is still invalid, the customer has opted out, or the recipient cannot receive the message, sending it again unchanged will not help.</p>
