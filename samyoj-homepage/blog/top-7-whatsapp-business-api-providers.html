@@ -1080,7 +1080,7 @@
         "https://samyoj.com/images/og/top-7-whatsapp-business-api-providers-og.png"
       ],
       "datePublished": "2026-07-27T08:00:00+05:30",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-29",
       "author": {
         "@type": "Organization",
         "name": "Samyoj Editorial Team",
@@ -1617,6 +1617,7 @@
           <li><a href="#provider-reviews">Provider-by-provider review</a></li>
           <li><a href="#meta-fees">How Meta message pricing works</a></li>
           <li><a href="#choose-provider">How to choose and switch</a></li>
+          <li><a href="#sandbox-compliance">Sandbox and compliance checks</a></li>
           <li><a href="#related-guides">Related WhatsApp guides</a></li>
           <li><a href="#provider-faqs">Frequently asked questions</a></li>
         </ul>
@@ -1919,6 +1920,29 @@
     </section>
 
     <section class="provider-section" id="technical-evaluation"><div class="provider-section-kicker">Technical evaluation</div><h2>What should an Indian team verify in a provider demo?</h2><p>For a developer-led integration, ask to trace one test message from the send request to its status webhook and the receiving CRM. Record the message ID, timestamps and the owner of a failed event. For a shared inbox, test whether a limited agent can view or export contacts outside their assigned work. Confirm the exact plan and permissions in writing.</p><p>Use the <a href="whatsapp-webhook-troubleshooting-india">webhook troubleshooting checklist</a> and <a href="whatsapp-crm-team-access-permissions">team permissions checklist</a> to record the results. These are suggested tests, not claims about a provider’s measured performance.</p></section>
+    <section class="provider-section" id="sandbox-compliance">
+      <div class="provider-section-kicker">Demo checklist</div>
+      <h2>Compare sandbox testing and compliance support in India</h2>
+      <p>Ask each provider to show the same test and supply written answers about data handling. Record what you observed, what the provider documented and what remains unverified. A successful test message alone does not establish production readiness or legal compliance.</p>
+      <h3>Run a controlled test</h3>
+      <ol>
+        <li>Ask whether the plan includes a test environment and which features, numbers and recipients it supports. Meta’s Cloud API quickstart describes sending a test message and setting up a webhook endpoint.</li>
+        <li>With consenting test contacts, send a sample message, receive a reply and trace the status event into your inbox. Record timestamps and any failed event.</li>
+        <li>Ask which steps require a production number, approved templates or additional permissions. Confirm the support owner and escalation channel for a failed test.</li>
+      </ol>
+      <h3>Request evidence for data handling</h3>
+      <div class="provider-table-wrap"><table class="provider-compare-table">
+        <thead><tr><th scope="col">Ask about</th><th scope="col">Evidence to request</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Retention and deletion</th><td>Written retention periods, deletion process, backup handling and a contact for requests.</td></tr>
+          <tr><th scope="row">Encryption and access</th><td>Documentation of protection in transit and at rest, role permissions and access review. Test a limited agent account where possible.</td></tr>
+          <tr><th scope="row">Support and incidents</th><td>Support hours, escalation process, incident notification terms and the scope of any contractual commitments.</td></tr>
+          <tr><th scope="row">India privacy review</th><td>Ask for the data processing terms and relevant subprocessors. Have your privacy owner assess applicable obligations and commencement dates using the official rules.</td></tr>
+        </tbody>
+      </table></div>
+      <details><summary>Copy a provider review note</summary><p>Provider and plan · Test date · Test environment · Message and webhook result · Retention evidence · Access test result · Support contact · Open questions · Decision owner.</p></details>
+      <p>Sources for the review process include <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started/">Meta’s Cloud API quickstart</a> and the <a href="https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf">published Digital Personal Data Protection Rules, 2025</a>. For a technical failure, use the <a href="whatsapp-webhook-troubleshooting-india">webhook troubleshooting checklist</a>.</p>
+    </section>
     <section id="related-guides" class="provider-section">
       <div class="provider-section-kicker">08 · Keep learning</div>
       <h2>Related WhatsApp CRM and API guides</h2>
