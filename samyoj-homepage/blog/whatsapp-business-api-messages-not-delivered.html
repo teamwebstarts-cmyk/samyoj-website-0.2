@@ -861,6 +861,24 @@ if (action === "fix_request") {
   <details><summary>Where can I find the complete WhatsApp Cloud API error list?</summary><p>Use Meta's <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/" target="_blank" rel="noopener noreferrer">WhatsApp Cloud API error-code reference</a>. It is the source to check when you encounter a code that is not included in this quick guide.</p></details>
 </section>
 
+<section id="delivery-status-practice" class="sy-article-section">
+  <h2>Practice: an order update is stuck on sent</h2>
+  <p>Choose the evidence your support team sees. These fictional examples show how to decide what to investigate before sending another WhatsApp message.</p>
+  <details>
+    <summary>API accepted the order update, but no status event arrived</summary>
+    <p>Find the message ID in the send response. Check webhook subscription, endpoint logs and processing for that ID. Keep the order update pending while you reconcile the attempt. A timeout alone does not prove the customer missed it.</p>
+  </details>
+  <details>
+    <summary>The webhook reports a failed status</summary>
+    <p>Match the message ID and inspect the error details. Correct a request or template issue before another attempt. For a temporary error, follow the documented retry guidance and your own deduplication policy.</p>
+  </details>
+  <details>
+    <summary>The webhook reports delivered, but the inbox still says sent</summary>
+    <p>Check the event processor and the mapping between the message ID and your inbox record. Update the local status after validating the event. Avoid sending a second order update just to fix the display.</p>
+  </details>
+  <p>For the business workflow around these events, see <a href="/blog/whatsapp-order-update-workflow-india">WhatsApp order updates for Indian businesses</a>. Check the <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/webhooks/payload-examples" target="_blank" rel="noopener noreferrer">Meta webhook payload examples</a> for the current event format.</p>
+</section>
+
 <section id="sources" class="sy-article-section sy-sources-section">
   <h2>Official documentation and further reading</h2>
   <p>WhatsApp platform behaviour and error descriptions can change. We recommend checking Meta's current documentation when investigating a live issue. The explanations in this guide are simplified for readability; the official references below take priority if details differ.</p>
