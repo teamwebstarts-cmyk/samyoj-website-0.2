@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsApp Webhook Troubleshooting: A Practical Checklist | Samyoj</title><meta name="description" content="Trace missing and duplicate WhatsApp Cloud API webhook events with a safe test sequence and an example incident log."><meta name="robots" content="index, follow"><link rel="canonical" href="https://samyoj.com/blog/whatsapp-webhook-troubleshooting-india"><meta property="og:type" content="article"><meta property="og:title" content="WhatsApp Webhook Troubleshooting: A Practical Checklist"><meta property="og:description" content="Trace missing and duplicate WhatsApp Cloud API webhook events with a safe test sequence and an example incident log."><meta property="og:url" content="https://samyoj.com/blog/whatsapp-webhook-troubleshooting-india"><meta property="og:image" content="https://samyoj.com/images/og/blog-og.png"><link rel="icon" href="../favicon_io/favicon.ico"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"WhatsApp Webhook Troubleshooting: A Practical Checklist","description":"Trace missing and duplicate WhatsApp Cloud API webhook events with a safe test sequence and an example incident log.","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"en-IN","author":{"@type":"Organization","name":"Samyoj Team"},"publisher":{"@type":"Organization","name":"Samyoj","url":"https://samyoj.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://samyoj.com/blog/whatsapp-webhook-troubleshooting-india"}}</script><style>
+.b01{max-width:1120px;margin:auto;padding:90px 24px 48px;color:#172b38}.b01 .crumb{color:#405568;margin-bottom:24px}.b01 .guide-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:start}.b01 article{min-width:0;font-size:1.05rem;line-height:1.7}.b01 h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;letter-spacing:-.03em;margin:12px 0}.b01 h2{font-size:1.55rem;line-height:1.3;margin:32px 0 12px;scroll-margin-top:90px}.b01 p,.b01 ul{margin:0 0 16px}.b01 a{color:#086343;text-decoration:underline;text-underline-offset:3px}.b01 .badge{display:inline-block;background:#e6f6ed;color:#176440;border-radius:20px;padding:3px 12px;font-weight:700}.b01 .sub{color:#405568;font-size:1.16rem}.b01 .author-bar{color:#526575;margin:16px 0}.b01 .guide-toc,.b01 .panel{border:1px solid #b8d6c6;background:#f5faf7;border-radius:14px;padding:18px;margin:18px 0}.b01 .guide-toc a,.b01 .panel label{display:block;margin:8px 0}.b01 .panel input{margin-right:8px}.b01 button{background:#086343;color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}.b01 :focus-visible{outline:3px solid #1954a6;outline-offset:3px}.b01 figure{margin:20px 0}.b01 svg{display:block;width:100%;max-width:430px;height:auto}.b01 figcaption{color:#405568;font-size:.9rem}.b01 details{border-bottom:1px solid #c5d8cf;padding:12px 0}.b01 summary{cursor:pointer;font-weight:700}.b01 progress{width:100%}.b01 .related{display:flex;flex-wrap:wrap;gap:12px}@media(max-width:760px){.b01{padding:80px 16px 32px}.b01 .guide-grid{grid-template-columns:1fr}.b01 .guide-toc{grid-row:1}}
+.b01 table{width:100%;border-collapse:collapse;text-align:left}.b01 th,.b01 td{border:1px solid #b8d6c6;padding:8px;vertical-align:top}.b01 dt{font-weight:700}.b01 dd{margin:0 0 12px}.b01 caption{text-align:left;font-weight:700}</style></head>
+<body class="noScript">
+<script src="../samyoj-magic-bar.js" data-variant="omnichannel" defer></script>
+    <a class="sy-skip-link" href="#main">Skip to main content</a>
+  <script>document.body.classList.remove('noScript');</script>
+
+  <!-- Site Header -->
+<header class="_58ce83d8">
+    <style>body { --um-header-height: calc(65px + var(--um-banner-height, 0px)) }</style>
+    <div class="umso-header _37ad9200 header-hdr_lbofppypi0 buttons-btn_nob6m8rpy4">
+      <div id="um-header-banner" style="display:none"></div>
+      <div class="umso-animated umso-animating" style="width:100%">
+        <div class="_f4c879d8">
+          <div class="_592c9c5c wr">
+            <nav aria-label="Main" id="985hzqm8a3" class="_cd1263f2 um-nav-wrapper um-links-centered um-hidden" style="position:relative">
+              <div class="um-nav-children">
+                <div class="_730f12a7"><a href="../" style="display: inline-flex; gap: 10px;"><img
+                      src="../images/samyoj-logo-new.webp" alt="Samyoj — Business Automation &amp; CRM" width="160" height="53" decoding="async" /></a></div>
+              </div>
+              <ul class="um-nav-links">
+                <li><a href="../">Home</a></li>
+                <li><a href="../features">Features</a></li>
+                <li><a href="../pricing">Pricing</a></li>
+                <li><a href="../industries">Industries</a></li>
+                <li><a href="../blog" aria-current="page">Blog</a></li>
+                <li><a href="../contact">Contact</a></li>
+              </ul>
+              <div class="um-nav-buttons"><button target="_blank" rel="noopener noreferrer" id="btn_7z9u86l3cj"
+                  class="_af9d7b85 btn primary um-dragging"><span>Start for FREE</span><svg width="1em"
+                    viewBox="0 0 15 12" xmlns="http://www.w3.org/2000/svg" class="um-arrow">
+                    <path
+                      d="M9.6 7H1a1 1 0 1 1 0-2h8.6L7 2.4A1 1 0 0 1 8.4 1l4.3 4.2c.2.3.3.5.3.8 0 .3-.1.5-.3.7L8.4 11A1 1 0 1 1 7 9.5L9.6 7z"
+                      fill="currentColor"></path>
+                  </svg></button>
+                <script>(function () {
+              document.getElementById('btn_7z9u86l3cj').addEventListener('click', function () {
+                const query = window.location.search;
+                window.location.href = "https://app.samyoj.com/" + (query || "");
+              })
+            })()</script><a href="https://app.samyoj.com/" target="_blank" rel="noopener noreferrer"
+                  id="btn_a5nqj6swnc" class="_4b6ab900 btn um-dragging"><span>Login</span><svg width="1em"
+                    viewBox="0 0 15 12" xmlns="http://www.w3.org/2000/svg" class="um-arrow">
+                    <path
+                      d="M9.6 7H1a1 1 0 1 1 0-2h8.6L7 2.4A1 1 0 0 1 8.4 1l4.3 4.2c.2.3.3.5.3.8 0 .3-.1.5-.3.7L8.4 11A1 1 0 1 1 7 9.5L9.6 7z"
+                      fill="currentColor"></path>
+                  </svg></a>
+              </div>
+            </nav><button id="985hzqm8a3-drawerTrigger" class="um-nav-drawerTrigger" title="Open Mobile Menu"></button>
+            <div id="985hzqm8a3-drawer" class="_cd1263f2 um-nav-drawer sy-drawer um-hidden">
+              <div class="sy-drawer-head">
+                <a class="sy-drawer-brand" href="../"><img src="../images/samyoj-logo-new.webp" alt="Samyoj" width="160" height="53" decoding="async" /></a>
+                <button type="button" class="um-nav-drawerClose" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg></button>
+              </div>
+              <ul class="um-drawer-links sy-drawer-links">
+                <li><a class="sy-drawer-link" href="../"><span class="sy-drawer-label">Home</span></a></li>
+                <li><a class="sy-drawer-link" href="../features"><span class="sy-drawer-label">Features</span></a></li>
+                <li><a class="sy-drawer-link" href="../pricing"><span class="sy-drawer-label">Pricing</span></a></li>
+                <li><a class="sy-drawer-link" href="../industries"><span class="sy-drawer-label">Industries</span></a></li>
+                <li><a class="sy-drawer-link" href="../blog" aria-current="page"><span class="sy-drawer-label">Blog</span></a></li>
+                <li><a class="sy-drawer-link" href="../contact"><span class="sy-drawer-label">Contact</span></a></li>
+              </ul>
+            </div>
+            <script>!function () { const e = document.getElementById('985hzqm8a3'); if (!e) return; const t = document.querySelector('.umso-header'); t && t.appendChild(document.getElementById('985hzqm8a3-drawer')); const n = document.getElementById('985hzqm8a3-drawerTrigger'), d = document.getElementById('985hzqm8a3-drawer'); document.addEventListener('click', function (e) { if (d.contains(e.target) || n.contains(e.target) || e.target === n) return; d.classList.add('um-hidden') }); const i = d.querySelector('.um-nav-drawerClose'); n.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); d.classList.remove('um-hidden') }); i.addEventListener('click', function () { d.classList.add('um-hidden') }); const BP = 960; function f() { if (window.innerWidth <= BP) { e.classList.add('um-hidden'); n.classList.remove('um-hidden'); } else { e.classList.remove('um-hidden'); n.classList.add('um-hidden'); d.classList.add('um-hidden'); } } window.addEventListener('resize', f); f(); }();</script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+<a class="skip" href="#main">Skip to content</a>
+<main class="b01" id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="../blog">Blog</a> / Integration</nav><div class="guide-grid"><article><span class="badge">Integration</span><h1>WhatsApp Webhook Troubleshooting: A Practical Checklist</h1><p class="sub">Trace missing and duplicate WhatsApp Cloud API webhook events with a safe test sequence and an example incident log.</p><div class="author-bar">Samyoj Team · 29 December 2026</div><figure><svg viewBox="0 0 340 190" role="img" aria-labelledby="diagram-title"><title id="diagram-title">Check the endpoint then Trace a test event then Handle duplicates</title><g transform="translate(8 5)"><rect width="324" height="49" rx="10" fill="#e6f6ed" stroke="#8bbba3"/><circle cx="26" cy="24" r="15" fill="#086343"/><text x="26" y="30" text-anchor="middle" font-size="16" fill="white">1</text><text x="52" y="30" font-size="17" font-weight="600" fill="#164735">Check the endpoint</text></g><g transform="translate(8 66)"><rect width="324" height="49" rx="10" fill="#e6f6ed" stroke="#8bbba3"/><circle cx="26" cy="24" r="15" fill="#086343"/><text x="26" y="30" text-anchor="middle" font-size="16" fill="white">2</text><text x="52" y="30" font-size="17" font-weight="600" fill="#164735">Trace a test event</text></g><g transform="translate(8 127)"><rect width="324" height="49" rx="10" fill="#e6f6ed" stroke="#8bbba3"/><circle cx="26" cy="24" r="15" fill="#086343"/><text x="26" y="30" text-anchor="middle" font-size="16" fill="white">3</text><text x="52" y="30" font-size="17" font-weight="600" fill="#164735">Handle duplicates</text></g></svg><figcaption>Suggested workflow for your team.</figcaption></figure><section id="step-1"><h2>Separate missing messages from missing events</h2><p>An agent may see a message in the inbox while a downstream CRM has no update. First identify the affected layer. Check whether the message appears in the source inbox, whether the webhook endpoint received a request, and whether your application processed it. Record a test time and a message identifier without copying customer message text into shared logs.</p></section>
+<section id="step-2"><h2>Check the endpoint and subscription</h2><p>Meta requires a publicly reachable HTTPS endpoint with a valid certificate for webhook setup. Confirm the app is subscribed to the relevant WhatsApp account and fields. A successful verification challenge alone does not prove that message events reach your processor. Check the active app and phone number IDs against the environment you intended to test.</p></section>
+<section id="step-3"><h2>Trace one consenting test conversation</h2><p>Send a test message from a consenting test contact. Match the inbound event and any outbound status notifications to the message ID. Look at HTTP response codes, queue depth and worker errors. If you receive a status event before your local record exists, retain it for reconciliation instead of treating it as a new customer message.</p></section>
+<section id="step-4"><h2>Make repeat delivery safe</h2><p>Meta documents that failed webhook delivery can be retried and can produce duplicate notifications. Store a deduplication key suited to the event, such as message ID plus status for status changes. Make updates idempotent. Return success only after the event has been durably accepted for processing. Review errors before replaying events.</p></section>
+<section id="step-5"><h2>Keep an incident record</h2><p>For a sample incident, record the UTC time, affected environment, event type, masked message reference, response code and owner. Compare a successful event with a failing one. Avoid logging access tokens, full phone numbers or message bodies. Escalate with a redacted trace if the source event never arrives.</p></section><div class="panel"><h2>Example incident log</h2><p>Illustrative values only. Keep the full identifiers in restricted logs.</p><dl><dt>14:02 UTC · Send accepted</dt><dd>Message ending 8F2, environment: test.</dd><dt>14:03 UTC · Endpoint received</dt><dd>HTTP 200, event durably queued.</dd><dt>14:05 UTC · Worker failed</dt><dd>Owner: integration team. Check the queue error before replaying.</dd></dl></div>
+<details><summary>A status update is missing</summary><p>The send was accepted at 14:02, but your CRM shows no delivery. Check the webhook request log and worker queue for the same message ID. If the event never arrived, verify the subscription and capture a redacted trace before escalation.</p></details>
+<section class="panel" aria-labelledby="check-title"><h2 id="check-title">Working checklist</h2><p>Tick each check as you complete it.</p><label><input type="checkbox">Verify HTTPS and the intended app and account.</label><label><input type="checkbox">Send one consenting test message and record its ID.</label><label><input type="checkbox">Trace the request through the queue and worker.</label><label><input type="checkbox">Check duplicate handling and redact incident logs.</label><progress max="4" value="0" aria-label="Checklist progress"></progress><p role="status" aria-live="polite" class="check-status">0 of 4 complete</p><button type="button" class="reset-checks">Reset checklist</button></section><h2>Related guides</h2><div class="related"><a href="whatsapp-business-api-messages-not-delivered">Diagnose message delivery</a> · <a href="prevent-duplicate-whatsapp-inbox-replies">Prevent duplicate team replies</a></div><h2>Sources</h2><ul><li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/webhooks/">Meta webhook setup and delivery behaviour</a></li></ul><div class="panel"><h2>Explore Samyoj</h2><p>Review the platform against your team’s requirements.</p><a href="../features">View features</a> · <a href="../pricing">View pricing</a></div></article><aside class="guide-toc" aria-label="On this page"><strong>On this page</strong><a href="#step-1">Separate missing messages from missing events</a><a href="#step-2">Check the endpoint and subscription</a><a href="#step-3">Trace one consenting test conversation</a><a href="#step-4">Make repeat delivery safe</a><a href="#step-5">Keep an incident record</a><a href="#check-title">Working checklist</a></aside></div></main>
+<script>(function(){var p=document.querySelector('.b01 .panel[aria-labelledby="check-title"]');if(!p)return;var boxes=Array.from(p.querySelectorAll('input[type=checkbox]'));function update(){var n=boxes.filter(function(b){return b.checked}).length;p.querySelector('progress').value=n;p.querySelector('.check-status').textContent=n+' of '+boxes.length+' complete'}boxes.forEach(function(b){b.addEventListener('change',update)});p.querySelector('button').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});update()});})();</script>
+<footer class="sy-footer" aria-label="Site footer">
+    <div class="sy-footer-inner">
+      <div class="sy-footer-grid">
+        <div class="sy-footer-brand">
+          <a class="sy-footer-logo" href="../" aria-label="Samyoj home">
+            <img src="../images/samyoj-logo-new.webp" alt="Samyoj — Business Automation &amp; CRM" width="160" height="53" decoding="async" />
+          </a>
+          <p class="sy-footer-desc">Samyoj helps businesses automate, engage and grow with WhatsApp. Built for scale, backed by reliability.</p>
+          <div class="sy-footer-partner">
+            <img src="../images/download.webp" alt="Meta Tech Provider" width="160" height="89" decoding="async" />
+          </div>
+          <p class="sy-footer-made">Made with <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> in India</p>
+        </div>
+
+        <div class="sy-footer-links">
+          <div class="sy-footer-col">
+            <h3 class="sy-footer-title">Product</h3>
+            <ul class="sy-footer-list">
+              <li><a href="../features">Features</a></li>
+              <li><a href="../pricing">Pricing</a></li>
+              <li><a href="../industries">Industries</a></li>
+              <li><a href="automating-whatsapp-broadcasts">Broadcasts</a></li>
+              <li><a href="ai-agents-in-whatsapp">AI Agents</a></li>
+              <li><a href="how-to-collect-payments-on-whatsapp">Payments</a></li>
+            </ul>
+          </div>
+
+          <div class="sy-footer-col">
+            <h3 class="sy-footer-title">Resources</h3>
+            <ul class="sy-footer-list">
+              <li><a href="../blog" aria-current="page">Blog</a></li>
+              <li><a href="what-is-whatsapp-crm">WhatsApp CRM Guide</a></li>
+              <li><a href="top-7-whatsapp-business-api-providers">BSP Comparison</a></li>
+              <li><a href="meta-whatsapp-api-pricing-2026-guide">API Pricing Guide</a></li>
+              <li><a href="../features">Feature Tour</a></li>
+            </ul>
+          </div>
+
+          <div class="sy-footer-col">
+            <h3 class="sy-footer-title">Company</h3>
+            <ul class="sy-footer-list">
+              <li><a href="../contact">About Us</a></li>
+              <li><a href="../contact">Contact</a></li>
+              <li><a href="../legal/privacy-policy">Privacy Policy</a></li>
+              <li><a href="/legal/limited-use">Google API Limited Use</a></li>
+              <li><a href="../legal/terms-and-conditions">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sy-footer-bottom">
+        <p class="sy-footer-copyright">© 2026 Samyoj. All rights reserved.</p>
+        <div class="sy-footer-socials">
+          <a href="https://www.linkedin.com/company/samyoj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/samyoj_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="/analytics.js"></script>
+<script defer src="/consent.js?v=17"></script>
+  <script src="../samyoj-transitions.js?v=2"></script>
+</body>
+</html>
